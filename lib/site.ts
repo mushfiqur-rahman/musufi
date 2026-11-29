@@ -6,6 +6,8 @@ export const site = {
   tagline: "আস্থা আর নির্ভরতা",
   slogan: "আস্থা আর নির্ভরতা, বিশ্বাসের অপূর্ব সমন্বয় মুসুফি",
   url: "https://musufi.com",
+  /** Official Facebook page (footer link, structured-data "sameAs", llms.txt). */
+  facebook: "https://www.facebook.com/profile.php?id=61596836403536",
   description:
     "মুসুফি একটি অনলাইন শপ: ভেটকি, পার্সে ও বাগদা-গলদা চিংড়িসহ লোনা পানির মাছ, খুলনার চুইঝাল, চাকের মধু, ঘানির সরিষার তেল আর ঘরে তৈরি আচার ও গুড়। প্রতিটি পণ্যের উৎস লেখা, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
   phone: "01700000000", // TODO: real number

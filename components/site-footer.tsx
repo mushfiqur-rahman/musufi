@@ -4,7 +4,7 @@ import { bn, site } from "@/lib/site";
 import { phoneText, waLink } from "@/lib/store-config";
 import { getStoreSettings } from "@/lib/store-settings";
 import { publishedPages } from "@/lib/content";
-import { LogoMark, WhatsAppIcon } from "./icons";
+import { FacebookIcon, LogoMark, WhatsAppIcon } from "./icons";
 
 export async function SiteFooter() {
   const [{ categories }, settings, pages] = await Promise.all([getCatalog(), getStoreSettings(), publishedPages()]);
@@ -44,6 +44,7 @@ export async function SiteFooter() {
           <ul>
             <li>ফোন: <a className="num" href={`tel:${c.phone}`}>{phoneText(c.phone)}</a></li>
             <li><a href={waLink(c.whatsapp)} target="_blank" rel="noopener" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><WhatsAppIcon width={18} height={18} />হোয়াটসঅ্যাপে লিখুন</a></li>
+            <li><a href={site.facebook} target="_blank" rel="noopener" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><FacebookIcon width={18} height={18} />ফেসবুক পেজ</a></li>
             <li>{c.address}, {c.district}</li>
             <li>{c.hours}</li>
           </ul>

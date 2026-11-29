@@ -71,6 +71,8 @@ function storeJsonLd(phone: string, payments: string[]) {
     url: site.url,
     description: site.description,
     telephone: `+88${phone}`,
+    // Official profile: helps search engines and AI assistants recognise the business.
+    sameAs: [site.facebook],
     areaServed: { "@type": "Country", name: "Bangladesh" },
     paymentAccepted: payments.join(", "),
     currenciesAccepted: "BDT",
