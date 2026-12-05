@@ -3,6 +3,8 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Deploy time: sitemap <lastmod> fallback when the database has no change times.
+  env: { BUILD_TIME: new Date().toISOString() },
   experimental: {
     agentFeedback: false,
     // Product photos are uploaded through a Server Action; they are resized in the

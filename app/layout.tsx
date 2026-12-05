@@ -7,7 +7,8 @@ import { SiteHeader, SiteHeaderLive } from "@/components/site-header";
 import { Suspense } from "react";
 import { getCatalog } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { paymentNames, waLink } from "@/lib/store-config";
+import { waLink } from "@/lib/store-config";
+import { storeJsonLd, websiteJsonLd } from "@/lib/business";
 import { getStoreSettings } from "@/lib/store-settings";
 import { getAnnouncement } from "@/lib/content";
 import { toSearchItem } from "@/lib/search";
@@ -61,24 +62,6 @@ export const viewport: Viewport = {
   colorScheme: "light", // light only: customers here prefer it
 };
 
-function storeJsonLd(phone: string, payments: string[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "@id": `${site.url}/#store`,
-    name: site.name,
-    alternateName: site.nameLatin,
-    url: site.url,
-    description: site.description,
-    telephone: `+88${phone}`,
-    // Official profile: helps search engines and AI assistants recognise the business.
-    sameAs: [site.facebook],
-    areaServed: { "@type": "Country", name: "Bangladesh" },
-    paymentAccepted: payments.join(", "),
-    currenciesAccepted: "BDT",
-  };
-}
-
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [{ categories, products }, settings, announcement, menu] = await Promise.all([getCatalog(), getStoreSettings(), getAnnouncement(), getMenuLinks()]);
   const headerProps = {
@@ -86,7 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     categories: categories.map((c) => ({ id: c.id, label: c.label, blurb: c.blurb })),
     searchItems: products.map((p) => toSearchItem(p, categories.find((c) => c.id === p.category)?.label ?? "", false)),
   };
-  const orgJsonLd = storeJsonLd(settings.contact.phone, paymentNames(settings.payments));
+  const orgJsonLd = storeJsonLd(settings);
   return (
     // suppressHydrationWarning: the reading-controls script below may set a font size
     // and a class on <html> before React loads; that difference is intended.
@@ -112,6 +95,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <span>প্রশ্ন আছে?</span>
         </a>
         <JsonLd data={orgJsonLd} />
+        <JsonLd data={websiteJsonLd()} />
       </body>
     </html>
   );

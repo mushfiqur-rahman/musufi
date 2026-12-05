@@ -22,6 +22,8 @@ export type CategoryInfo = {
   faq: { q: string; a: string }[];
   /** Illustration for the category tile until a photo exists. */
   art?: Art;
+  /** Last change (ISO time), from the database; absent in the starter catalogue. */
+  updatedAt?: string;
 };
 
 export const categories: CategoryInfo[] = [
@@ -127,6 +129,8 @@ export type Product = {
   images?: ProductImage[];
   metaTitle?: string;
   metaDescription?: string;
+  /** Last change (ISO time), from the database; absent in the starter catalogue. */
+  updatedAt?: string;
 };
 
 export type TasteKey = "sweet" | "sour" | "spicy" | "pungent" | "bitter" | "salty";

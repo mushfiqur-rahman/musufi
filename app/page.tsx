@@ -10,6 +10,8 @@ import { toCard } from "@/lib/products";
 import { bn, site, taka } from "@/lib/site";
 import { paymentNames, waLink, type StoreSettings } from "@/lib/store-config";
 import { getStoreSettings } from "@/lib/store-settings";
+import { STORE_ID, WEBSITE_ID } from "@/lib/business";
+import type { Product } from "@/lib/products";
 
 
 // Home page is organised as the questions a first-time visitor asks, in order.
@@ -38,6 +40,52 @@ function faqsFor(s: StoreSettings): QA[] {
     a: "প্রতিটি পণ্যের পেজে স্বাদের মাপ (মিষ্টি, টক, ঝাল, ঝাঁঝ), মুখে কেমন লাগে, ঘ্রাণ আর কী দিয়ে খেতে ভালো লাগে তা লেখা আছে।",
   },
 ];
+}
+
+/** Home page as a WebPage holding the full product list (Product + AggregateOffer each). */
+function homeJsonLd(products: Product[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${site.url}/#webpage`,
+    url: site.url,
+    name: `${site.name} | লোনা পানির মাছ, চুইঝাল ও খাঁটি ঘরের খাবার`,
+    description: site.description,
+    inLanguage: "bn",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": STORE_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "মুসুফির সব পণ্য",
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => {
+        const prices = p.variants.map((v) => v.price);
+        const url = `${site.url}/products/${p.slug}`;
+        const image = p.images?.find((im) => im.src)?.src;
+        return {
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Product",
+            name: p.name,
+            description: p.summary || p.short,
+            url,
+            ...(image ? { image: `${site.url}${image}` } : {}),
+            brand: { "@type": "Brand", name: site.name },
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "BDT",
+              lowPrice: Math.min(...prices),
+              highPrice: Math.max(...prices),
+              offerCount: prices.length,
+              url,
+              seller: { "@id": STORE_ID },
+            },
+          },
+        };
+      }),
+    },
+  };
 }
 
 export default async function Home() {
@@ -189,6 +237,7 @@ export default async function Home() {
             <p>
               এখানে আপনার নিজের কথায় ৩–৪ লাইন থাকবে: কেন শুরু করলেন, কীভাবে পণ্য বাছাই করেন, কার কাছ থেকে আনেন। আসল মানুষ, আসল জায়গা আর তারিখ থাকলে ক্রেতা আর এআই সার্চ দুটোই বেশি বিশ্বাস করে।
             </p>
+            <p><Link href="/about">আমাদের সম্পর্কে</Link> · <Link href="/contact">যোগাযোগ</Link> · <Link href="/terms">শর্তাবলি ও ফেরত নীতি</Link></p>
           </article>
         </div>
       </section>
@@ -200,6 +249,7 @@ export default async function Home() {
         </div>
       </section>
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={homeJsonLd(products)} />
     </>
   );
 }
