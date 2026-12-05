@@ -43,6 +43,13 @@ export function json<T>(v: unknown, fallback: T): T {
   return v as T;
 }
 
+/** A database time as an ISO string (cache-safe), or undefined. */
+function iso(d: Date | string | null | undefined): string | undefined {
+  if (!d) return undefined;
+  const t = new Date(d);
+  return Number.isNaN(t.getTime()) ? undefined : t.toISOString();
+}
+
 /** URL of a stored product photo. `v` busts caches when the image changes. */
 export function imageUrl(id: number, v: number | string = 0): string {
   return `/img/${id}?v=${v}`;
@@ -50,12 +57,13 @@ export function imageUrl(id: number, v: number | string = 0): string {
 
 type CategoryRow = {
   id: number; slug: string; label: string; blurb: string; intro: string | null; facts_title: string;
-  zones: unknown; policy: string; faq: unknown; art: string | null;
+  zones: unknown; policy: string; faq: unknown; art: string | null; updated_at: Date | null;
 };
 type ProductRow = {
   id: number; slug: string; name: string; short: string; category_slug: string; badge: string | null;
   summary: string | null; origin: string; facts: unknown; sections: unknown; faq: unknown; taste: unknown;
   related: unknown; art: string | null; meta_title: string | null; meta_description: string | null; default_variant: number;
+  updated_at: Date | null;
 };
 type VariantRow = { id: number; product_id: number; label: string; price: number; compare_at: number | null; stock: number | null };
 type ImageRow = { id: number; product_id: number; alt: string; caption: string; width: number; height: number; created_at: Date };
@@ -64,11 +72,12 @@ type ImageRow = { id: number; product_id: number; alt: string; caption: string; 
 async function loadFromDb(): Promise<Catalog> {
   const [cats, prods, vars, imgs] = await Promise.all([
     select<CategoryRow>(
-      "SELECT id, slug, label, blurb, intro, facts_title, zones, policy, faq, art FROM categories WHERE status = 'active' ORDER BY sort, id",
+      "SELECT id, slug, label, blurb, intro, facts_title, zones, policy, faq, art, updated_at FROM categories WHERE status = 'active' ORDER BY sort, id",
     ),
     select<ProductRow>(
       `SELECT p.id, p.slug, p.name, p.short, c.slug AS category_slug, p.badge, p.summary, p.origin, p.facts, p.sections,
-              p.faq, p.taste, p.related, p.art, p.meta_title, p.meta_description, p.default_variant
+              p.faq, p.taste, p.related, p.art, p.meta_title, p.meta_description, p.default_variant,
+              p.updated_at
        FROM products p JOIN categories c ON c.id = p.category_id
        WHERE p.status = 'published' AND (p.publish_at IS NULL OR p.publish_at <= UTC_TIMESTAMP()) AND c.status = 'active'
        ORDER BY p.sort, p.id`,
@@ -100,6 +109,7 @@ async function loadFromDb(): Promise<Catalog> {
     policy: c.policy,
     faq: json(c.faq, []),
     art: (c.art as Art) ?? undefined,
+    updatedAt: iso(c.updated_at),
   }));
 
   const products: Product[] = prods
@@ -125,6 +135,7 @@ async function loadFromDb(): Promise<Catalog> {
         images: imagesBy.get(p.id),
         metaTitle: p.meta_title ?? undefined,
         metaDescription: p.meta_description ?? undefined,
+        updatedAt: iso(p.updated_at),
       };
     })
     // A product without any active size can't be sold; keep it off the shop.

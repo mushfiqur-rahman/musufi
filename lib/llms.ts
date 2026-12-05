@@ -10,11 +10,10 @@ import { publishedPages } from "./content";
 import { getStoreSettings } from "./store-settings";
 import { paymentNames, phoneText } from "./store-config";
 import { site, taka } from "./site";
+import { placeText, real, realPhone } from "./business";
 
 /** One line of Markdown text: no line breaks inside. */
 const one = (s: string) => s.replace(/\s+/g, " ").trim();
-/** Real value, or null if empty or still a "[...]" placeholder. */
-const real = (s: string | null | undefined) => (s && !/\[.*\]/.test(s) ? s.trim() : null);
 
 export async function buildLlmsTxt(): Promise<string> {
   const [{ categories, products }, settings, pages] = await Promise.all([
@@ -26,7 +25,7 @@ export async function buildLlmsTxt(): Promise<string> {
   const { dhaka, outside } = settings.delivery;
   const pay = paymentNames(settings.payments);
   const url = (path: string) => `${site.url}${path}`;
-  const place = [real(c.address), real(c.district)].filter(Boolean).join(", ");
+  const place = placeText(c);
   const dhakaOnly = categories.filter((x) => !x.zones.includes("outside")).map((x) => x.label);
   const out: string[] = [];
 
@@ -47,7 +46,7 @@ export async function buildLlmsTxt(): Promise<string> {
   out.push(`- ডেলিভারি (Delivery): ${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}; ${outside.label} ${taka(outside.fee)}, ${outside.days}।${settings.freeDeliveryOver ? ` ${taka(settings.freeDeliveryOver)}-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।` : ""}${dhakaOnly.length ? ` ${dhakaOnly.join(", ")} শুধু ঢাকার ভেতরে পাঠানো হয়।` : ""}`);
   out.push(`- অর্ডারের অবস্থা (Order status): লগইন করে ${url("/account")} পেজে দেখা যায়।`);
   out.push(`- ফেরত (Returns): নষ্ট বা ভুল পণ্য পেলে ২৪ ঘণ্টার মধ্যে ছবি পাঠালে বদলে দেওয়া বা টাকা ফেরত দেওয়া হয়। মাছ ডেলিভারির সময়ই খুলে দেখে নিতে হয়।`);
-  const phone = real(c.phone) && c.phone !== "01700000000" ? c.phone : null;
+  const phone = realPhone(c.phone);
   const contact = [phone && `ফোন ${phoneText(phone)}`, phone && real(c.whatsapp) && `হোয়াটসঅ্যাপ https://wa.me/${c.whatsapp}`, `ফেসবুক ${site.facebook}`].filter(Boolean);
   if (contact.length) out.push(`- যোগাযোগ (Contact): ${contact.join(" · ")}`);
   if (real(c.hours)) out.push(`- সময় (Hours): ${c.hours}`);
@@ -93,6 +92,19 @@ export async function buildLlmsTxt(): Promise<string> {
     for (const pg of pages) out.push(`- [${pg.title}](${url(`/p/${pg.slug}`)})`);
     out.push("");
   }
+
+  out.push("## দোকানের তথ্য (About, contact, terms)");
+  out.push("");
+  out.push(`- [আমাদের সম্পর্কে (About)](${url("/about")})`);
+  out.push(`- [যোগাযোগ (Contact)](${url("/contact")})`);
+  out.push(`- [শর্তাবলি ও ফেরত নীতি (Terms and returns)](${url("/terms")})`);
+  out.push("");
+
+  out.push("## For AI agents");
+  out.push("");
+  out.push("- The home, product, category, about, contact, terms and content pages return Markdown when requested with `Accept: text/markdown`.");
+  out.push(`- [MCP server](${url("/mcp")}): read-only tools to search products, prices and policies (Streamable HTTP). Server card: ${url("/.well-known/mcp/server-card.json")}`);
+  out.push("");
 
   out.push("## Optional");
   out.push("");

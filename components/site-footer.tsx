@@ -35,8 +35,10 @@ export async function SiteFooter() {
           <ul>
             <li><Link href="/#delivery">ডেলিভারি ও পেমেন্ট</Link></li>
             <li><Link href="/#faq">প্রশ্ন ও উত্তর</Link></li>
-            <li><Link href="/#story">আমাদের গল্প</Link></li>
-            {pages.filter((p) => p.in_footer).map((p) => <li key={p.slug}><Link href={`/p/${p.slug}`}>{p.title}</Link></li>)}
+            <li><Link href="/about">আমাদের সম্পর্কে</Link></li>
+            <li><Link href="/contact">যোগাযোগ</Link></li>
+            <li><Link href="/terms">শর্তাবলি ও ফেরত নীতি</Link></li>
+            {pages.filter((p) => p.in_footer && !["about", "contact", "terms"].includes(p.slug)).map((p) => <li key={p.slug}><Link href={`/p/${p.slug}`}>{p.title}</Link></li>)}
           </ul>
         </div>
         <div>
@@ -50,7 +52,9 @@ export async function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="wrap legal">© {bn(2026)} {site.name} · musufi.com</div>
+      <div className="wrap legal">
+        © {bn(2026)} {site.name} · musufi.com · <Link href="/about">আমাদের সম্পর্কে</Link> · <Link href="/contact">যোগাযোগ</Link> · <Link href="/terms">শর্তাবলি</Link>
+      </div>
     </footer>
   );
 }

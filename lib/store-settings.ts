@@ -34,3 +34,17 @@ export async function saveStoreSettings(s: StoreSettings): Promise<void> {
     [JSON.stringify(s)],
   );
 }
+
+/** When the store settings were last saved (ISO time), for sitemap lastmod. */
+export async function storeSettingsUpdatedAt(): Promise<string | undefined> {
+  "use cache";
+  cacheTag(SETTINGS_TAG);
+  cacheLife("hours");
+  if (!dbConfigured()) return undefined;
+  try {
+    const row = await selectOne<{ updated_at: Date }>("SELECT updated_at FROM settings WHERE name = 'store'");
+    return row ? new Date(row.updated_at).toISOString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
