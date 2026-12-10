@@ -11,7 +11,7 @@ export const PRODUCT_STATUSES = ["draft", "published", "hidden"] as const;
 export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
 export const productStatusLabel: Record<ProductStatus, string> = { draft: "খসড়া", published: "প্রকাশিত", hidden: "লুকানো" };
 
-export const ARTS = ["cake", "cupcake", "cookie", "bread", "croissant", "mishti", "kalojam", "sandesh", "bottle", "jar", "ghee", "pickle", "gur", "muri", "fish", "prawn", "stem"] as const;
+export const ARTS = ["doi", "bun", "cake", "cupcake", "cookie", "bread", "croissant", "mishti", "kalojam", "sandesh", "bottle", "jar", "ghee", "pickle", "gur", "muri", "fish", "prawn", "stem"] as const;
 
 // ---------- Types ----------
 

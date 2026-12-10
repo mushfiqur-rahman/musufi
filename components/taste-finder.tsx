@@ -11,9 +11,10 @@ import { ProductCard } from "./product-shelf";
 type Mood = { id: string; emoji: string; label: string; hint: string; score: (l: Partial<Record<TasteKey, number>>) => number };
 
 const MOODS: Mood[] = [
-  { id: "sweet", emoji: "🍬", label: "খুব মিষ্টি চাই", hint: "রসে ভরা, মন ভালো করা মিষ্টি", score: (l) => ((l.sweet ?? 0) >= 4 ? l.sweet! : 0) },
   { id: "creamy", emoji: "🍰", label: "ক্রিমি, মুখে গলে যায়", hint: "দুধ, ক্রিম আর চকলেটের নরম স্বাদ", score: (l) => ((l.creamy ?? 0) >= 4 ? l.creamy! : 0) },
+  { id: "sweet", emoji: "🍬", label: "খুব মিষ্টি চাই", hint: "রসে ভরা, মন ভালো করা মিষ্টি", score: (l) => ((l.sweet ?? 0) >= 4 ? l.sweet! : 0) },
   { id: "light", emoji: "🌿", label: "কম মিষ্টি", hint: "হালকা মিষ্টি, ভারী লাগবে না", score: (l) => (l.sweet !== undefined && l.sweet <= 2 && !l.spicy && !l.salty ? 6 - l.sweet : 0) },
+  { id: "sour", emoji: "🥛", label: "টক, সতেজ", hint: "চিনি ছাড়া, ঠান্ডা আর হালকা", score: (l) => ((l.sour ?? 0) >= 3 ? l.sour! : 0) },
   { id: "crunchy", emoji: "🍪", label: "মচমচে কিছু", hint: "চায়ের সাথে কুড়মুড়ে", score: (l) => ((l.crunchy ?? 0) >= 3 ? l.crunchy! : 0) },
   { id: "savoury", emoji: "🥐", label: "নোনতা / ঝাল", hint: "বিকেলের নাস্তায়", score: (l) => (l.spicy ?? 0) + (l.salty ?? 0) },
 ];

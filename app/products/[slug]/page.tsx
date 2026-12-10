@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BuyBox } from "@/components/buy-box";
 import { Faq, faqJsonLd } from "@/components/faq";
-import { CalendarIcon, CashIcon, PinIcon, TruckIcon } from "@/components/icons";
+import { CalendarIcon, CashIcon, HalalIcon, PinIcon, TruckIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductPhoto } from "@/components/product-photo";
 import { ProductCard } from "@/components/product-shelf";
@@ -139,6 +139,7 @@ async function ProductView({ params }: { params: PageProps<"/products/[slug]">["
           <BuyBox slug={p.slug} name={p.name} variants={p.variants} defaultVariant={p.defaultVariant} zones={cat.zones} config={publicConfig(settings)} image={p.images?.[0]?.src} art={p.art} />
           <ul className="info-list">
             <li><TruckIcon /><span>{dhakaOnly ? `শুধু ${dhaka.label} ${taka(dhaka.fee)} (${dhaka.days})` : `${dhaka.label} ${taka(dhaka.fee)} (${dhaka.days}), ${outside.label} ${taka(outside.fee)} (${outside.days})`}<small>অর্ডারের পর ফোন করে নিশ্চিত করা হয়</small></span></li>
+            <li><HalalIcon /><span>১০০% হালাল<small>সব উপকরণ হালাল, নিজেদের রান্নাঘরে তৈরি</small></span></li>
             {settings.pickup.enabled && <li><PinIcon /><span>দোকান থেকেও নিতে পারেন, ডেলিভারি চার্জ নেই<small>{settings.contact.address}{settings.contact.hours ? ` · ${settings.contact.hours}` : ""}</small></span></li>}
             <li><CashIcon /><span>পণ্য হাতে পেয়ে টাকা দিন<small>বিকাশ ও নগদেও দেওয়া যায়</small></span></li>
             <li><CalendarIcon /><span>{cat.policy}</span></li>

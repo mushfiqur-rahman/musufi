@@ -80,34 +80,34 @@ dialog {
   display: none !important;
 }
 
-/* Musufi bakery design tokens: warm cream background, chocolate as the main
-   colour, strawberry and caramel as accents. (Token names are historical:
-   --green is the brand colour, --leaf-* are its soft tints.) */
+/* Musufi design tokens: fresh green on a clean white page, a little honey
+   gold as the warm accent. (--berry is the accent used by the bakery
+   components; it is a lighter green here, --berry-soft its tint.) */
 :root {
   color-scheme: light; /* light only: no dark mode */
-  --bg: #fff8f1;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --leaf-50: #fff0e6;
-  --leaf-100: #f8d9c6;
-  --green: #7b3420;
-  --green-deep: #5a2215;
-  --fg: #2e1a12;
-  --muted: #6e5448;
-  --line: #f0dfd2;
-  --honey: #e8a33d;
-  --honey-soft: #fdebcc;
-  --honey-ink: #6b3f08;
-  --berry: #d23e64;
-  --berry-soft: #fde4ea;
-  --cream: #fff4e2;
+  --leaf-50: #eef7ec;
+  --leaf-100: #d6ecd1;
+  --green: #097f00;
+  --green-deep: #066300;
+  --fg: #1a2820;
+  --muted: #55665b;
+  --line: #dce5dd;
+  --honey: #e9b949;
+  --honey-soft: #fbf0d3;
+  --honey-ink: #6a4a0c;
+  --berry: #0a7a1c;
+  --berry-soft: #eaf6e6;
+  --cream: #f6faf4;
   --wa: #1f7a4d;
   --danger: #b3261e;
   --on-green: #ffffff;
   --r-sm: 14px;
   --r-md: 20px;
   --r-lg: 28px;
-  --shadow-sm: 0 1px 2px rgb(91 34 21 / 0.06);
-  --shadow-md: 0 1px 2px rgb(91 34 21 / 0.05), 0 10px 28px rgb(91 34 21 / 0.10);
+  --shadow-sm: 0 1px 2px rgb(23 63 42 / 0.06);
+  --shadow-md: 0 1px 2px rgb(23 63 42 / 0.05), 0 10px 28px rgb(23 63 42 / 0.09);
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.2rem;
@@ -874,13 +874,13 @@ a {
 /* Process band */
 .band {
   background: var(--green-deep);
-  color: #fbe9dc;
+  color: #eaf3ec;
 }
 .band h2 {
   color: #fff;
 }
 .band .sec-head p {
-  color: #e9c9b4;
+  color: #b9d3c1;
 }
 .steps {
   list-style: none;
@@ -918,7 +918,7 @@ a {
   font-weight: 600;
 }
 .steps p {
-  color: #ecd3c2;
+  color: #c7dccd;
   font-size: var(--step--1);
 }
 @media (min-width: 820px) {
@@ -2544,7 +2544,7 @@ legend {
 }
 .stat.big.pos span,
 .stat.big.pos small {
-  color: #e9c9b4;
+  color: #b9d3c1;
 }
 .stat.big.neg {
   background: #f8e3e1;
@@ -3135,7 +3135,7 @@ legend {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 2px solid #7b3420;
+  border-bottom: 2px solid #097f00;
   padding-bottom: 12px;
 }
 .inv-head small,
@@ -3146,7 +3146,7 @@ legend {
 }
 .inv-brand {
   font-size: 1.5rem;
-  color: #7b3420;
+  color: #097f00;
 }
 .inv-meta {
   text-align: right;
@@ -3788,25 +3788,25 @@ h2 {
   font-weight: 700;
 }
 
-/* Buttons: soft pills; the main action is chocolate, hover warms to berry. */
+/* Buttons: soft pills; the main action is brand green. */
 .btn {
   border-radius: 999px;
 }
 .btn-primary {
-  box-shadow: 0 6px 16px -6px rgb(123 52 32 / 0.55);
+  box-shadow: 0 6px 16px -6px rgb(9 127 0 / 0.45);
 }
 .btn-primary:hover {
-  background: var(--berry);
+  background: var(--green-deep);
 }
 
-/* Hero: cream-to-peach wash with soft "frosting" blobs. */
+/* Hero: white with a faint green and honey glow. */
 .hero {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(38rem 24rem at 92% 8%, rgb(246 179 196 / 0.45), transparent 70%),
-    radial-gradient(30rem 20rem at 4% 96%, rgb(247 222 149 / 0.45), transparent 70%),
-    linear-gradient(180deg, var(--cream), var(--bg));
+    radial-gradient(38rem 24rem at 92% 8%, rgb(9 127 0 / 0.07), transparent 70%),
+    radial-gradient(30rem 20rem at 4% 96%, rgb(233 185 73 / 0.12), transparent 70%),
+    var(--bg);
 }
 .hero h1 em {
   color: var(--berry);
@@ -3837,10 +3837,10 @@ h2 {
 .hero-pick {
   border: 0;
   transform: rotate(-1.2deg);
-  box-shadow: 0 24px 48px -20px rgb(91 34 21 / 0.35);
+  box-shadow: 0 24px 48px -20px rgb(23 63 42 / 0.25);
 }
 .hp-media .photo-slot.art {
-  background: radial-gradient(circle at 50% 60%, #ffe3ea, var(--leaf-50) 70%);
+  background: radial-gradient(circle at 50% 60%, #e3f3de, var(--leaf-50) 70%);
 }
 .hp-taste {
   font-family: var(--font-display), var(--font-bangla), sans-serif;
@@ -3867,7 +3867,7 @@ h2 {
   background: radial-gradient(circle at 50% 58%, #fff 0, var(--leaf-50) 72%);
 }
 .photo-slot:not(.art):not(.photo) {
-  background: repeating-linear-gradient(135deg, var(--leaf-50) 0 14px, #fbe6d8 14px 15px);
+  background: repeating-linear-gradient(135deg, var(--leaf-50) 0 14px, #e2eee0 14px 15px);
 }
 
 /* Cards: rounder, lift on hover, taste line stands out. */
@@ -3918,15 +3918,15 @@ h2 {
   font-size: 1.1rem;
 }
 
-/* Process band: chocolate with a sprinkle pattern. */
+/* Process band: deep green with a light dot pattern. */
 .band {
   background:
-    radial-gradient(circle at 12px 12px, rgb(246 179 196 / 0.22) 2px, transparent 2.5px) 0 0 / 46px 46px,
-    radial-gradient(circle at 34px 30px, rgb(247 222 149 / 0.2) 2px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle at 12px 12px, rgb(255 255 255 / 0.12) 2px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle at 34px 30px, rgb(233 185 73 / 0.25) 2px, transparent 2.5px) 0 0 / 46px 46px,
     var(--green-deep);
 }
 .steps li::before {
-  background: #f6b3c4;
+  background: var(--honey);
   color: var(--green-deep);
 }
 
@@ -3963,7 +3963,7 @@ h2 {
 .mood[aria-pressed="true"] {
   border-color: var(--berry);
   background: var(--berry-soft);
-  box-shadow: 0 8px 20px -12px rgb(210 62 100 / 0.6);
+  box-shadow: 0 8px 20px -12px rgb(9 127 0 / 0.45);
 }
 .mood-emoji {
   font-size: 1.6rem;
@@ -3983,7 +3983,7 @@ h2 {
 /* ---------- Visit the shop ---------- */
 .shop-card {
   background:
-    radial-gradient(20rem 12rem at 100% 0, rgb(246 179 196 / 0.35), transparent 70%),
+    radial-gradient(20rem 12rem at 100% 0, rgb(9 127 0 / 0.08), transparent 70%),
     var(--surface);
 }
 .shop-facts {
@@ -4077,7 +4077,7 @@ h2 {
 /* Product page taste guide: the craving section. */
 .taste {
   background:
-    radial-gradient(24rem 14rem at 100% 0, rgb(246 179 196 / 0.3), transparent 70%),
+    radial-gradient(24rem 14rem at 100% 0, rgb(9 127 0 / 0.07), transparent 70%),
     var(--surface);
   border-color: var(--leaf-100);
 }
@@ -4085,7 +4085,7 @@ h2 {
   font-size: var(--step-2);
 }
 .meter i.on {
-  background: linear-gradient(90deg, #f08aa6, var(--berry));
+  background: linear-gradient(90deg, #5cb84a, var(--berry));
   border-color: transparent;
 }
 .feel div {
@@ -4103,7 +4103,7 @@ h2 {
   padding: 14px 16px;
   border-radius: var(--r-md);
   background:
-    radial-gradient(16rem 8rem at 100% 0, rgb(246 179 196 / 0.4), transparent 70%),
+    radial-gradient(16rem 8rem at 100% 0, rgb(9 127 0 / 0.08), transparent 70%),
     var(--berry-soft);
 }
 .tm-line {
@@ -4136,10 +4136,10 @@ h2 {
 }
 .tm-bars .meter i {
   background: #fff;
-  border-color: #f4c7d3;
+  border-color: #c7e3c0;
 }
 .tm-bars .meter i.on {
-  background: linear-gradient(90deg, #f08aa6, var(--berry));
+  background: linear-gradient(90deg, #5cb84a, var(--berry));
 }
 .tm-feel {
   font-size: 0.88rem;
@@ -4147,4 +4147,28 @@ h2 {
 }
 .tm-feel b {
   color: var(--fg);
+}
+
+/* Hero badges: slogan + 100% halal. */
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.halal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 4px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 700;
+  font-size: var(--step--1);
+  box-shadow: var(--shadow-sm);
+}
+.halal-badge svg {
+  width: 18px;
+  height: 18px;
 }

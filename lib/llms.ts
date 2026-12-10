@@ -34,7 +34,8 @@ export async function buildLlmsTxt(): Promise<string> {
   out.push(`> ${one(site.description)}`);
   out.push("");
   out.push(one(`${site.name} (${site.nameLatin}) is a Bangladeshi bakery and sweet shop${place ? ` in ${place}` : ""} selling
-    cakes, cupcakes, Bengali sweets (rasgulla, rasmalai, kalojam, sandesh), bread, pastries and cookies, made fresh every day.
+    fresh bread (the main product), clay-pot yogurt (mishti doi and tok doi), Bengali sweets, cakes, pastries and cookies,
+    made fresh every day. All food is 100% halal.
     Customers order online for home delivery or pickup at the shop.
     The website is in Bangla. Prices are in Bangladeshi taka (৳).`));
   out.push("");
@@ -43,6 +44,7 @@ export async function buildLlmsTxt(): Promise<string> {
   out.push("");
   if (place) out.push(`- ঠিকানা (Location): ${place}, বাংলাদেশ`);
   out.push(`- অর্ডার (How to order): ওয়েবসাইটে ইমেইল দিয়ে অ্যাকাউন্ট খুলে (ইমেইলে কোড বা পাসওয়ার্ড) অর্ডার করা যায়; অর্ডারের পর ফোন করে নিশ্চিত করা হয়। হোয়াটসঅ্যাপ বা ফোনেও অর্ডার নেওয়া হয়।`);
+  out.push("- হালাল (Halal): সব খাবার ১০০% হালাল উপকরণে তৈরি।");
   if (pay.length) out.push(`- পেমেন্ট (Payment): ${pay.join(", ")}`);
   out.push(`- ডেলিভারি (Delivery): ${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}; ${outside.label} ${taka(outside.fee)}, ${outside.days}।${settings.freeDeliveryOver ? ` ${taka(settings.freeDeliveryOver)}-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।` : ""}${dhakaOnly.length ? ` ${dhakaOnly.join(", ")} শুধু ঢাকার ভেতরে পাঠানো হয়।` : ""}${settings.pickup.enabled && real(c.address) ? ` দোকান থেকে নেওয়া যায় (ডেলিভারি চার্জ নেই): ${c.address}।` : ""}`);
   out.push(`- অর্ডারের অবস্থা (Order status): লগইন করে ${url("/account")} পেজে দেখা যায়।`);

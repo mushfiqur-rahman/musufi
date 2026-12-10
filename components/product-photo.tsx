@@ -58,6 +58,10 @@ const C = {
   plate: "#F3E7D6",
   syrup: "#F5D9A6",
   pista: "#8DB25A",
+  clay: "#B5603A",
+  clayDark: "#8E4527",
+  clayLight: "#CF7C52",
+  doiTop: "#E9C28A",
 };
 
 const Label = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) => (
@@ -68,6 +72,31 @@ const Label = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) =
 );
 
 const shapes: Record<Art, React.ReactNode> = {
+  doi: (
+    <>
+      {/* Clay pot (hari) of set yogurt with a caramel top */}
+      <path d="M40 92h120c0 44-22 76-60 76S40 136 40 92Z" fill={C.clay} />
+      <path d="M44 112c18 6 94 6 112 0" stroke={C.clayDark} strokeWidth="3" fill="none" strokeLinecap="round" opacity=".5" />
+      <path d="M56 140c14 8 74 8 88 0" stroke={C.clayLight} strokeWidth="4" fill="none" strokeLinecap="round" opacity=".6" />
+      <ellipse cx="100" cy="92" rx="64" ry="14" fill={C.clayDark} />
+      <ellipse cx="100" cy="90" rx="56" ry="10" fill={C.doiTop} />
+      <ellipse cx="92" cy="88" rx="22" ry="3.5" fill={C.hi} opacity=".45" />
+      <path d="M56 104v34" stroke={C.hi} strokeOpacity=".2" strokeWidth="6" strokeLinecap="round" />
+    </>
+  ),
+  bun: (
+    <>
+      <ellipse cx="100" cy="158" rx="70" ry="10" fill={C.plate} />
+      <path d="M38 150c0-38 28-62 62-62s62 24 62 62Z" fill={C.crust} />
+      <path d="M50 136c4-24 24-40 50-40s46 16 50 40" fill="none" stroke={C.crustLight} strokeWidth="9" strokeLinecap="round" opacity=".75" />
+      <g fill={C.icing}>
+        <ellipse cx="80" cy="108" rx="3" ry="1.6" transform="rotate(-20 80 108)" /><ellipse cx="96" cy="100" rx="3" ry="1.6" />
+        <ellipse cx="114" cy="104" rx="3" ry="1.6" transform="rotate(25 114 104)" /><ellipse cx="128" cy="116" rx="3" ry="1.6" transform="rotate(40 128 116)" />
+        <ellipse cx="70" cy="122" rx="3" ry="1.6" transform="rotate(-40 70 122)" /><ellipse cx="104" cy="118" rx="3" ry="1.6" transform="rotate(10 104 118)" />
+        <ellipse cx="88" cy="124" rx="3" ry="1.6" transform="rotate(-10 88 124)" />
+      </g>
+    </>
+  ),
 
   cake: (
     <>

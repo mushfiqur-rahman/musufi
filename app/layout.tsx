@@ -48,7 +48,7 @@ const display = Baloo_Da_2({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | কেক, মিষ্টি ও বেকারি`,
+    default: `${site.name} | তাজা পাউরুটি, দই ও মিষ্টি · ১০০% হালাল`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fff8f1",
+  themeColor: "#ffffff",
   colorScheme: "light", // light only: customers here prefer it
 };
 

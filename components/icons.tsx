@@ -4,6 +4,8 @@ type P = SVGProps<SVGSVGElement>;
 const base = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
 export const LeafIcon = (p: P) => (<svg {...base} {...p}><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7" /></svg>);
+/** Badge with a check: used for the 100% halal promise. */
+export const HalalIcon = (p: P) => (<svg {...base} {...p}><path d="M12 2.8l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.2l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2Z" /><path d="m8.5 12.2 2.3 2.3 4.7-4.8" /></svg>);
 export const SearchIcon = (p: P) => (<svg {...base} {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>);
 export const PhoneIcon = (p: P) => (<svg {...base} {...p}><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z" /></svg>);
 export const MenuIcon = (p: P) => (<svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
@@ -27,11 +29,10 @@ export function LogoMark(p: P) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" {...p}>
       <rect width="40" height="40" rx="12" fill="var(--green)" />
-      {/* Cupcake: wrapper, frosting, cherry */}
-      <path d="M12.5 21h15l-2.2 10.5a1.5 1.5 0 0 1-1.5 1.2h-7.6a1.5 1.5 0 0 1-1.5-1.2Z" fill="#F6B3C4" />
-      <path d="M16.5 22.5l.8 9M20 22.5v9M23.5 22.5l-.8 9" stroke="var(--berry)" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M11 21.5c-1-3.2 1.6-5.2 4-4.6.2-3.4 3.4-5 6.2-3.6 2.6-1.4 6 .6 5.6 3.8 2.6-.4 4.6 2 3.2 4.4Z" fill="#FFF6EA" />
-      <circle cx="21" cy="11.5" r="2.6" fill="var(--berry)" />
+      {/* Bread loaf with score marks and a wheat-gold glow */}
+      <path d="M8.5 22c0-6.4 5.2-10 11.5-10s11.5 3.6 11.5 10v6.2a1.8 1.8 0 0 1-1.8 1.8H10.3a1.8 1.8 0 0 1-1.8-1.8Z" fill="#F3C978" />
+      <path d="M11 21.5c0-4.8 4-7.4 9-7.4s9 2.6 9 7.4" fill="none" stroke="#FFF3D6" strokeWidth="1.6" strokeLinecap="round" opacity=".8" />
+      <path d="M14.5 17.5l2.2 2.6M19 16.2l2.2 2.6M23.5 17.5l2.2 2.6" stroke="#B8752B" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }

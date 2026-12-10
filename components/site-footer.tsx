@@ -18,7 +18,7 @@ export async function SiteFooter() {
             <span><b>{site.name}</b><small>{site.tagline}</small></span>
           </Link>
           <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: "34ch" }}>
-            {site.slogan}। কেক, মিষ্টি, পাউরুটি আর কুকিজ, প্রতিদিন নিজেদের রান্নাঘরে তৈরি। ঘরে ডেলিভারি বা দোকান থেকে সংগ্রহ।
+            {site.slogan}। প্রতিদিন ভোরে সেঁকা পাউরুটি, মাটির হাঁড়ির দই, মিষ্টি আর কেক। সব খাবার ১০০% হালাল। ঘরে ডেলিভারি বা দোকান থেকে সংগ্রহ।
           </p>
         </div>
         <div>
