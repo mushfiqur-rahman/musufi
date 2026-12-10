@@ -12,6 +12,13 @@ import { MAX_QUERY, searchItems, type SearchItem } from "@/lib/search";
 import { taka } from "@/lib/site";
 import { SearchIcon } from "./icons";
 
+// WebMCP form annotations (not in React's types yet, so passed as plain attributes).
+const WEBMCP_FORM: Record<string, string> = {
+  toolname: "search_site",
+  tooldescription: "Search Musufi's bakery products (bread, yogurt/doi, sweets, cakes, cookies) by name in Bangla or English and open the results page.",
+};
+const WEBMCP_QUERY: Record<string, string> = { toolparamdescription: "Search words, e.g. পাউরুটি, মিষ্টি দই or rasgulla" };
+
 export function SearchBox({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const id = useId();
@@ -53,6 +60,8 @@ export function SearchBox({ items }: { items: SearchItem[] }) {
       className="search-box"
       role="search"
       action="/search"
+      // WebMCP declarative tool: lets in-browser agents run the site search.
+      {...WEBMCP_FORM}
       onSubmit={(e) => {
         e.preventDefault();
         const query = q.trim();
@@ -64,6 +73,7 @@ export function SearchBox({ items }: { items: SearchItem[] }) {
         ref={inputRef}
         id={`${id}-q`}
         name="q"
+        {...WEBMCP_QUERY}
         type="search"
         value={q}
         maxLength={MAX_QUERY}

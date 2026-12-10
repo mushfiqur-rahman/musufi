@@ -15,6 +15,7 @@ import { toSearchItem } from "@/lib/search";
 import { getMenuLinks } from "@/lib/menu";
 import { A11yBar, A11Y_BOOT_SCRIPT } from "@/components/a11y-bar";
 import Link from "next/link";
+import { WebMcp, type WebMcpProduct } from "@/components/webmcp";
 import "./globals.css";
 
 // Poppins draws Latin letters and digits; Noto Sans Bengali draws Bangla body text;
@@ -78,6 +79,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     searchItems: products.map((p) => toSearchItem(p, categories.find((c) => c.id === p.category)?.label ?? "", false)),
   };
   const orgJsonLd = storeJsonLd(settings);
+  // Public product data for the in-browser cart tools (WebMCP).
+  const webMcpProducts: WebMcpProduct[] = products.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    art: p.art,
+    image: p.images?.[0]?.src,
+    zones: categories.find((c) => c.id === p.category)?.zones ?? ["dhaka", "outside"],
+    variants: p.variants.map((v) => ({ label: v.label, price: v.price, ...(v.stock !== undefined ? { stock: v.stock } : {}) })),
+  }));
   return (
     // suppressHydrationWarning: the reading-controls script below may set a font size
     // and a class on <html> before React loads; that difference is intended.
@@ -102,6 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <WhatsAppIcon />
           <span>প্রশ্ন আছে?</span>
         </a>
+        <WebMcp products={webMcpProducts} />
         <JsonLd data={orgJsonLd} />
         <JsonLd data={websiteJsonLd()} />
       </body>
