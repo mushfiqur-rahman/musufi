@@ -66,6 +66,11 @@ export function useCart(): CartLine[] {
   return useMemo(() => parse(raw), [raw]);
 }
 
+/** The cart right now, read outside React (e.g. by the WebMCP get_cart tool). */
+export function readCart(): CartLine[] {
+  return parse(readRaw());
+}
+
 export function cartCount(lines: CartLine[]): number {
   return lines.reduce((s, l) => s + l.qty, 0);
 }
