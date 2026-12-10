@@ -7,7 +7,7 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { assertPermission } from "@/lib/admin";
 import {
-  addImage, ARTS, deleteImage, deleteProduct, IMAGE_TYPES, MAX_IMAGE_BYTES, moveImage, PRODUCT_STATUSES, saveCategory,
+  addImage, ARTS, deleteCategory, deleteImage, deleteProduct, IMAGE_TYPES, MAX_IMAGE_BYTES, moveImage, PRODUCT_STATUSES, saveCategory,
   saveProduct, setProductStatus, updateImage, type AdminVariant, type CategoryInput, type ProductInput,
 } from "@/lib/admin-catalog";
 import { audit } from "@/lib/audit";
@@ -227,5 +227,22 @@ export async function saveCategoryAction(_prev: ActionResult | null, form: FormD
     return { ok: true, message: "সংরক্ষণ হয়েছে।", id: savedId };
   } catch (e) {
     return actionError("category.save", e);
+  }
+}
+
+export async function deleteCategoryAction(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  try {
+    const me = await assertPermission("products.manage");
+    const id = wholeNumber(form.get("id"), "id", { min: 1, max: 1_000_000, required: true })!;
+    const r = await deleteCategory(id);
+    if (r === "has-products") return { ok: false, message: "এই ক্যাটাগরিতে পণ্য আছে। আগে পণ্যগুলো অন্য ক্যাটাগরিতে সরান বা মুছুন, অথবা ক্যাটাগরিটি লুকিয়ে রাখুন।" };
+    if (r === "deleted") {
+      await audit(me, "category.delete", "category", id, { label: text(form.get("label"), "নাম", { max: 80 }) });
+      updateTag(CATALOG_TAG);
+      refresh();
+    }
+    return { ok: true, message: "ক্যাটাগরি মুছে ফেলা হয়েছে।" };
+  } catch (e) {
+    return actionError("category.delete", e);
   }
 }

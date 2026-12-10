@@ -328,3 +328,21 @@ export async function saveCategory(id: number | null, c: CategoryInput): Promise
   );
   return id;
 }
+
+/** Deletes a category that has no products. Products must be moved or deleted first. */
+export async function deleteCategory(id: number): Promise<"deleted" | "has-products" | "missing"> {
+  const c = await selectOne<{ n: number }>(
+    "SELECT (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS n FROM categories c WHERE c.id = ?",
+    [id],
+  );
+  if (!c) return "missing";
+  if (Number(c.n) > 0) return "has-products";
+  try {
+    await execute("DELETE FROM categories WHERE id = ?", [id]);
+  } catch (e) {
+    // A product was added to it in the meantime: the foreign key refuses the delete.
+    if ((e as { code?: string }).code === "ER_ROW_IS_REFERENCED_2") return "has-products";
+    throw e;
+  }
+  return "deleted";
+}
