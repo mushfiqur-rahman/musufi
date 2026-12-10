@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CategoryForm } from "@/components/admin/category-form";
+import { DeleteCategory } from "@/components/admin/delete-category";
 import { requirePermission } from "@/lib/admin";
 import { listCategoriesAdmin } from "@/lib/admin-catalog";
 import { bn } from "@/lib/site";
@@ -23,7 +24,7 @@ async function Categories() {
     <>
       <div className="admin-head">
         <h1>ক্যাটাগরি</h1>
-        <p className="lead">দোকানের বিভাগ। একটি খুলে সম্পাদনা করুন। লুকানো ক্যাটাগরির পণ্য দোকানে দেখায় না।</p>
+        <p className="lead">দোকানের বিভাগ। একটি খুলে সম্পাদনা বা মুছুন (শুধু খালি ক্যাটাগরি মোছা যায়)। লুকানো ক্যাটাগরির পণ্য দোকানে দেখায় না।</p>
       </div>
       {list.map((c) => (
         <details key={c.id} className="panel cat-edit">
@@ -33,6 +34,7 @@ async function Categories() {
             <small className="num">{bn(c.products)}টি পণ্য · /category/{c.slug}</small>
           </summary>
           <CategoryForm category={c} />
+          <DeleteCategory id={c.id} label={c.label} products={c.products} />
         </details>
       ))}
       <details className="panel cat-edit">
