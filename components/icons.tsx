@@ -27,8 +27,11 @@ export function LogoMark(p: P) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" {...p}>
       <rect width="40" height="40" rx="12" fill="var(--green)" />
-      <path d="M11 29c0-10 6-16 18-18-1 12-7 18-17 18m-1 0 9-9" fill="none" stroke="var(--on-green)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="28" cy="28" r="3" fill="var(--honey)" />
+      {/* Cupcake: wrapper, frosting, cherry */}
+      <path d="M12.5 21h15l-2.2 10.5a1.5 1.5 0 0 1-1.5 1.2h-7.6a1.5 1.5 0 0 1-1.5-1.2Z" fill="#F6B3C4" />
+      <path d="M16.5 22.5l.8 9M20 22.5v9M23.5 22.5l-.8 9" stroke="var(--berry)" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M11 21.5c-1-3.2 1.6-5.2 4-4.6.2-3.4 3.4-5 6.2-3.6 2.6-1.4 6 .6 5.6 3.8 2.6-.4 4.6 2 3.2 4.4Z" fill="#FFF6EA" />
+      <circle cx="21" cy="11.5" r="2.6" fill="var(--berry)" />
     </svg>
   );
 }

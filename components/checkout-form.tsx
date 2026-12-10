@@ -47,6 +47,9 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
   const [me, setMe] = useState<Me | null>(null);
   const [fields, setFields] = useState({ name: "", phone: "", email: "" });
   const [addr, setAddr] = useState<AddressValue>(emptyAddress);
+  // Home delivery, or the customer collects at the shop (when the owner allows it).
+  const [fulfilment, setFulfilment] = useState<"delivery" | "pickup">("delivery");
+  const pickup = config.pickup.enabled && fulfilment === "pickup";
   const [errors, setErrors] = useState<Partial<Record<"name" | "phone" | "email", string>>>({});
   const [addrErrors, setAddrErrors] = useState<AddressErrors>({});
   const [step, setStep] = useState<"form" | "code">("form");
@@ -83,8 +86,8 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
 
   const lines = items.map(({ slug, variant, qty }) => ({ slug, variant, qty }));
   // The delivery zone follows the chosen district (Dhaka district = inside Dhaka).
-  const zone: DeliveryZone | null = addr.districtId ? zoneForDistrict(addr.districtId, config.dhakaDistrictIds) : null;
-  const zoneAllowed = zone === null || zones.includes(zone);
+  const zone: DeliveryZone | null = !pickup && addr.districtId ? zoneForDistrict(addr.districtId, config.dhakaDistrictIds) : null;
+  const zoneAllowed = pickup || zone === null || zones.includes(zone);
   const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
   const fee = zone ? deliveryFee(config, zone, subtotal) : 0;
   const discount = coupon ? Math.min(coupon.discount, subtotal + fee) : 0;
@@ -97,7 +100,7 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
     if (!c || empty) return;
     setCouponMsg(null);
     try {
-      const r = await postJson("/api/coupon", { code: c, items: lines, districtId: addr.districtId || null });
+      const r = await postJson("/api/coupon", { code: c, items: lines, districtId: pickup ? null : addr.districtId || null });
       if (r.ok && r.body.ok) {
         setCoupon({ code: c.toUpperCase(), discount: Number(r.body.discount), message: String(r.body.message) });
         setCouponMsg({ ok: true, text: String(r.body.message) });
@@ -118,14 +121,14 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
     if (fields.name.trim().length < 2) e.name = "আপনার নাম দিন।";
     if (!BD_MOBILE.test(phone)) e.phone = "১১ সংখ্যার মোবাইল নম্বর দিন, যেমন ০১৭১২৩৪৫৬৭৮";
     if (!me && !EMAIL_RE.test(fields.email.trim())) e.email = "সঠিক ইমেইল ঠিকানা দিন, যেমন name@gmail.com";
-    const ae = checkAddress(addr);
+    const ae = pickup ? {} : checkAddress(addr);
     setErrors(e);
     setAddrErrors(ae);
     const first = (["name", "phone"] as const).find((k) => e[k]) ?? (Object.keys(ae)[0] as keyof AddressValue | undefined) ?? (e.email ? "email" : undefined);
     if (first) document.getElementById(`${id}-${first}`)?.focus();
     if (first) return false;
     if (!zoneAllowed) {
-      setStatus({ kind: "bad", text: "এই ঠিকানায় সব পণ্য পাঠানো যায় না (মাছ শুধু ঢাকার ভেতরে)। ঢাকার ঠিকানা দিন বা সেই পণ্য সরিয়ে দিন।" });
+      setStatus({ kind: "bad", text: "এই ঠিকানায় সব পণ্য পাঠানো যায় না। ঢাকার ঠিকানা দিন বা সেই পণ্য সরিয়ে দিন।" });
       return false;
     }
     return true;
@@ -138,7 +141,8 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
         items: lines,
         name: fields.name.trim(),
         phone: toLatinDigits(fields.phone).replace(/\D/g, ""),
-        address: {
+        fulfilment: pickup ? "pickup" : "delivery",
+        address: pickup ? null : {
           divisionId: addr.divisionId, districtId: addr.districtId, upazilaId: addr.upazilaId,
           localId: addr.localId === "" ? null : addr.localId, line: addr.line.trim(),
         },
@@ -263,9 +267,32 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
             <input id={`${id}-pw`} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} maxLength={128} />
           </div>
         )}
-        <AddressPicker id={id} config={config} value={addr} onChange={(a) => { setAddr(a); setAddrErrors({}); }} errors={addrErrors} />
-        {!zones.includes("outside") && <p className="zone-note">{items.length > 1 ? "কার্টের কিছু পণ্য" : "এই পণ্য"} এখন শুধু ঢাকার ভেতরে ডেলিভারি হয়।</p>}
-        {!zoneAllowed && <p className="notice bad" role="alert">এই ঠিকানায় সব পণ্য পাঠানো যায় না। ঢাকা জেলার ঠিকানা দিন।</p>}
+        {config.pickup.enabled && (
+          <fieldset className="fulfil">
+            <legend>কীভাবে নেবেন?</legend>
+            <label className={`fulfil-opt${!pickup ? " on" : ""}`}>
+              <input type="radio" name={`${id}-fulfil`} value="delivery" checked={!pickup} onChange={() => setFulfilment("delivery")} />
+              <span><b>হোম ডেলিভারি</b><small>আপনার ঠিকানায় পৌঁছে দেব</small></span>
+            </label>
+            <label className={`fulfil-opt${pickup ? " on" : ""}`}>
+              <input type="radio" name={`${id}-fulfil`} value="pickup" checked={pickup} onChange={() => setFulfilment("pickup")} />
+              <span><b>দোকান থেকে নেব</b><small>ডেলিভারি চার্জ নেই</small></span>
+            </label>
+          </fieldset>
+        )}
+        {pickup ? (
+          <div className="pickup-info" id={`${id}-fh`}>
+            <p><b>দোকানের ঠিকানা:</b> {config.shopAddress}</p>
+            {config.shopHours && <p><b>খোলা:</b> {config.shopHours}</p>}
+            {config.pickup.note && <p>{config.pickup.note}</p>}
+          </div>
+        ) : (
+          <>
+            <AddressPicker id={id} config={config} value={addr} onChange={(a) => { setAddr(a); setAddrErrors({}); }} errors={addrErrors} />
+            {!zones.includes("outside") && <p className="zone-note">{items.length > 1 ? "কার্টের কিছু পণ্য" : "এই পণ্য"} এখন শুধু ঢাকার ভেতরে ডেলিভারি হয়।</p>}
+            {!zoneAllowed && <p className="notice bad" role="alert">এই ঠিকানায় সব পণ্য পাঠানো যায় না। ঢাকা জেলার ঠিকানা দিন{config.pickup.enabled ? " বা দোকান থেকে নিন" : ""}।</p>}
+          </>
+        )}
       </fieldset>
 
       <details className="coupon-box" open={Boolean(coupon)}>
@@ -282,9 +309,9 @@ export function CheckoutForm({ items, zones, config, disabled = false, onPlaced,
         {items.map((it) => (
           <div key={`${it.slug}-${it.variant}`}><span>{it.name} {it.label} × {bn(it.qty)}</span><span>{taka(it.price * it.qty)}</span></div>
         ))}
-        <div><span>ডেলিভারি</span><span>{zone ? taka(fee) : "জেলা বেছে নিলে দেখাবে"}</span></div>
+        <div><span>ডেলিভারি</span><span>{pickup ? "দোকান থেকে নেবেন · ৳০" : zone ? taka(fee) : "জেলা বেছে নিলে দেখাবে"}</span></div>
         {discount > 0 && <div className="discount"><span>কুপন {coupon?.code}</span><span>−{taka(discount)}</span></div>}
-        <div className="grand"><span>মোট, হাতে পেয়ে দিবেন</span><span>{taka(total)}</span></div>
+        <div className="grand"><span>{pickup ? "মোট, দোকানে নেওয়ার সময় দিবেন" : "মোট, হাতে পেয়ে দিবেন"}</span><span>{taka(total)}</span></div>
       </div>
 
       {step === "code" && (

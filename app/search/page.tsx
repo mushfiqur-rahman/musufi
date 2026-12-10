@@ -39,7 +39,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
 
       <header className="cat-head">
         <h1>{q ? <>“{q}” খুঁজে {bn(found.length)}টি পণ্য পাওয়া গেছে</> : "পণ্য খুঁজুন"}</h1>
-        {!q && <p className="lead">উপরের খোঁজার ঘরে পণ্যের নাম লিখুন, যেমন: মধু, চিংড়ি, চুইঝাল।</p>}
+        {!q && <p className="lead">উপরের খোঁজার ঘরে পণ্যের নাম লিখুন, যেমন: কেক, রসমালাই, কুকিজ।</p>}
       </header>
 
       <section className="block" style={{ paddingTop: 24 }} aria-label="খোঁজার ফল">

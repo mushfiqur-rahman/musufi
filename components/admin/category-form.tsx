@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { saveCategoryAction } from "@/app/admin/actions/products";
 import type { AdminCategory } from "@/lib/admin-catalog";
+import { artLabels } from "@/lib/products";
 import type { ActionResult } from "@/lib/validate";
 import { Field, RowEditor } from "./row-editor";
 
@@ -42,6 +43,13 @@ export function CategoryForm({ category }: { category: AdminCategory | null }) {
         <label className="mini-field check"><input type="checkbox" checked={f.zones.includes("dhaka")} onChange={(e) => zone("dhaka", e.target.checked)} /><span>ঢাকার ভেতরে</span></label>
         <label className="mini-field check"><input type="checkbox" checked={f.zones.includes("outside")} onChange={(e) => zone("outside", e.target.checked)} /><span>ঢাকার বাইরে</span></label>
       </fieldset>
+      <div className="field">
+        <label htmlFor={`${idp}-a`}>টাইলের আঁকা ছবি</label>
+        <select id={`${idp}-a`} value={f.art ?? ""} onChange={(e) => set("art", e.target.value || null)}>
+          <option value="">কোনোটি না</option>
+          {Object.entries(artLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </div>
       <div className="field">
         <label htmlFor={`${idp}-st`}>অবস্থা</label>
         <select id={`${idp}-st`} value={f.status} onChange={(e) => set("status", e.target.value as State["status"])}>

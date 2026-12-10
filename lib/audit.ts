@@ -71,6 +71,7 @@ export const actionLabel: Record<string, string> = {
   "product.image.update": "ছবির তথ্য",
   "category.update": "ক্যাটাগরি সম্পাদনা",
   "category.delete": "ক্যাটাগরি মুছে ফেলা",
+  "category.delete_all": "সব ক্যাটাগরি মুছে ফেলা",
   "category.create": "নতুন ক্যাটাগরি",
   "staff.role": "স্টাফের ভূমিকা",
   "staff.remove": "স্টাফ বাদ",

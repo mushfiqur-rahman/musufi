@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_Bengali, Poppins } from "next/font/google";
+import { Baloo_Da_2, Noto_Sans_Bengali, Poppins } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { WhatsAppIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
@@ -17,7 +17,8 @@ import { A11yBar, A11Y_BOOT_SCRIPT } from "@/components/a11y-bar";
 import Link from "next/link";
 import "./globals.css";
 
-// Poppins draws Latin letters and digits; Noto Serif Bengali draws Bangla.
+// Poppins draws Latin letters and digits; Noto Sans Bengali draws Bangla body text;
+// Baloo Da 2 (rounded, friendly) draws headings, prices and the logo.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -30,9 +31,16 @@ const poppins = Poppins({
 
 // Variable font: one file covers every weight (400–700 used), so it is lighter
 // than loading separate weights. Preloaded because almost all text is Bangla.
-const bangla = Noto_Serif_Bengali({
+const bangla = Noto_Sans_Bengali({
   variable: "--font-bangla",
   subsets: ["bengali"],
+  weight: "variable",
+  display: "swap",
+});
+
+const display = Baloo_Da_2({
+  variable: "--font-display",
+  subsets: ["bengali", "latin"],
   weight: "variable",
   display: "swap",
 });
@@ -40,7 +48,7 @@ const bangla = Noto_Serif_Bengali({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | লোনা পানির মাছ, চুইঝাল ও খাঁটি ঘরের খাবার`,
+    default: `${site.name} | কেক, মিষ্টি ও বেকারি`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -51,14 +59,14 @@ export const metadata: Metadata = {
     locale: "bn_BD",
     siteName: site.name,
     url: site.url,
-    title: `${site.name} | লোনা পানির মাছ, চুইঝাল ও খাঁটি ঘরের খাবার`,
+    title: `${site.name} | কেক, মিষ্টি ও বেকারি`,
     description: site.description,
   },
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fff8f1",
   colorScheme: "light", // light only: customers here prefer it
 };
 
@@ -73,7 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the reading-controls script below may set a font size
     // and a class on <html> before React loads; that difference is intended.
-    <html lang="bn" data-scroll-behavior="smooth" className={`${poppins.variable} ${bangla.variable}`} suppressHydrationWarning>
+    <html lang="bn" data-scroll-behavior="smooth" className={`${poppins.variable} ${bangla.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
       </head>

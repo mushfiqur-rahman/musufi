@@ -11,7 +11,7 @@ export const PRODUCT_STATUSES = ["draft", "published", "hidden"] as const;
 export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
 export const productStatusLabel: Record<ProductStatus, string> = { draft: "খসড়া", published: "প্রকাশিত", hidden: "লুকানো" };
 
-export const ARTS = ["bottle", "jar", "ghee", "pickle", "gur", "muri", "fish", "prawn", "stem"] as const;
+export const ARTS = ["cake", "cupcake", "cookie", "bread", "croissant", "mishti", "kalojam", "sandesh", "bottle", "jar", "ghee", "pickle", "gur", "muri", "fish", "prawn", "stem"] as const;
 
 // ---------- Types ----------
 
@@ -345,4 +345,24 @@ export async function deleteCategory(id: number): Promise<"deleted" | "has-produ
     throw e;
   }
   return "deleted";
+}
+
+export type DeleteAllResult = { products: number; categories: number; keptProducts: number; keptCategories: number };
+
+/**
+ * Removes every category and every product, in one transaction. Products that
+ * were ever ordered can't be deleted (order history), so they and their
+ * categories are hidden instead and reported back as "kept".
+ */
+export async function deleteAllCategories(): Promise<DeleteAllResult> {
+  return transaction(async (conn) => {
+    const ordered = `SELECT DISTINCT v.product_id FROM order_items i JOIN product_variants v ON v.id = i.variant_id`;
+    const [p] = await conn.query<ResultSetHeader>(`DELETE FROM products WHERE id NOT IN (SELECT product_id FROM (${ordered}) o)`);
+    const [c] = await conn.query<ResultSetHeader>(
+      "DELETE FROM categories WHERE id NOT IN (SELECT category_id FROM (SELECT DISTINCT category_id FROM products) x)",
+    );
+    const [kp] = await conn.query<ResultSetHeader>("UPDATE products SET status = 'hidden', publish_at = NULL");
+    const [kc] = await conn.query<ResultSetHeader>("UPDATE categories SET status = 'hidden'");
+    return { products: p.affectedRows, categories: c.affectedRows, keptProducts: kp.affectedRows, keptCategories: kc.affectedRows };
+  });
 }

@@ -18,7 +18,7 @@ export function SettingsForm({ s, groups }: { s: StoreSettings; groups: District
         <div className="grid-2">
           <label className="mini-field"><span>ফোন (অর্ডারের জন্য)</span><input name="phone" defaultValue={s.contact.phone} inputMode="numeric" required /></label>
           <label className="mini-field"><span>হোয়াটসঅ্যাপ নম্বর</span><input name="whatsapp" defaultValue={s.contact.whatsapp.replace(/^88/, "")} inputMode="numeric" required /></label>
-          <label className="mini-field"><span>ঠিকানা</span><input name="address" defaultValue={s.contact.address} maxLength={160} /></label>
+          <label className="mini-field"><span>দোকানের ঠিকানা</span><input name="address" defaultValue={s.contact.address} maxLength={160} /></label>
           <label className="mini-field"><span>জেলা</span><input name="district" defaultValue={s.contact.district} maxLength={60} /></label>
           <label className="mini-field"><span>খোলা থাকার সময়</span><input name="hours" defaultValue={s.contact.hours} maxLength={80} /></label>
           <label className="mini-field"><span>প্রতিষ্ঠাতার নাম</span><input name="founder" defaultValue={s.contact.founder} maxLength={80} /></label>
@@ -56,6 +56,13 @@ export function SettingsForm({ s, groups }: { s: StoreSettings; groups: District
             </details>
           ))}
         </fieldset>
+      </section>
+
+      <section className="panel" aria-labelledby="st-pickup">
+        <h2 id="st-pickup">দোকান থেকে নেওয়া (পিকআপ)</h2>
+        <label className="mini-field check"><input type="checkbox" name="pickup" value="1" defaultChecked={s.pickup.enabled} /><span>ক্রেতা চাইলে দোকান থেকে নিতে পারবেন (ডেলিভারি চার্জ নেই)</span></label>
+        <label className="mini-field"><span>ক্রেতার জন্য নির্দেশনা</span><input name="pickupNote" defaultValue={s.pickup.note} maxLength={200} /></label>
+        <p className="hint">দোকানের ঠিকানা আর খোলা থাকার সময় উপরের ‘যোগাযোগ’ থেকে নেওয়া হয়।</p>
       </section>
 
       <section className="panel" aria-labelledby="st-pay">

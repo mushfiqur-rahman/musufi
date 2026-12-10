@@ -18,7 +18,7 @@ export async function SiteFooter() {
             <span><b>{site.name}</b><small>{site.tagline}</small></span>
           </Link>
           <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: "34ch" }}>
-            {site.slogan}। লোনা পানির মাছ, খুলনার চুইঝাল আর খাঁটি ঘরের খাবার, উৎস যাচাই করে বাছাই করা।
+            {site.slogan}। কেক, মিষ্টি, পাউরুটি আর কুকিজ, প্রতিদিন নিজেদের রান্নাঘরে তৈরি। ঘরে ডেলিভারি বা দোকান থেকে সংগ্রহ।
           </p>
         </div>
         <div>

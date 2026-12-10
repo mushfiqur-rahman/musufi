@@ -6,7 +6,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { saveProductAction } from "@/app/admin/actions/products";
 import type { AdminProduct, AdminVariant } from "@/lib/admin-catalog";
-import { tasteLabels, type Taste, type TasteKey } from "@/lib/products";
+import { artLabels, tasteLabels, type Taste, type TasteKey } from "@/lib/products";
 import type { ActionResult } from "@/lib/validate";
 import { Field, RowEditor } from "./row-editor";
 
@@ -38,9 +38,6 @@ type FormState = {
 };
 type VariantState = { id?: number; label: string; price: string; compareAt: string; cost: string; sku: string; stock: string; lowStock: string };
 
-const ART_LABEL: Record<string, string> = {
-  "": "কোনোটি না", bottle: "বোতল", jar: "বয়াম", ghee: "ঘি", pickle: "আচার", gur: "গুড়", muri: "মুড়ি", fish: "মাছ", prawn: "চিংড়ি", stem: "কাণ্ড (চুইঝাল)",
-};
 const TASTE_KEYS = Object.keys(tasteLabels) as TasteKey[];
 
 const s = (v: number | null | undefined) => (v === null || v === undefined ? "" : String(v));
@@ -188,7 +185,7 @@ export function ProductForm({ product, categories, allProducts }: { product: Adm
         />
         <RowEditor
           legend="প্রশ্নভিত্তিক বিবরণ"
-          hint="শিরোনাম প্রশ্ন আকারে লিখুন, নিচে সরাসরি উত্তর। যেমন: ‘খাঁটি মধু চিনবেন কীভাবে?’"
+          hint="শিরোনাম প্রশ্ন আকারে লিখুন, নিচে সরাসরি উত্তর। যেমন: ‘কেকটি খেতে কেমন?’"
           rows={f.sections}
           onChange={(rows) => set("sections", rows)}
           blank={() => ({ q: "", a: "" })}
@@ -287,7 +284,7 @@ export function ProductForm({ product, categories, allProducts }: { product: Adm
           <div className="field">
             <label htmlFor="pf-art">ছবি না থাকলে আঁকা ছবি</label>
             <select id="pf-art" value={f.art} onChange={(e) => set("art", e.target.value)}>
-              {Object.entries(ART_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {Object.entries({ "": "কোনোটি না", ...artLabels }).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
           <div className="field">

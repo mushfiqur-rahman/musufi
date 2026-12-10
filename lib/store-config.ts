@@ -14,6 +14,8 @@ export type StoreSettings = {
   /** Free delivery when the items cost at least this much; null = never. */
   freeDeliveryOver: number | null;
   payments: { cod: boolean; bkash: string; nagad: string };
+  /** Customers may collect the order at the shop (contact.address) for free. */
+  pickup: { enabled: boolean; note: string };
 };
 
 /** What lib/site.ts had before settings existed; used until the owner saves. */
@@ -26,12 +28,16 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   dhakaDistrictIds: [DHAKA_DISTRICT_ID],
   freeDeliveryOver: null,
   payments: { cod: true, bkash: "", nagad: "" },
+  pickup: { enabled: true, note: "অর্ডার তৈরি হলে ফোনে জানাব, তারপর দোকান থেকে নিয়ে যান।" },
 };
 
 /** The subset the browser needs (no internal fields). */
-export type PublicConfig = Pick<StoreSettings, "delivery" | "dhakaDistrictIds" | "freeDeliveryOver" | "payments"> & {
+export type PublicConfig = Pick<StoreSettings, "delivery" | "dhakaDistrictIds" | "freeDeliveryOver" | "payments" | "pickup"> & {
   phone: string;
   whatsapp: string;
+  /** Shop address and hours, shown when the customer picks shop pickup. */
+  shopAddress: string;
+  shopHours: string;
 };
 
 export function publicConfig(s: StoreSettings): PublicConfig {
@@ -40,6 +46,9 @@ export function publicConfig(s: StoreSettings): PublicConfig {
     dhakaDistrictIds: s.dhakaDistrictIds,
     freeDeliveryOver: s.freeDeliveryOver,
     payments: s.payments,
+    pickup: s.pickup,
+    shopAddress: s.contact.address,
+    shopHours: s.contact.hours,
     phone: s.contact.phone,
     whatsapp: s.contact.whatsapp,
   };
@@ -80,5 +89,6 @@ export function withDefaults(saved: unknown): StoreSettings {
     dhakaDistrictIds: Array.isArray(s.dhakaDistrictIds) && s.dhakaDistrictIds.length ? s.dhakaDistrictIds.map(Number).filter(Number.isInteger) : d.dhakaDistrictIds,
     freeDeliveryOver: typeof s.freeDeliveryOver === "number" ? s.freeDeliveryOver : d.freeDeliveryOver,
     payments: { ...d.payments, ...(s.payments ?? {}) },
+    pickup: { ...d.pickup, ...(s.pickup ?? {}) },
   };
 }

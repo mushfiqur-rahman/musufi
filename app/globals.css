@@ -80,29 +80,34 @@ dialog {
   display: none !important;
 }
 
-/* Musufi design tokens. Calm forest green, honey accent used sparingly. */
+/* Musufi bakery design tokens: warm cream background, chocolate as the main
+   colour, strawberry and caramel as accents. (Token names are historical:
+   --green is the brand colour, --leaf-* are its soft tints.) */
 :root {
   color-scheme: light; /* light only: no dark mode */
-  --bg: #f5f8f4;
+  --bg: #fff8f1;
   --surface: #ffffff;
-  --leaf-50: #eef7ec;
-  --leaf-100: #d6ecd1;
-  --green: #097f00;
-  --green-deep: #066300;
-  --fg: #1a2820;
-  --muted: #55665b;
-  --line: #dce5dd;
-  --honey: #e9b949;
-  --honey-soft: #fbf0d3;
-  --honey-ink: #6a4a0c;
+  --leaf-50: #fff0e6;
+  --leaf-100: #f8d9c6;
+  --green: #7b3420;
+  --green-deep: #5a2215;
+  --fg: #2e1a12;
+  --muted: #6e5448;
+  --line: #f0dfd2;
+  --honey: #e8a33d;
+  --honey-soft: #fdebcc;
+  --honey-ink: #6b3f08;
+  --berry: #d23e64;
+  --berry-soft: #fde4ea;
+  --cream: #fff4e2;
   --wa: #1f7a4d;
   --danger: #b3261e;
   --on-green: #ffffff;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --shadow-sm: 0 1px 2px rgb(23 63 42 / 0.06);
-  --shadow-md: 0 1px 2px rgb(23 63 42 / 0.05), 0 8px 24px rgb(23 63 42 / 0.08);
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --shadow-sm: 0 1px 2px rgb(91 34 21 / 0.06);
+  --shadow-md: 0 1px 2px rgb(91 34 21 / 0.05), 0 10px 28px rgb(91 34 21 / 0.10);
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.2rem;
@@ -126,8 +131,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family:
-    var(--font-poppins), var(--font-bangla), "Noto Serif Bengali",
-    "Noto Sans Bengali", system-ui, sans-serif;
+    var(--font-poppins), var(--font-bangla), "Noto Sans Bengali", system-ui, sans-serif;
   font-size: var(--step-0);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -870,13 +874,13 @@ a {
 /* Process band */
 .band {
   background: var(--green-deep);
-  color: #eaf3ec;
+  color: #fbe9dc;
 }
 .band h2 {
   color: #fff;
 }
 .band .sec-head p {
-  color: #b9d3c1;
+  color: #e9c9b4;
 }
 .steps {
   list-style: none;
@@ -914,7 +918,7 @@ a {
   font-weight: 600;
 }
 .steps p {
-  color: #c7dccd;
+  color: #ecd3c2;
   font-size: var(--step--1);
 }
 @media (min-width: 820px) {
@@ -2540,7 +2544,7 @@ legend {
 }
 .stat.big.pos span,
 .stat.big.pos small {
-  color: #b9d3c1;
+  color: #e9c9b4;
 }
 .stat.big.neg {
   background: #f8e3e1;
@@ -3131,7 +3135,7 @@ legend {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 2px solid #097f00;
+  border-bottom: 2px solid #7b3420;
   padding-bottom: 12px;
 }
 .inv-head small,
@@ -3142,7 +3146,7 @@ legend {
 }
 .inv-brand {
   font-size: 1.5rem;
-  color: #097f00;
+  color: #7b3420;
 }
 .inv-meta {
   text-align: right;
@@ -3755,4 +3759,392 @@ html.a11y-bold body :is(p, li, a, span, label, input, select, textarea, small, t
   .cart-layout {
     grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
   }
+}
+
+/* =====================================================================
+   Bakery theme: warm, rounded, appetising. Layered on top of the base
+   styles above; only overrides and new components live here.
+   ===================================================================== */
+
+/* Rounded display face for headings, prices and the logo. */
+h1,
+h2,
+h3,
+.logo b,
+.price b,
+.hp-price b,
+.mood b,
+.steps li::before {
+  font-family: var(--font-display), var(--font-bangla), "Noto Sans Bengali", system-ui, sans-serif;
+}
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.price b,
+.hp-price b {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Buttons: soft pills; the main action is chocolate, hover warms to berry. */
+.btn {
+  border-radius: 999px;
+}
+.btn-primary {
+  box-shadow: 0 6px 16px -6px rgb(123 52 32 / 0.55);
+}
+.btn-primary:hover {
+  background: var(--berry);
+}
+
+/* Hero: cream-to-peach wash with soft "frosting" blobs. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(38rem 24rem at 92% 8%, rgb(246 179 196 / 0.45), transparent 70%),
+    radial-gradient(30rem 20rem at 4% 96%, rgb(247 222 149 / 0.45), transparent 70%),
+    linear-gradient(180deg, var(--cream), var(--bg));
+}
+.hero h1 em {
+  color: var(--berry);
+  background: linear-gradient(transparent 62%, var(--berry-soft) 62%);
+  border-radius: 4px;
+}
+.slogan {
+  border-left: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--berry);
+  box-shadow: var(--shadow-sm);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.hero-cats a {
+  border-color: var(--line);
+}
+.hero-cats a:hover {
+  background: var(--berry);
+  border-color: var(--berry);
+}
+.hero-pick {
+  border: 0;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 24px 48px -20px rgb(91 34 21 / 0.35);
+}
+.hp-media .photo-slot.art {
+  background: radial-gradient(circle at 50% 60%, #ffe3ea, var(--leaf-50) 70%);
+}
+.hp-taste {
+  font-family: var(--font-display), var(--font-bangla), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--berry);
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pick {
+    transform: none;
+  }
+}
+
+/* Promise bar */
+.promise svg {
+  background: var(--berry-soft);
+  color: var(--berry);
+}
+
+/* Illustrations sit on a soft plate-coloured background. */
+.photo-slot.art,
+.card .media {
+  background: radial-gradient(circle at 50% 58%, #fff 0, var(--leaf-50) 72%);
+}
+.photo-slot:not(.art):not(.photo) {
+  background: repeating-linear-gradient(135deg, var(--leaf-50) 0 14px, #fbe6d8 14px 15px);
+}
+
+/* Cards: rounder, lift on hover, taste line stands out. */
+.card {
+  border-color: var(--line);
+}
+.card:hover {
+  border-color: var(--leaf-100);
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  }
+}
+.taste-line {
+  background: var(--berry-soft);
+  color: var(--fg);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.taste-line span {
+  color: var(--berry);
+}
+.tag {
+  background: var(--berry);
+  color: #fff;
+}
+.tag.green {
+  background: var(--green);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--berry);
+  border-color: var(--berry);
+}
+.sizes button[aria-pressed="true"] {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+  color: var(--green-deep);
+}
+
+/* Category tiles */
+.cat-tiles a:hover {
+  border-color: var(--berry);
+}
+.ct-text b {
+  font-family: var(--font-display), var(--font-bangla), sans-serif;
+  font-size: 1.1rem;
+}
+
+/* Process band: chocolate with a sprinkle pattern. */
+.band {
+  background:
+    radial-gradient(circle at 12px 12px, rgb(246 179 196 / 0.22) 2px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle at 34px 30px, rgb(247 222 149 / 0.2) 2px, transparent 2.5px) 0 0 / 46px 46px,
+    var(--green-deep);
+}
+.steps li::before {
+  background: #f6b3c4;
+  color: var(--green-deep);
+}
+
+/* ---------- Taste finder (home page) ---------- */
+.taste-finder {
+  display: grid;
+  gap: 20px;
+}
+.moods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .moods {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+.mood {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  text-align: start;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.mood:hover {
+  border-color: var(--berry);
+}
+.mood[aria-pressed="true"] {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+  box-shadow: 0 8px 20px -12px rgb(210 62 100 / 0.6);
+}
+.mood-emoji {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.mood b {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.mood small {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ---------- Visit the shop ---------- */
+.shop-card {
+  background:
+    radial-gradient(20rem 12rem at 100% 0, rgb(246 179 196 / 0.35), transparent 70%),
+    var(--surface);
+}
+.shop-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.shop-facts div {
+  display: grid;
+  gap: 2px;
+}
+.shop-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--berry);
+}
+.shop-facts dt svg {
+  width: 16px;
+  height: 16px;
+}
+.shop-facts dd {
+  margin: 0;
+  font-size: 1.02rem;
+}
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Checkout: delivery or shop pickup ---------- */
+.fulfil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.fulfil legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.fulfil-opt {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.fulfil-opt.on {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+}
+.fulfil-opt:focus-within {
+  outline: 3px solid var(--honey);
+  outline-offset: 2px;
+}
+.fulfil-opt input {
+  margin-top: 5px;
+  accent-color: var(--berry);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.fulfil-opt span {
+  display: grid;
+  line-height: 1.35;
+}
+.fulfil-opt small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.pickup-info {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  border: 1px dashed var(--honey);
+  font-size: 0.95rem;
+}
+
+/* Product page taste guide: the craving section. */
+.taste {
+  background:
+    radial-gradient(24rem 14rem at 100% 0, rgb(246 179 196 / 0.3), transparent 70%),
+    var(--surface);
+  border-color: var(--leaf-100);
+}
+.taste h2 {
+  font-size: var(--step-2);
+}
+.meter i.on {
+  background: linear-gradient(90deg, #f08aa6, var(--berry));
+  border-color: transparent;
+}
+.feel div {
+  background: var(--cream);
+}
+.pairs li {
+  background: var(--berry-soft);
+  border-color: transparent;
+}
+
+/* Compact taste card beside the price on product pages. */
+.taste-mini {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(16rem 8rem at 100% 0, rgb(246 179 196 / 0.4), transparent 70%),
+    var(--berry-soft);
+}
+.tm-line {
+  font-family: var(--font-display), var(--font-bangla), sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tm-line span {
+  color: var(--berry);
+}
+.tm-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px 18px;
+  margin: 0;
+}
+.tm-bars div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.tm-bars dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.tm-bars dd {
+  margin: 0;
+}
+.tm-bars .meter i {
+  background: #fff;
+  border-color: #f4c7d3;
+}
+.tm-bars .meter i.on {
+  background: linear-gradient(90deg, #f08aa6, var(--berry));
+}
+.tm-feel {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.tm-feel b {
+  color: var(--fg);
 }

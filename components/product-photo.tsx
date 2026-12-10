@@ -45,6 +45,19 @@ const C = {
   silverDark: "#8C9BA1",
   ink: "#24302A",
   hi: "#FFFFFF",
+  // Bakery set
+  choco: "#5B3120",
+  chocoLight: "#7E4A2E",
+  crust: "#C9792F",
+  crustLight: "#E7A957",
+  butter: "#F7DE95",
+  icing: "#FFF6EA",
+  berry: "#D9435F",
+  pink: "#F6B3C4",
+  pinkDeep: "#E98AA3",
+  plate: "#F3E7D6",
+  syrup: "#F5D9A6",
+  pista: "#8DB25A",
 };
 
 const Label = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) => (
@@ -55,6 +68,88 @@ const Label = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) =
 );
 
 const shapes: Record<Art, React.ReactNode> = {
+
+  cake: (
+    <>
+      <ellipse cx="100" cy="164" rx="70" ry="10" fill={C.plate} />
+      <path d="M44 92h112v64a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6Z" fill={C.choco} />
+      <rect x="44" y="118" width="112" height="8" fill={C.pink} />
+      <path d="M44 92h112v12c-6 0-6 12-12 12s-6-10-12-10-6 16-12 16-6-12-12-12-6 8-12 8-6-14-12-14-6 10-12 10-6-8-12-8-6 6-12 6Z" fill={C.icing} />
+      <ellipse cx="100" cy="92" rx="56" ry="10" fill={C.icing} />
+      <g fill={C.pink}><circle cx="62" cy="88" r="6" /><circle cx="84" cy="84" r="6" /><circle cx="116" cy="84" r="6" /><circle cx="138" cy="88" r="6" /></g>
+      <circle cx="100" cy="76" r="9" fill={C.berry} />
+      <path d="M100 67c2-8 8-12 14-12" stroke={C.green} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <circle cx="97" cy="73" r="2.5" fill={C.hi} opacity=".6" />
+      <path d="M52 132v20" stroke={C.hi} strokeOpacity=".18" strokeWidth="6" strokeLinecap="round" />
+    </>
+  ),
+  cupcake: (
+    <>
+      <path d="M58 104h84l-12 66H70Z" fill={C.pinkDeep} />
+      <g stroke={C.pink} strokeWidth="5"><path d="M72 106l6 62" /><path d="M90 106l2 62" /><path d="M110 106l-2 62" /><path d="M128 106l-6 62" /></g>
+      <path d="M50 108c-8-14 4-26 18-24 0-16 16-24 30-18 6-12 24-10 28 2 14-4 28 6 24 20 12 2 18 12 12 20Z" fill={C.icing} />
+      <path d="M66 92c10-6 22-4 30 2M104 76c10-4 20 0 24 6" stroke={C.pink} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <g fill={C.berry}><rect x="70" y="96" width="6" height="3" rx="1.5" transform="rotate(30 73 97)" /><rect x="118" y="94" width="6" height="3" rx="1.5" transform="rotate(-25 121 95)" /><rect x="96" y="88" width="6" height="3" rx="1.5" /></g>
+      <g fill={C.pista}><rect x="84" y="82" width="6" height="3" rx="1.5" transform="rotate(-30 87 83)" /><rect x="128" y="102" width="6" height="3" rx="1.5" transform="rotate(40 131 103)" /></g>
+      <circle cx="100" cy="56" r="10" fill={C.berry} />
+      <path d="M100 46c2-8 8-12 14-12" stroke={C.green} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <circle cx="96" cy="52" r="3" fill={C.hi} opacity=".6" />
+    </>
+  ),
+  cookie: (
+    <>
+      <circle cx="80" cy="120" r="46" fill={C.crust} />
+      <circle cx="80" cy="120" r="40" fill={C.crustLight} />
+      <g fill={C.choco}><circle cx="66" cy="104" r="6" /><circle cx="94" cy="110" r="5" /><circle cx="74" cy="134" r="6" /><circle cx="100" cy="134" r="4" /><circle cx="58" cy="124" r="4" /></g>
+      <path d="M118 74a44 44 0 1 1-6 84c8-8 4-16-4-18 10-6 6-18-4-18 8-10 4-22-4-24 6-10 10-18 18-24Z" fill={C.crust} />
+      <path d="M124 82a36 36 0 1 1-8 70c4-8 0-14-6-16 8-6 4-16-4-16 6-8 2-18-4-20 6-8 12-14 22-18Z" fill={C.crustLight} />
+      <g fill={C.choco}><circle cx="140" cy="100" r="5" /><circle cx="152" cy="126" r="6" /><circle cx="132" cy="140" r="5" /><circle cx="128" cy="116" r="4" /></g>
+    </>
+  ),
+  bread: (
+    <>
+      <path d="M36 112c0-34 28-52 64-52s64 18 64 52v44a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8Z" fill={C.crust} />
+      <path d="M46 112c0-28 24-44 54-44s54 16 54 44" fill="none" stroke={C.crustLight} strokeWidth="8" strokeLinecap="round" opacity=".7" />
+      <g stroke={C.butter} strokeWidth="6" strokeLinecap="round"><path d="M64 88l14 16" /><path d="M92 80l14 16" /><path d="M120 84l14 16" /></g>
+      <path d="M44 136h112" stroke={C.choco} strokeOpacity=".2" strokeWidth="3" />
+    </>
+  ),
+  croissant: (
+    <>
+      <path d="M30 128c6-30 34-52 70-52s64 22 70 52c-10 8-22 6-30-2-8 10-22 12-32 4-6 8-10 10-8 10s-2-2-8-10c-10 8-24 6-32-4-8 8-20 10-30 2Z" fill={C.crust} />
+      <path d="M62 86c-4 14-2 30 6 42M100 76v56M138 86c4 14 2 30-6 42" stroke={C.choco} strokeOpacity=".35" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <path d="M60 92c10-8 24-12 40-12s30 4 40 12" stroke={C.crustLight} strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d="M30 128c-6 6-8 14-4 18 8 0 16-6 20-14M170 128c6 6 8 14 4 18-8 0-16-6-20-14" fill={C.crustLight} />
+    </>
+  ),
+  mishti: (
+    <>
+      <path d="M34 104h132c0 36-30 62-66 62s-66-26-66-62Z" fill={C.berry} />
+      <path d="M34 104h132c0 6-1 10-2 14H36c-1-4-2-8-2-14Z" fill={C.pinkDeep} />
+      <ellipse cx="100" cy="104" rx="66" ry="12" fill={C.syrup} />
+      <g fill={C.icing} stroke="#EADCC6" strokeWidth="1.5"><circle cx="72" cy="96" r="16" /><circle cx="128" cy="96" r="16" /><circle cx="100" cy="88" r="17" /></g>
+      <g fill={C.hi}><circle cx="66" cy="90" r="4" /><circle cx="94" cy="81" r="4" /><circle cx="122" cy="90" r="4" /></g>
+      <path d="M58 132c14 12 70 12 84 0" stroke={C.hi} strokeOpacity=".3" strokeWidth="4" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  kalojam: (
+    <>
+      <ellipse cx="100" cy="150" rx="72" ry="16" fill={C.plate} />
+      <ellipse cx="100" cy="146" rx="60" ry="10" fill={C.syrup} />
+      <g fill={C.choco}><rect x="44" y="108" width="52" height="34" rx="17" /><rect x="104" y="108" width="52" height="34" rx="17" /><rect x="72" y="84" width="56" height="36" rx="18" /></g>
+      <g fill={C.chocoLight}><rect x="52" y="112" width="20" height="6" rx="3" /><rect x="112" y="112" width="20" height="6" rx="3" /><rect x="82" y="88" width="22" height="6" rx="3" /></g>
+      <g fill={C.icing} opacity=".8"><circle cx="84" cy="102" r="1.6" /><circle cx="110" cy="98" r="1.6" /><circle cx="64" cy="128" r="1.6" /><circle cx="134" cy="126" r="1.6" /></g>
+    </>
+  ),
+  sandesh: (
+    <>
+      <ellipse cx="100" cy="150" rx="74" ry="18" fill={C.plate} />
+      <g fill={C.butter}><path d="M44 138c0-14 10-22 22-22s22 8 22 22Z" /><path d="M112 138c0-14 10-22 22-22s22 8 22 22Z" /><path d="M76 120c0-16 11-26 24-26s24 10 24 26Z" /></g>
+      <g fill="none" stroke={C.crust} strokeOpacity=".5" strokeWidth="2"><path d="M52 130c8-6 20-6 28 0" /><path d="M120 130c8-6 20-6 28 0" /><path d="M86 110c8-6 20-6 28 0" /></g>
+      <g fill={C.pista}><circle cx="66" cy="118" r="3.5" /><circle cx="134" cy="118" r="3.5" /><circle cx="100" cy="96" r="3.5" /></g>
+      <path d="M40 140h120" stroke={C.crust} strokeOpacity=".15" strokeWidth="3" />
+    </>
+  ),
   bottle: (
     <>
       <rect x="86" y="26" width="28" height="14" rx="3" fill={C.green} />

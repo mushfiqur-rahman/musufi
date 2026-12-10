@@ -34,9 +34,12 @@ export type NewOrder = {
   deliveryFee: number;
   name: string;
   phone: string;
-  /** Full address line (see lib/geo.ts formatAddress). */
+  /** Full address line (see lib/geo.ts formatAddress), or the pickup note. */
   address: string;
-  parts: AddressParts;
+  /** Null for shop pickup (no delivery address). */
+  parts: AddressParts | null;
+  /** Customer collects the order at the shop: no courier, no delivery fee. */
+  pickup?: boolean;
   /** Validated coupon (lib/coupons.ts evaluateCoupon), if any. */
   coupon?: { id: number; code: string; discount: number };
 };
@@ -93,10 +96,10 @@ export async function createOrder(o: NewOrder): Promise<{ orderNo: string; subto
 
         const [res] = await conn.query<import("mysql2").ResultSetHeader>(
           `INSERT INTO orders (order_no, customer_id, name, phone, address, division_id, district_id, upazila_id, local_id, address_line,
-                               zone, subtotal, delivery_fee, coupon_code, discount, total, cost_total)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [orderNo, o.customerId, o.name, o.phone, o.address, o.parts.divisionId, o.parts.districtId, o.parts.upazilaId, o.parts.localId,
-           o.parts.line, o.zone, subtotal, o.deliveryFee, o.coupon?.code ?? null, discount, total, costTotal],
+                               zone, pickup, subtotal, delivery_fee, coupon_code, discount, total, cost_total)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [orderNo, o.customerId, o.name, o.phone, o.address, o.parts?.divisionId ?? null, o.parts?.districtId ?? null, o.parts?.upazilaId ?? null,
+           o.parts?.localId ?? null, o.parts?.line ?? null, o.zone, o.pickup ? 1 : 0, subtotal, o.deliveryFee, o.coupon?.code ?? null, discount, total, costTotal],
         );
         for (const { product, variantIndex, v, qty } of items) {
           await conn.query(
@@ -106,7 +109,9 @@ export async function createOrder(o: NewOrder): Promise<{ orderNo: string; subto
           );
         }
         await conn.query("INSERT INTO order_events (order_id, status, note) VALUES (?, 'new', 'ওয়েবসাইট থেকে অর্ডার')", [res.insertId]);
-        await conn.query("UPDATE customers SET name = ?, phone = ?, address = ?, address_parts = ? WHERE id = ?", [o.name, o.phone, o.address, JSON.stringify(o.parts), o.customerId]);
+        // Remember contact details; keep the saved delivery address when this order is a pickup.
+        if (o.parts) await conn.query("UPDATE customers SET name = ?, phone = ?, address = ?, address_parts = ? WHERE id = ?", [o.name, o.phone, o.address, JSON.stringify(o.parts), o.customerId]);
+        else await conn.query("UPDATE customers SET name = ?, phone = ? WHERE id = ?", [o.name, o.phone, o.customerId]);
       });
       return { orderNo, subtotal, total };
     } catch (e) {
@@ -173,6 +178,8 @@ export type OrderRow = {
   address: string;
   district_id: number | null;
   zone: DeliveryZone;
+  /** 1 = customer collects at the shop. */
+  pickup: number;
   subtotal: number;
   delivery_fee: number;
   coupon_code: string | null;
@@ -195,7 +202,7 @@ export type OrderRow = {
 };
 
 const ORDER_SELECT = `
-  SELECT o.id, o.order_no, o.customer_id, o.status, o.name, o.phone, o.address, o.district_id, o.zone, o.subtotal, o.delivery_fee,
+  SELECT o.id, o.order_no, o.customer_id, o.status, o.name, o.phone, o.address, o.district_id, o.zone, o.pickup, o.subtotal, o.delivery_fee,
          o.coupon_code, o.discount, o.total, o.cost_total, o.note, o.payment_method, o.payment_status, o.paid_amount, o.refund_amount, o.payment_ref,
          o.courier, o.tracking_no, o.created_at, o.shipped_at, o.delivered_at, c.email,
          (SELECT GROUP_CONCAT(CONCAT(i.product_name, ' · ', i.variant_label, ' × ', i.qty) SEPARATOR '\\n')

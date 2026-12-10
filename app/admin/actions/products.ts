@@ -7,19 +7,21 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { assertPermission } from "@/lib/admin";
 import {
-  addImage, ARTS, deleteCategory, deleteImage, deleteProduct, IMAGE_TYPES, MAX_IMAGE_BYTES, moveImage, PRODUCT_STATUSES, saveCategory,
+  addImage, ARTS, deleteAllCategories, deleteCategory, deleteImage, deleteProduct, IMAGE_TYPES, MAX_IMAGE_BYTES, moveImage, PRODUCT_STATUSES, saveCategory,
   saveProduct, setProductStatus, updateImage, type AdminVariant, type CategoryInput, type ProductInput,
 } from "@/lib/admin-catalog";
 import { audit } from "@/lib/audit";
 import { CATALOG_TAG } from "@/lib/catalog";
+import { DELETE_ALL_PHRASE } from "@/lib/danger";
+import { bn } from "@/lib/site";
 import { selectOne } from "@/lib/db";
-import type { Taste, TasteKey } from "@/lib/products";
+import { tasteLabels, type Taste, type TasteKey } from "@/lib/products";
 import {
   actionError, dhakaDateTimeLocal, factList, jsonPayload, oneOf, optionalText, qaList, slug, text, ValidationError, wholeNumber,
   type ActionResult,
 } from "@/lib/validate";
 
-const TASTE_KEYS: TasteKey[] = ["sweet", "sour", "spicy", "pungent", "bitter", "salty"];
+const TASTE_KEYS = Object.keys(tasteLabels) as TasteKey[];
 
 function parseVariants(v: unknown): AdminVariant[] {
   if (!Array.isArray(v) || v.length === 0) throw new ValidationError("variants", "কমপক্ষে একটি সাইজ ও দাম দিন");
@@ -244,5 +246,24 @@ export async function deleteCategoryAction(_prev: ActionResult | null, form: For
     return { ok: true, message: "ক্যাটাগরি মুছে ফেলা হয়েছে।" };
   } catch (e) {
     return actionError("category.delete", e);
+  }
+}
+
+/** Owner-only: deletes every category and product (ordered products are hidden instead). */
+export async function deleteAllCategoriesAction(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  try {
+    const me = await assertPermission("products.manage");
+    if (me.role !== "owner") return { ok: false, message: "শুধু মালিক সব ক্যাটাগরি মুছতে পারেন।" };
+    if (String(form.get("confirm") ?? "").trim() !== DELETE_ALL_PHRASE) return { ok: false, message: `নিশ্চিত করতে ঠিক “${DELETE_ALL_PHRASE}” লিখুন।` };
+    const r = await deleteAllCategories();
+    await audit(me, "category.delete_all", "category", null, r);
+    updateTag(CATALOG_TAG);
+    refresh();
+    const kept = r.keptProducts > 0
+      ? ` অর্ডার হওয়া ${bn(r.keptProducts)}টি পণ্য ও ${bn(r.keptCategories)}টি ক্যাটাগরি মোছা যায়নি, সেগুলো লুকিয়ে রাখা হয়েছে।`
+      : "";
+    return { ok: true, message: `${bn(r.categories)}টি ক্যাটাগরি ও ${bn(r.products)}টি পণ্য মুছে ফেলা হয়েছে।${kept}` };
+  } catch (e) {
+    return actionError("category.delete_all", e);
   }
 }

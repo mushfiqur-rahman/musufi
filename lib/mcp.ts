@@ -16,8 +16,8 @@ export const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 export const MCP_CAPABILITIES = { tools: { listChanged: false } };
 export const MCP_SERVER_INFO = { name: "com.musufi/shop", title: `${site.nameLatin} shop (${site.name})`, version: MCP_VERSION };
 export const MCP_INSTRUCTIONS =
-  `Read-only tools for ${site.nameLatin} (${site.url}), a Bangladeshi online shop for saltwater fish, chui jhal, honey, ` +
-  "mustard oil and homemade foods. Text is mostly Bangla; prices are in Bangladeshi taka (BDT). " +
+  `Read-only tools for ${site.nameLatin} (${site.url}), a Bangladeshi bakery and sweet shop (cakes, sweets, bread, pastries, cookies) ` +
+  "with online ordering, home delivery and shop pickup. Text is mostly Bangla; prices are in Bangladeshi taka (BDT). " +
   "Use search_products or list_products to find a product slug, then get_product for prices, origin and delivery. " +
   "Orders are placed by the customer on the website (link in each result); these tools cannot place orders.";
 
@@ -36,7 +36,7 @@ export const MCP_TOOLS: Tool[] = [
     name: "search_products",
     title: "Search products",
     description: "Search the shop's products by words in Bangla or English (name, category, origin). Returns names, slugs, starting prices and links.",
-    inputSchema: { type: "object", properties: { query: { type: "string", description: "Search words, e.g. 'মধু' or 'chingri'" } }, required: ["query"], additionalProperties: false },
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "Search words, e.g. 'কেক' or 'rasgulla'" } }, required: ["query"], additionalProperties: false },
     annotations: ro,
   },
   {

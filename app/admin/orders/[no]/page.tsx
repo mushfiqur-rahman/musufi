@@ -51,7 +51,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[no]">
             <dt>মোবাইল</dt><dd><a className="num strong-link" href={`tel:${o.phone}`}>{o.phone}</a></dd>
             <dt>ইমেইল</dt><dd className="break">{o.email}</dd>
             <dt>ঠিকানা</dt><dd>{o.address}</dd>
-            <dt>এলাকা</dt><dd>{o.zone === "dhaka" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে"}</dd>
+            <dt>এলাকা</dt><dd>{o.pickup ? <b>দোকান থেকে নেবে (ডেলিভারি নেই)</b> : o.zone === "dhaka" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে"}</dd>
           </dl>
         </section>
 

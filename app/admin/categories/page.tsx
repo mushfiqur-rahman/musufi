@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CategoryForm } from "@/components/admin/category-form";
+import { DeleteAllCategories } from "@/components/admin/delete-all-categories";
 import { DeleteCategory } from "@/components/admin/delete-category";
 import { requirePermission } from "@/lib/admin";
 import { listCategoriesAdmin } from "@/lib/admin-catalog";
@@ -18,7 +19,7 @@ export default function CategoriesPage() {
 
 async function Categories() {
   await connection();
-  await requirePermission("products.manage");
+  const me = await requirePermission("products.manage");
   const list = await listCategoriesAdmin();
   return (
     <>
@@ -41,6 +42,9 @@ async function Categories() {
         <summary><b>+ নতুন ক্যাটাগরি</b></summary>
         <CategoryForm category={null} />
       </details>
+      {me.role === "owner" && (
+        <DeleteAllCategories categories={list.length} products={list.reduce((n, c) => n + c.products, 0)} />
+      )}
     </>
   );
 }
