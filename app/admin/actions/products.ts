@@ -15,13 +15,13 @@ import { CATALOG_TAG } from "@/lib/catalog";
 import { DELETE_ALL_PHRASE } from "@/lib/danger";
 import { bn } from "@/lib/site";
 import { selectOne } from "@/lib/db";
-import type { Taste, TasteKey } from "@/lib/products";
+import { tasteLabels, type Taste, type TasteKey } from "@/lib/products";
 import {
   actionError, dhakaDateTimeLocal, factList, jsonPayload, oneOf, optionalText, qaList, slug, text, ValidationError, wholeNumber,
   type ActionResult,
 } from "@/lib/validate";
 
-const TASTE_KEYS: TasteKey[] = ["sweet", "sour", "spicy", "pungent", "bitter", "salty"];
+const TASTE_KEYS = Object.keys(tasteLabels) as TasteKey[];
 
 function parseVariants(v: unknown): AdminVariant[] {
   if (!Array.isArray(v) || v.length === 0) throw new ValidationError("variants", "কমপক্ষে একটি সাইজ ও দাম দিন");

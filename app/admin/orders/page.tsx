@@ -111,7 +111,7 @@ async function Orders({ searchParams }: { searchParams: PageProps<"/admin/orders
                     </td>
                     <td>
                       {o.name}
-                      <small><a href={`tel:${o.phone}`} className="num">{o.phone}</a> · {o.zone === "dhaka" ? "ঢাকা" : "ঢাকার বাইরে"}</small>
+                      <small><a href={`tel:${o.phone}`} className="num">{o.phone}</a> · {o.pickup ? <b>দোকান থেকে নেবে</b> : o.zone === "dhaka" ? "ঢাকা" : "ঢাকার বাইরে"}</small>
                     </td>
                     <td className="pre">{o.items}</td>
                     <td className="num">

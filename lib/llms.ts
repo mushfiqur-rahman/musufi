@@ -33,8 +33,9 @@ export async function buildLlmsTxt(): Promise<string> {
   out.push("");
   out.push(`> ${one(site.description)}`);
   out.push("");
-  out.push(one(`${site.name} (${site.nameLatin}) is a Bangladeshi online shop${place ? ` based in ${place}` : ""} selling
-    saltwater fish, Khulna chui jhal, honey, mustard oil and homemade foods, with the source of every product listed.
+  out.push(one(`${site.name} (${site.nameLatin}) is a Bangladeshi bakery and sweet shop${place ? ` in ${place}` : ""} selling
+    cakes, cupcakes, Bengali sweets (rasgulla, rasmalai, kalojam, sandesh), bread, pastries and cookies, made fresh every day.
+    Customers order online for home delivery or pickup at the shop.
     The website is in Bangla. Prices are in Bangladeshi taka (৳).`));
   out.push("");
 
@@ -43,9 +44,9 @@ export async function buildLlmsTxt(): Promise<string> {
   if (place) out.push(`- ঠিকানা (Location): ${place}, বাংলাদেশ`);
   out.push(`- অর্ডার (How to order): ওয়েবসাইটে ইমেইল দিয়ে অ্যাকাউন্ট খুলে (ইমেইলে কোড বা পাসওয়ার্ড) অর্ডার করা যায়; অর্ডারের পর ফোন করে নিশ্চিত করা হয়। হোয়াটসঅ্যাপ বা ফোনেও অর্ডার নেওয়া হয়।`);
   if (pay.length) out.push(`- পেমেন্ট (Payment): ${pay.join(", ")}`);
-  out.push(`- ডেলিভারি (Delivery): ${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}; ${outside.label} ${taka(outside.fee)}, ${outside.days}।${settings.freeDeliveryOver ? ` ${taka(settings.freeDeliveryOver)}-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।` : ""}${dhakaOnly.length ? ` ${dhakaOnly.join(", ")} শুধু ঢাকার ভেতরে পাঠানো হয়।` : ""}`);
+  out.push(`- ডেলিভারি (Delivery): ${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}; ${outside.label} ${taka(outside.fee)}, ${outside.days}।${settings.freeDeliveryOver ? ` ${taka(settings.freeDeliveryOver)}-এর বেশি কেনাকাটায় ডেলিভারি ফ্রি।` : ""}${dhakaOnly.length ? ` ${dhakaOnly.join(", ")} শুধু ঢাকার ভেতরে পাঠানো হয়।` : ""}${settings.pickup.enabled && real(c.address) ? ` দোকান থেকে নেওয়া যায় (ডেলিভারি চার্জ নেই): ${c.address}।` : ""}`);
   out.push(`- অর্ডারের অবস্থা (Order status): লগইন করে ${url("/account")} পেজে দেখা যায়।`);
-  out.push(`- ফেরত (Returns): নষ্ট বা ভুল পণ্য পেলে ২৪ ঘণ্টার মধ্যে ছবি পাঠালে বদলে দেওয়া বা টাকা ফেরত দেওয়া হয়। মাছ ডেলিভারির সময়ই খুলে দেখে নিতে হয়।`);
+  out.push(`- ফেরত (Returns): নষ্ট বা ভুল পণ্য পেলে ২৪ ঘণ্টার মধ্যে ছবি পাঠালে বদলে দেওয়া বা টাকা ফেরত দেওয়া হয়। কেক ও মিষ্টি ডেলিভারির সময়ই খুলে দেখে নিতে হয়।`);
   const phone = realPhone(c.phone);
   const contact = [phone && `ফোন ${phoneText(phone)}`, phone && real(c.whatsapp) && `হোয়াটসঅ্যাপ https://wa.me/${c.whatsapp}`, `ফেসবুক ${site.facebook}`].filter(Boolean);
   if (contact.length) out.push(`- যোগাযোগ (Contact): ${contact.join(" · ")}`);

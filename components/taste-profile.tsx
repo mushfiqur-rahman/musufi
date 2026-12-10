@@ -36,3 +36,28 @@ export function TasteProfile({ taste, name }: { taste: Taste; name: string }) {
     </section>
   );
 }
+
+/** Small taste card next to the price, so the taste is seen before ordering. */
+export function TasteMini({ taste }: { taste: Taste }) {
+  const entries = Object.entries(taste.levels) as [TasteKey, number][];
+  return (
+    <div className="taste-mini">
+      <p className="tm-line"><span>স্বাদ:</span> {taste.oneLine}</p>
+      {entries.length > 0 && (
+        <dl className="tm-bars">
+          {entries.map(([k, v]) => (
+            <div key={k}>
+              <dt>{tasteLabels[k]}</dt>
+              <dd>
+                <span className="meter" role="img" aria-label={`${tasteLabels[k]}: ৫-এর মধ্যে ${"০১২৩৪৫"[v]}, ${words[v]}`}>
+                  {[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= v ? "on" : undefined} />)}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="tm-feel"><b>মুখে:</b> {taste.texture} · <a href="#h-taste">আরও দেখুন</a></p>
+    </div>
+  );
+}

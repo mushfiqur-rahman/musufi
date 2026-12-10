@@ -3,18 +3,18 @@
 export const site = {
   name: "মুসুফি",
   nameLatin: "Musufi",
-  tagline: "আস্থা আর নির্ভরতা",
-  slogan: "আস্থা আর নির্ভরতা, বিশ্বাসের অপূর্ব সমন্বয় মুসুফি",
+  tagline: "প্রতিদিন তাজা, ভালোবাসায় তৈরি",
+  slogan: "প্রতিদিন তাজা, ভালোবাসায় তৈরি",
   url: "https://musufi.com",
   /** Official Facebook page (footer link, structured-data "sameAs", llms.txt). */
   facebook: "https://www.facebook.com/profile.php?id=61596836403536",
   description:
-    "মুসুফি একটি অনলাইন শপ: ভেটকি, পার্সে ও বাগদা-গলদা চিংড়িসহ লোনা পানির মাছ, খুলনার চুইঝাল, চাকের মধু, ঘানির সরিষার তেল আর ঘরে তৈরি আচার ও গুড়। প্রতিটি পণ্যের উৎস লেখা, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    "মুসুফি একটি বেকারি ও মিষ্টির দোকান: জন্মদিনের কেক, কাপকেক, রসগোল্লা, রসমালাই, সন্দেশ, ক্রোয়াসাঁ আর কুকিজ, প্রতিদিন নিজেদের রান্নাঘরে তৈরি। অনলাইনে অর্ডার করে ঘরে ডেলিভারি নিন অথবা দোকান থেকে নিয়ে যান।",
   phone: "01700000000", // TODO: real number
   whatsapp: "8801700000000", // TODO: real WhatsApp number, country code, no +
   district: "[জেলা]", // TODO
   address: "[ঠিকানা]", // TODO
-  hours: "সকাল ৯টা থেকে রাত ৯টা",
+  hours: "সকাল ৮টা থেকে রাত ১০টা",
   founder: "[প্রতিষ্ঠাতার নাম]", // TODO
   delivery: {
     dhaka: { label: "ঢাকার ভেতরে", fee: 60, days: "১–২ দিন" },

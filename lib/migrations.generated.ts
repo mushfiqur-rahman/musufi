@@ -23,5 +23,9 @@ export const MIGRATIONS: readonly { name: string; sql: string }[] = [
   {
     "name": "006_passwords.sql",
     "sql": "-- Password login (after the first email-code login) and its throttle table.\n-- Role permissions live in settings (name 'roles', JSON), no table needed.\n\nALTER TABLE customers\n  ADD COLUMN password_hash   VARCHAR(255) NULL AFTER email,   -- scrypt, see lib/password.ts\n  ADD COLUMN password_set_at DATETIME NULL AFTER password_hash;\n\n-- How each session started: 'code' sessions may set a password without the old one\n-- for 30 minutes (this is the \"forgot password\" path).\nALTER TABLE sessions\n  ADD COLUMN login_method VARCHAR(10) NOT NULL DEFAULT 'code';\n\nCREATE TABLE login_failures (\n  id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n  email      VARCHAR(254) NOT NULL,\n  ip         VARCHAR(45)  NOT NULL,\n  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  KEY ix_lf_email (email, created_at),\n  KEY ix_lf_ip (ip, created_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n"
+  },
+  {
+    "name": "007_shop_pickup.sql",
+    "sql": "-- Shop pickup: the customer collects the order at the physical shop.\n-- No delivery fee and no courier; the address columns stay NULL.\nALTER TABLE orders\n  ADD COLUMN pickup TINYINT(1) NOT NULL DEFAULT 0 AFTER zone;\n"
   }
 ];

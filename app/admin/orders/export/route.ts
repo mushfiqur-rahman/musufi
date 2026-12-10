@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   const rows = await exportOrders(filter);
   const header = ["অর্ডার নম্বর", "তারিখ (UTC)", "অবস্থা", "ক্রেতা", "ফোন", "ইমেইল", "ঠিকানা", "এলাকা", "পণ্য", "পণ্যের দাম", "ডেলিভারি চার্জ", "মোট", "কেনা দাম", "পেমেন্ট", "পেমেন্টের অবস্থা", "পাওয়া টাকা", "কুরিয়ার", "ট্র্যাকিং", "নোট"];
   const lines = rows.map((o) => [
-    o.order_no, o.created_at, statusLabel[o.status], o.name, o.phone, o.email, o.address, o.zone === "dhaka" ? "ঢাকা" : "ঢাকার বাইরে",
+    o.order_no, o.created_at, statusLabel[o.status], o.name, o.phone, o.email, o.address, o.pickup ? "দোকান থেকে নেবে" : o.zone === "dhaka" ? "ঢাকা" : "ঢাকার বাইরে",
     (o.items ?? "").replace(/\n/g, "; "), o.subtotal, o.delivery_fee, o.total, o.cost_total, paymentMethodLabel[o.payment_method],
     paymentStatusLabel[o.payment_status], o.paid_amount, o.courier, o.tracking_no, o.note,
   ].map(cell).join(","));

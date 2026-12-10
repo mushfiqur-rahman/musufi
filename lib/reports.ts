@@ -30,14 +30,14 @@ export async function buildReport(from: string, to: string): Promise<Report> {
   const end = sqlUtc(dhakaDayStartUtc(addDays(to, 1)));
   const s = await getSettings();
 
-  const delivered = await select<{ id: number; zone: "dhaka" | "outside"; total: number; subtotal: number; delivery_fee: number; cost_total: number | null; day: string }>(
-    `SELECT id, zone, total, subtotal, delivery_fee, cost_total,
+  const delivered = await select<{ id: number; zone: "dhaka" | "outside"; pickup: number; total: number; subtotal: number; delivery_fee: number; cost_total: number | null; day: string }>(
+    `SELECT id, zone, pickup, total, subtotal, delivery_fee, cost_total,
             DATE_FORMAT(CONVERT_TZ(delivered_at, '+00:00', '+06:00'), '%Y-%m-%d') AS day
      FROM orders WHERE status = 'delivered' AND delivered_at >= ? AND delivered_at < ?`,
     [start, end],
   );
-  const returned = await select<{ zone: "dhaka" | "outside"; day: string }>(
-    `SELECT zone, DATE_FORMAT(CONVERT_TZ(returned_at, '+00:00', '+06:00'), '%Y-%m-%d') AS day
+  const returned = await select<{ zone: "dhaka" | "outside"; pickup: number; day: string }>(
+    `SELECT zone, pickup, DATE_FORMAT(CONVERT_TZ(returned_at, '+00:00', '+06:00'), '%Y-%m-%d') AS day
      FROM orders WHERE status = 'returned' AND returned_at >= ? AND returned_at < ?`,
     [start, end],
   );
@@ -54,7 +54,8 @@ export async function buildReport(from: string, to: string): Promise<Report> {
     [start, end],
   );
 
-  const courier = (zone: "dhaka" | "outside") => (zone === "dhaka" ? s.courier_cost_dhaka : s.courier_cost_outside);
+  // Shop pickups use no courier.
+  const courier = (zone: "dhaka" | "outside", pickup: number) => (pickup ? 0 : zone === "dhaka" ? s.courier_cost_dhaka : s.courier_cost_outside);
 
   // Per-day buckets.
   const days = new Map<string, { delivered: number; revenue: number; profit: number }>();
@@ -63,7 +64,7 @@ export async function buildReport(from: string, to: string): Promise<Report> {
 
   let revenue = 0, itemSales = 0, deliveryCharged = 0, cogs = 0, missingCost = 0, courierCost = 0, packingCost = 0, returnLoss = 0;
   for (const o of delivered) {
-    const c = courier(o.zone);
+    const c = courier(o.zone, o.pickup);
     revenue += o.total;
     itemSales += o.subtotal;
     deliveryCharged += o.delivery_fee;
@@ -77,8 +78,8 @@ export async function buildReport(from: string, to: string): Promise<Report> {
     b.profit += o.total - (o.cost_total ?? 0) - c - s.packing_cost;
   }
   for (const r of returned) {
-    const loss = courier(r.zone) + s.packing_cost;
-    courierCost += courier(r.zone);
+    const loss = courier(r.zone, r.pickup) + s.packing_cost;
+    courierCost += courier(r.zone, r.pickup);
     packingCost += s.packing_cost;
     returnLoss += loss;
     bucket(r.day).profit -= loss;

@@ -54,7 +54,9 @@ export async function saveSettingsAction(_prev: ActionResult | null, form: FormD
       dhakaDistrictIds,
       freeDeliveryOver: wholeNumber(form.get("freeOver"), "ফ্রি ডেলিভারি", { min: 1, max: 1_000_000 }),
       payments: { cod: form.get("cod") === "1", bkash: wallet("bkash", "বিকাশ"), nagad: wallet("nagad", "নগদ") },
+      pickup: { enabled: form.get("pickup") === "1", note: text(form.get("pickupNote"), "দোকান থেকে নেওয়ার নির্দেশনা", { max: 200 }) },
     };
+    if (s.pickup.enabled && !s.contact.address) throw new ValidationError("address", "দোকান থেকে নেওয়া চালু করতে দোকানের ঠিকানা দিন");
     if (!s.payments.cod && !s.payments.bkash && !s.payments.nagad) throw new ValidationError("cod", "কমপক্ষে একটি পেমেন্টের উপায় চালু রাখুন");
     await saveStoreSettings(s);
     await audit(me, "settings.update", "settings", "store", { dhakaDistricts: dhakaDistrictIds.length, fees: [s.delivery.dhaka.fee, s.delivery.outside.fee] });

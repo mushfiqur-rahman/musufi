@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProductPhoto } from "@/components/product-photo";
 import { ProductCard } from "@/components/product-shelf";
 import { ProductGallery } from "@/components/product-gallery";
-import { TasteProfile } from "@/components/taste-profile";
+import { TasteMini, TasteProfile } from "@/components/taste-profile";
 import { findCategory, findProduct, getCatalog } from "@/lib/catalog";
 import { imagesFor, toCard } from "@/lib/products";
 import { publicConfig } from "@/lib/store-config";
@@ -132,13 +132,14 @@ async function ProductView({ params }: { params: PageProps<"/products/[slug]">["
         <div className="buy">
           <div>
             <h1>{p.name}</h1>
-            <p className="origin"><PinIcon />উৎস: {p.origin}</p>
+            <p className="origin"><PinIcon />তৈরি: {p.origin}</p>
           </div>
           <p className="summary"><b>এক কথায়:</b> {p.summary}</p>
-          {p.taste && <p className="taste-line" style={{ fontSize: ".95rem" }}><span>স্বাদ:</span> {p.taste.oneLine} · <a href="#h-taste">বিস্তারিত দেখুন</a></p>}
+          {p.taste && <TasteMini taste={p.taste} />}
           <BuyBox slug={p.slug} name={p.name} variants={p.variants} defaultVariant={p.defaultVariant} zones={cat.zones} config={publicConfig(settings)} image={p.images?.[0]?.src} art={p.art} />
           <ul className="info-list">
             <li><TruckIcon /><span>{dhakaOnly ? `শুধু ${dhaka.label} ${taka(dhaka.fee)} (${dhaka.days})` : `${dhaka.label} ${taka(dhaka.fee)} (${dhaka.days}), ${outside.label} ${taka(outside.fee)} (${outside.days})`}<small>অর্ডারের পর ফোন করে নিশ্চিত করা হয়</small></span></li>
+            {settings.pickup.enabled && <li><PinIcon /><span>দোকান থেকেও নিতে পারেন, ডেলিভারি চার্জ নেই<small>{settings.contact.address}{settings.contact.hours ? ` · ${settings.contact.hours}` : ""}</small></span></li>}
             <li><CashIcon /><span>পণ্য হাতে পেয়ে টাকা দিন<small>বিকাশ ও নগদেও দেওয়া যায়</small></span></li>
             <li><CalendarIcon /><span>{cat.policy}</span></li>
           </ul>

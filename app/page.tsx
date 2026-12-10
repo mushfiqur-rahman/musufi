@@ -1,43 +1,52 @@
 import Link from "next/link";
 import { Faq, faqJsonLd, type QA } from "@/components/faq";
-import { CashIcon, PinIcon, ReturnIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
+import { CalendarIcon, CashIcon, PinIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductPhoto } from "@/components/product-photo";
 import { ProductShelf } from "@/components/product-shelf";
+import { TasteFinder } from "@/components/taste-finder";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { getCatalog, productsInCategory } from "@/lib/catalog";
 import { toCard } from "@/lib/products";
 import { bn, site, taka } from "@/lib/site";
-import { paymentNames, waLink, type StoreSettings } from "@/lib/store-config";
+import { paymentNames, phoneText, waLink, type StoreSettings } from "@/lib/store-config";
 import { getStoreSettings } from "@/lib/store-settings";
 import { STORE_ID, WEBSITE_ID } from "@/lib/business";
-import type { Product } from "@/lib/products";
+import type { CategoryInfo, Product } from "@/lib/products";
 
 
 // Home page is organised as the questions a first-time visitor asks, in order.
 // Each section heading is the question; the line under it is the direct answer.
-function faqsFor(s: StoreSettings): QA[] {
+function faqsFor(s: StoreSettings, categories: CategoryInfo[]): QA[] {
   const { dhaka, outside } = s.delivery;
+  const local = categories.filter((c) => !c.zones.includes("outside")).map((c) => c.label);
+  const anywhere = categories.filter((c) => c.zones.includes("outside")).map((c) => c.label);
   return [
   {
     q: "মুসুফি কী?",
-    a: "মুসুফি একটি বাংলাদেশি অনলাইন শপ। আমরা খুলনা অঞ্চলের লোনা পানির মাছ ও চিংড়ি, খুলনার চুইঝাল, মধু, ঘানির সরিষার তেল, ঘি আর ঘরে তৈরি আচার ও গুড় বিক্রি করি। প্রতিটি পণ্যের উৎস পণ্যের পেজে লেখা থাকে।",
+    a: "মুসুফি একটি বেকারি ও মিষ্টির দোকান। কেক, কাপকেক, রসগোল্লা, রসমালাই, সন্দেশ, পাউরুটি, পেস্ট্রি আর কুকিজ প্রতিদিন আমাদের নিজেদের রান্নাঘরে তৈরি হয়। দোকানে এসে কিনতে পারেন, আবার অনলাইনেও অর্ডার করতে পারেন।",
   },
   {
-    q: "ডেলিভারি চার্জ কত এবং কত দিন লাগে?",
-    a: `${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}। ${outside.label} ${taka(outside.fee)}, ${outside.days}। তাজা মাছ এখন শুধু ঢাকার ভেতরে পাঠানো হয়।`,
+    q: "দোকান থেকে নিজে নেওয়া যায়?",
+    a: s.pickup.enabled
+      ? `হ্যাঁ। অর্ডার করার সময় ‘দোকান থেকে নেব’ বেছে নিন, ডেলিভারি চার্জ লাগবে না। ${s.pickup.note}`
+      : "এখন শুধু হোম ডেলিভারি চালু আছে। দোকানে এসেও সরাসরি কিনতে পারেন।",
   },
   {
-    q: "পণ্য হাতে পেয়ে কি টাকা দেওয়া যায়?",
-    a: "হ্যাঁ, সারা দেশে ক্যাশ অন ডেলিভারি আছে। চাইলে বিকাশ বা নগদেও আগে টাকা পাঠাতে পারেন।",
+    q: "ডেলিভারি চার্জ কত এবং কত সময় লাগে?",
+    a: `${dhaka.label} ${taka(dhaka.fee)}, ${dhaka.days}। ${outside.label} ${taka(outside.fee)}, ${outside.days}।${local.length ? ` ${local.join(", ")} তাজা রাখতে শুধু ঢাকার ভেতরে পাঠানো হয়।` : ""}${local.length && anywhere.length ? ` ${anywhere.join(", ")} সারা দেশে যায়।` : ""}`,
   },
   {
-    q: "পণ্য ভাঙা বা নষ্ট পেলে কী করব?",
-    a: "মাছ ডেলিভারির সময়ই খুলে দেখুন। অন্য পণ্যে সমস্যা থাকলে ২৪ ঘণ্টার মধ্যে ছবি তুলে হোয়াটসঅ্যাপে পাঠান। আমরা বদলে দেব বা টাকা ফেরত দেব।",
+    q: "কেকের ওপর নাম লেখা যায়? কত আগে অর্ডার করব?",
+    a: "হ্যাঁ, বিনা খরচে। অর্ডার নিশ্চিত করার ফোনে লেখাটি বলে দিন। সাধারণ কেক অন্তত ৬ ঘণ্টা আগে, বিশেষ ডিজাইনের কেক ১ দিন আগে অর্ডার করুন।",
   },
   {
     q: "খাবারের স্বাদ কেমন তা আগে জানব কীভাবে?",
-    a: "প্রতিটি পণ্যের পেজে স্বাদের মাপ (মিষ্টি, টক, ঝাল, ঝাঁঝ), মুখে কেমন লাগে, ঘ্রাণ আর কী দিয়ে খেতে ভালো লাগে তা লেখা আছে।",
+    a: "প্রতিটি খাবারের পেজে স্বাদের মাপ (মিষ্টি, ক্রিমি, মচমচে), মুখে কেমন লাগে, ঘ্রাণ আর কী দিয়ে খেতে ভালো লাগে তা লেখা আছে। হোম পেজের ‘আজ কেমন স্বাদ চান?’ অংশে মন মতো স্বাদ বেছে নিলেই মিলে যাওয়া খাবার দেখাবে।",
+  },
+  {
+    q: "পণ্য নষ্ট বা ভাঙা পেলে কী করব?",
+    a: "ডেলিভারির সময়ই বাক্স খুলে দেখুন। সমস্যা থাকলে নেবেন না, অথবা ২৪ ঘণ্টার মধ্যে ছবি তুলে হোয়াটসঅ্যাপে পাঠান। আমরা বদলে দেব বা টাকা ফেরত দেব।",
   },
 ];
 }
@@ -49,14 +58,14 @@ function homeJsonLd(products: Product[]) {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: site.url,
-    name: `${site.name} | লোনা পানির মাছ, চুইঝাল ও খাঁটি ঘরের খাবার`,
+    name: `${site.name} | কেক, মিষ্টি ও বেকারি`,
     description: site.description,
     inLanguage: "bn",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": STORE_ID },
     mainEntity: {
       "@type": "ItemList",
-      name: "মুসুফির সব পণ্য",
+      name: "মুসুফির সব খাবার",
       numberOfItems: products.length,
       itemListElement: products.map((p, i) => {
         const prices = p.variants.map((v) => v.price);
@@ -90,9 +99,12 @@ function homeJsonLd(products: Product[]) {
 
 export default async function Home() {
   const [catalog, settings] = await Promise.all([getCatalog(), getStoreSettings()]);
-  const { dhaka, outside } = settings.delivery;
-  const faqs = faqsFor(settings);
+  const { dhaka } = settings.delivery;
   const { categories, products } = catalog;
+  const faqs = faqsFor(settings, categories);
+  const anywhere = categories.filter((c) => c.zones.includes("outside")).map((c) => c.label);
+  const cards = products.map(toCard);
+  const contact = settings.contact;
   // Featured = first product in the admin's sort order.
   const featured = products[0];
   const fv = featured?.variants[featured.defaultVariant];
@@ -102,12 +114,16 @@ export default async function Home() {
         <div className="wrap hero-grid">
           <div>
             <p className="slogan">{site.slogan}</p>
-            <h1 id="h-home">লোনা পানির মাছ, খুলনার চুইঝাল আর <em>খাঁটি ঘরের খাবার</em></h1>
+            <h1 id="h-home">মুখে দিলেই গলে যায়: <em>কেক, মিষ্টি আর সদ্য সেঁকা বেকারি</em></h1>
             <p className="lead">
-              মুসুফি একটি অনলাইন শপ। খুলনা-সাতক্ষীরার ভেটকি, পার্সে, বাগদা-গলদা চিংড়ি, খুলনার চুইঝাল, চাকের মধু, ঘানির সরিষার তেল আর ঘরে তৈরি আচার আমরা উৎস যাচাই করে পাঠাই। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।
+              প্রতিদিন সকালে আমাদের রান্নাঘরে আসল মাখন, খাঁটি দুধের ছানা আর তাজা ক্রিম দিয়ে তৈরি। অনলাইনে অর্ডার করুন, ঘরে পৌঁছে দেব{settings.pickup.enabled ? " অথবা দোকান থেকে নিয়ে যান" : ""}।
             </p>
-            <nav className="hero-cats" aria-label="কী খুঁজছেন?">
-              <p>কী খুঁজছেন?</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary btn-lg" href="#taste">স্বাদ বেছে অর্ডার করুন</a>
+              <a className="btn btn-ghost btn-lg" href="#shop">দোকানের ঠিকানা</a>
+            </div>
+            <nav className="hero-cats" aria-label="কী খেতে চান?">
+              <p>কী খেতে চান?</p>
               <ul>
                 {categories.map((c) => (
                   <li key={c.id}><Link href={`/category/${c.id}`}>{c.label}</Link></li>
@@ -120,18 +136,22 @@ export default async function Home() {
           <article className="hero-pick" aria-labelledby="h-pick">
             <Link href={`/products/${featured.slug}`} className="hp-media" tabIndex={-1} aria-hidden="true">
               <ProductPhoto label="" art={featured.art} src={featured.images?.[0]?.src} />
-              <span className="tag">এই সপ্তাহের বাছাই</span>
+              <span className="tag">আজকের স্পেশাল</span>
             </Link>
             <div className="hp-body">
               <h2 id="h-pick"><Link href={`/products/${featured.slug}`}>{featured.name}</Link></h2>
-              <p className="meta"><PinIcon width={14} height={14} style={{ color: "var(--green)", flex: "none" }} /><span>{featured.origin} · {featured.short}</span></p>
+              {featured.taste ? (
+                <p className="hp-taste">“{featured.taste.oneLine}”</p>
+              ) : (
+                <p className="meta">{featured.short}</p>
+              )}
               <p className="hp-price num"><b>{taka(fv.price)}</b> <span>{fv.label}</span></p>
               <div className="hp-actions">
                 <AddToCartButton
                   item={{ slug: featured.slug, variant: featured.defaultVariant, name: featured.name, label: fv.label, price: fv.price, image: featured.images?.[0]?.src, art: featured.art }}
                   soldOut={fv.stock !== undefined && fv.stock <= 0}
                 />
-                <a className="btn btn-ghost" href={waLink(settings.contact.whatsapp, `আসসালামু আলাইকুম, ${featured.name} সম্পর্কে জানতে চাই।`)} target="_blank" rel="noopener"><WhatsAppIcon />প্রশ্ন করুন</a>
+                <a className="btn btn-ghost" href={waLink(contact.whatsapp, `আসসালামু আলাইকুম, ${featured.name} সম্পর্কে জানতে চাই।`)} target="_blank" rel="noopener"><WhatsAppIcon />প্রশ্ন করুন</a>
               </div>
             </div>
           </article>
@@ -140,11 +160,23 @@ export default async function Home() {
 
         <div className="wrap">
           <ul className="promise" aria-label="কেন মুসুফি থেকে কিনবেন">
-            <li><CashIcon /><span><b>ক্যাশ অন ডেলিভারি</b>পণ্য হাতে পেয়ে টাকা দিন</span></li>
-            <li><PinIcon /><span><b>উৎস লেখা</b>কোথা থেকে আসে, পেজেই লেখা</span></li>
-            <li><TruckIcon /><span><b>সারা দেশে ডেলিভারি</b>ঢাকায় {dhaka.days}, বাইরে {outside.days}</span></li>
-            <li><ReturnIcon /><span><b>সহজ ফেরত</b>নষ্ট হলে বদলে দিই</span></li>
+            <li><CalendarIcon /><span><b>প্রতিদিন তাজা</b>আগের দিনের কিছু বিক্রি করি না</span></li>
+            <li><TruckIcon /><span><b>ঘরে ডেলিভারি</b>ঢাকায় {dhaka.days}</span></li>
+            {settings.pickup.enabled && <li><PinIcon /><span><b>দোকান থেকে পিকআপ</b>ডেলিভারি চার্জ নেই</span></li>}
+            <li><CashIcon /><span><b>হাতে পেয়ে টাকা</b>ক্যাশ, বিকাশ বা নগদ</span></li>
           </ul>
+        </div>
+      </section>
+
+      <section className="block" id="taste" aria-labelledby="h-taste-find">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2 id="h-taste-find">আজ কেমন স্বাদ চান?</h2>
+              <p>মনের মতো স্বাদ বেছে নিন, মিলে যাওয়া খাবার নিচে দেখাবে। পছন্দ হলে সরাসরি কার্টে যোগ করুন।</p>
+            </div>
+          </div>
+          <TasteFinder items={cards} />
         </div>
       </section>
 
@@ -153,18 +185,18 @@ export default async function Home() {
           <div className="sec-head">
             <div>
               <h2 id="h-cats">মুসুফিতে কী কী পাওয়া যায়?</h2>
-              <p>{bn(categories.length)}টি বিভাগে {bn(products.length)}টি পণ্য। বিভাগে ঢুকলে উৎস, দাম আর ডেলিভারির নিয়ম দেখতে পাবেন।</p>
+              <p>{bn(categories.length)}টি ধরনে {bn(products.length)}টি খাবার। ধরনে ঢুকলে দাম, স্বাদ আর ডেলিভারির নিয়ম দেখতে পাবেন।</p>
             </div>
           </div>
           <ul className="cat-tiles">
             {categories.map((c) => (
               <li key={c.id}>
                 <Link href={`/category/${c.id}`}>
-                  <span className="ct-art"><ProductPhoto label="" art={c.art ?? "jar"} /></span>
+                  <span className="ct-art"><ProductPhoto label="" art={c.art ?? "cake"} /></span>
                   <span className="ct-text">
                     <b>{c.label}</b>
                     <small>{c.blurb}</small>
-                    <small className="ct-count num">{bn(productsInCategory(catalog, c.id).length)}টি পণ্য →</small>
+                    <small className="ct-count num">{bn(productsInCategory(catalog, c.id).length)}টি খাবার →</small>
                   </span>
                 </Link>
               </li>
@@ -177,11 +209,11 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <h2 id="h-products">দাম কত?</h2>
-              <p>সব পণ্যের দাম নিচে। পরিমাণ বদলালে দাম বদলে যায়, ডেলিভারি চার্জ আলাদা।</p>
+              <h2 id="h-products">সব খাবার ও দাম</h2>
+              <p>পরিমাণ বদলালে দাম বদলে যায়। ডেলিভারি চার্জ আলাদা{settings.pickup.enabled ? ", দোকান থেকে নিলে লাগে না" : ""}।</p>
             </div>
           </div>
-          <ProductShelf items={products.map(toCard)} categories={categories.map((c) => ({ id: c.id, label: c.label }))} />
+          <ProductShelf items={cards} categories={categories.map((c) => ({ id: c.id, label: c.label }))} />
         </div>
       </section>
 
@@ -189,53 +221,68 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <h2 id="h-process">পণ্য কীভাবে বাছাই করা হয়?</h2>
-              <p>উৎস থেকে আপনার হাত পর্যন্ত চারটি ধাপ</p>
+              <h2 id="h-process">কীভাবে তৈরি হয়?</h2>
+              <p>ওভেন থেকে আপনার প্লেট পর্যন্ত চারটি ধাপ</p>
             </div>
           </div>
           <ol className="steps">
-            <li><b>উৎস যাচাই</b><p>জেলে, চাষি আর মৌয়ালের কাছ থেকে নিজেরা দেখে আনি।</p></li>
-            <li><b>মান পরীক্ষা</b><p>মাছের তাজা ভাব, মধু-তেলের খাঁটিত্ব আর খাবারের তারিখ দেখি।</p></li>
-            <li><b>যত্নে প্যাকিং</b><p>মাছ বরফের বাক্সে, বোতল লিক-প্রুফ সিলে।</p></li>
-            <li><b>ডেলিভারি</b><p>ফোনে নিশ্চিত করে পাঠাই, হাতে পেয়ে টাকা দিন।</p></li>
+            <li><b>ভালো উপকরণ</b><p>আসল মাখন, খাঁটি গরুর দুধের ছানা আর তাজা ক্রিম। মার্জারিন বা কৃত্রিম রং নয়।</p></li>
+            <li><b>প্রতিদিন সকালে তৈরি</b><p>কেক, মিষ্টি আর রুটি সেদিনই বানানো হয়, আগের দিনের কিছু বিক্রি করি না।</p></li>
+            <li><b>যত্নে প্যাকিং</b><p>কেক শক্ত বাক্সে, মিষ্টি রসসহ লিক-প্রুফ বাক্সে।</p></li>
+            <li><b>ডেলিভারি বা পিকআপ</b><p>ফোনে নিশ্চিত করে পাঠাই, অথবা তৈরি হলে জানাই, দোকান থেকে নিয়ে যান।</p></li>
           </ol>
         </div>
       </section>
 
-      <section className="block" aria-label="কীভাবে অর্ডার করবেন ও আমাদের গল্প">
+      <section className="block" aria-label="দোকান, অর্ডারের নিয়ম ও আমাদের গল্প">
         <div className="wrap two">
+          <aside className="panel shop-card" id="shop" aria-labelledby="h-shop">
+            <h2 id="h-shop">আমাদের দোকানে আসুন</h2>
+            <p>সরাসরি দোকানে এসে কিনতে পারেন, অথবা অনলাইনে অর্ডার করে তৈরি হলে নিয়ে যান।</p>
+            <dl className="shop-facts">
+              <div><dt><PinIcon />ঠিকানা</dt><dd>{contact.address}{contact.district ? `, ${contact.district}` : ""}</dd></div>
+              {contact.hours && <div><dt><CalendarIcon />খোলা</dt><dd>{contact.hours}</dd></div>}
+              <div><dt><WhatsAppIcon />ফোন / হোয়াটসঅ্যাপ</dt><dd><a href={`tel:${contact.phone}`} className="num">{phoneText(contact.phone)}</a></dd></div>
+            </dl>
+            <div className="shop-actions">
+              <a className="btn btn-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contact.address} ${contact.district}`)}`} target="_blank" rel="noopener">ম্যাপে দেখুন</a>
+              <a className="btn btn-ghost" href={waLink(contact.whatsapp, "আসসালামু আলাইকুম, অর্ডার করতে চাই।")} target="_blank" rel="noopener"><WhatsAppIcon />হোয়াটসঅ্যাপে অর্ডার</a>
+            </div>
+          </aside>
           <aside className="panel soft" id="delivery" aria-labelledby="h-delivery">
             <h2 id="h-delivery">কীভাবে অর্ডার করবেন?</h2>
-            <p>পণ্যের পেজে তিনটি তথ্য দিলেই অর্ডার হয়ে যায়।</p>
             <ol className="howto">
-              <li>পণ্য আর পরিমাণ বেছে নিন</li>
-              <li>নাম, মোবাইল নম্বর আর ঠিকানা দিন</li>
+              <li>খাবার আর পরিমাণ বেছে কার্টে যোগ করুন</li>
+              <li>হোম ডেলিভারি{settings.pickup.enabled ? " বা দোকান থেকে নেওয়া" : ""} বেছে নিন, নাম আর মোবাইল নম্বর দিন</li>
               <li>আমরা ফোন করে অর্ডার নিশ্চিত করব</li>
             </ol>
             <table className="fee-table num">
               <caption className="sr-only-x">ডেলিভারি চার্জ</caption>
               <tbody>
                 <tr><th scope="row">{dhaka.label} ({dhaka.days})</th><td>{taka(dhaka.fee)}</td></tr>
-                <tr><th scope="row">{outside.label} ({outside.days})</th><td>{taka(outside.fee)}</td></tr>
+                {anywhere.length > 0 && <tr><th scope="row">{settings.delivery.outside.label} ({anywhere.length < categories.length ? `শুধু ${anywhere.join(", ")}` : settings.delivery.outside.days})</th><td>{taka(settings.delivery.outside.fee)}</td></tr>}
+                {settings.pickup.enabled && <tr><th scope="row">দোকান থেকে নিলে</th><td>৳০</td></tr>}
               </tbody>
             </table>
             <div className="pay" aria-label="পেমেন্টের উপায়">
               {paymentNames(settings.payments).map((p) => <span key={p}>{p}</span>)}
             </div>
           </aside>
-          <article className="panel" id="story" aria-labelledby="h-story">
-            <h2 id="h-story">মুসুফি কারা চালায়?</h2>
+        </div>
+        <div className="wrap">
+          <article className="panel" id="story" aria-labelledby="h-story" style={{ marginTop: 24 }}>
+            <h2 id="h-story">মুসুফির রান্নাঘরে কারা?</h2>
             <div className="who">
               <div className="avatar">আপনার ছবি</div>
               <div>
-                <b>{settings.contact.founder}</b>
+                <b>{contact.founder}</b>
                 <br />
-                <span style={{ color: "var(--muted)", fontSize: ".9rem" }}>প্রতিষ্ঠাতা, মুসুফি · {settings.contact.district}</span>
+                <span style={{ color: "var(--muted)", fontSize: ".9rem" }}>প্রতিষ্ঠাতা, মুসুফি · {contact.district}</span>
               </div>
             </div>
-            {/* TODO: owner's own words — why they started, how products are chosen. */}
+            {/* TODO: owner's own words — why they started, whose recipes, what makes the shop special. */}
             <p>
-              এখানে আপনার নিজের কথায় ৩–৪ লাইন থাকবে: কেন শুরু করলেন, কীভাবে পণ্য বাছাই করেন, কার কাছ থেকে আনেন। আসল মানুষ, আসল জায়গা আর তারিখ থাকলে ক্রেতা আর এআই সার্চ দুটোই বেশি বিশ্বাস করে।
+              এখানে আপনার নিজের কথায় ৩–৪ লাইন থাকবে: কবে দোকান শুরু করলেন, কার রেসিপি, কোন খাবারটা সবাই বারবার নিতে আসে। আসল মানুষ, আসল রান্নাঘরের ছবি থাকলে ক্রেতা আর এআই সার্চ দুটোই বেশি বিশ্বাস করে।
             </p>
             <p><Link href="/about">আমাদের সম্পর্কে</Link> · <Link href="/contact">যোগাযোগ</Link> · <Link href="/terms">শর্তাবলি ও ফেরত নীতি</Link></p>
           </article>

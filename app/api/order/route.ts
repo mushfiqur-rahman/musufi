@@ -17,9 +17,11 @@ type OrderInput = {
   lines: RawLine[];
   name: string;
   phone: string;
-  /** Full line for couriers and emails. */
+  /** Full line for couriers and emails (empty for shop pickup). */
   address: string;
-  parts: AddressParts;
+  /** Null when the customer collects at the shop. */
+  parts: AddressParts | null;
+  pickup: boolean;
 };
 
 /** Checks the request's shape. Products, stock and zone are checked later against the database. */
@@ -32,9 +34,11 @@ function validate(body: unknown): { ok: true; order: OrderInput } | { ok: false;
   const phone = typeof b.phone === "string" ? b.phone.trim() : "";
   if (name.length < 2 || name.length > 80) return { ok: false, message: "আপনার নাম দিন।" };
   if (!BD_MOBILE.test(phone)) return { ok: false, message: "১১ সংখ্যার মোবাইল নম্বর দিন।" };
+  // Shop pickup needs no delivery address.
+  if (b.fulfilment === "pickup") return { ok: true, order: { lines: lines.lines, name, phone, address: "", parts: null, pickup: true } };
   const addr = parseAddress(b.address);
   if (!addr.ok) return addr;
-  return { ok: true, order: { lines: lines.lines, name, phone, address: addr.line, parts: addr.parts } };
+  return { ok: true, order: { lines: lines.lines, name, phone, address: addr.line, parts: addr.parts, pickup: false } };
 }
 
 // Simple spam guard: at most 5 orders per 10 minutes from one IP address.
@@ -91,16 +95,21 @@ export async function POST(request: Request) {
   let zone;
   try {
     settings = await loadStoreSettingsFresh();
+    if (o.pickup && !settings.pickup.enabled) {
+      return Response.json({ message: "এখন দোকান থেকে নেওয়ার সুবিধা বন্ধ আছে। হোম ডেলিভারি বেছে নিন।" }, { status: 409 });
+    }
     // Zone from the district list in settings (which districts count as "inside Dhaka").
-    zone = zoneFor(settings, o.parts.districtId);
-    checked = await loadLines(o.lines, zone);
+    // A pickup is collected at the shop, so every product is allowed and it is stored as "dhaka".
+    zone = o.parts ? zoneFor(settings, o.parts.districtId) : "dhaka";
+    checked = await loadLines(o.lines, o.pickup ? undefined : zone);
   } catch (e) {
     return serverTrouble("order-product", e);
   }
   if (!checked.ok) return Response.json({ message: checked.message }, { status: 409 });
   const lines = checked.lines;
   const subtotal = linesSubtotal(lines);
-  const fee = deliveryFee(settings, zone, subtotal);
+  const fee = o.pickup ? 0 : deliveryFee(settings, zone, subtotal);
+  const address = o.pickup ? `দোকান থেকে নেবেন: ${settings.contact.address}` : o.address;
 
   // Coupon: checked again here (never trust the preview). A bad code stops the order
   // with a clear message instead of silently charging the full price.
@@ -121,8 +130,9 @@ export async function POST(request: Request) {
       deliveryFee: fee,
       name: o.name,
       phone: o.phone,
-      address: o.address,
+      address,
       parts: o.parts,
+      pickup: o.pickup,
       coupon,
     });
   } catch (err) {
@@ -143,12 +153,12 @@ export async function POST(request: Request) {
       return { productName: l.product.name, variantLabel: v.label, unitPrice: v.price, qty: l.qty };
     }),
     discount: coupon?.discount ?? 0,
-    zoneLabel: settings.delivery[zone].label,
+    zoneLabel: o.pickup ? "দোকান থেকে নেবেন" : settings.delivery[zone].label,
     deliveryFee: fee,
     total: saved.total,
     name: o.name,
     phone: o.phone,
-    address: o.address,
+    address,
     placedAt: new Date(),
   };
   const mails: Promise<void>[] = [];
@@ -161,6 +171,8 @@ export async function POST(request: Request) {
 
   return Response.json({
     orderNo: saved.orderNo,
-    message: `অর্ডার পাওয়া গেছে। অর্ডার নম্বর ${saved.orderNo}। আমরা শিগগিরই ${o.phone} নম্বরে ফোন করে নিশ্চিত করব।`,
+    message: o.pickup
+      ? `অর্ডার পাওয়া গেছে। অর্ডার নম্বর ${saved.orderNo}। অর্ডার তৈরি হলে ${o.phone} নম্বরে ফোন করে জানাব, তারপর দোকান থেকে নিয়ে যাবেন।`
+      : `অর্ডার পাওয়া গেছে। অর্ডার নম্বর ${saved.orderNo}। আমরা শিগগিরই ${o.phone} নম্বরে ফোন করে নিশ্চিত করব।`,
   });
 }
