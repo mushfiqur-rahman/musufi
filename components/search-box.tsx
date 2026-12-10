@@ -67,7 +67,7 @@ export function SearchBox({ items }: { items: SearchItem[] }) {
         type="search"
         value={q}
         maxLength={MAX_QUERY}
-        placeholder="খুঁজুন: চকলেট কেক, রসগোল্লা, কুকিজ..."
+        placeholder="খুঁজুন: পাউরুটি, মিষ্টি দই, রসগোল্লা..."
         autoComplete="off"
         enterKeyHint="search"
         role="combobox"

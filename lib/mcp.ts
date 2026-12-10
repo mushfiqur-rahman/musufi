@@ -16,8 +16,8 @@ export const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 export const MCP_CAPABILITIES = { tools: { listChanged: false } };
 export const MCP_SERVER_INFO = { name: "com.musufi/shop", title: `${site.nameLatin} shop (${site.name})`, version: MCP_VERSION };
 export const MCP_INSTRUCTIONS =
-  `Read-only tools for ${site.nameLatin} (${site.url}), a Bangladeshi bakery and sweet shop (cakes, sweets, bread, pastries, cookies) ` +
-  "with online ordering, home delivery and shop pickup. Text is mostly Bangla; prices are in Bangladeshi taka (BDT). " +
+  `Read-only tools for ${site.nameLatin} (${site.url}), a Bangladeshi bakery and sweet shop (mainly fresh bread and clay-pot yogurt; also sweets, cakes, cookies) ` +
+  "with online ordering, home delivery and shop pickup. All food is 100% halal. Text is mostly Bangla; prices are in Bangladeshi taka (BDT). " +
   "Use search_products or list_products to find a product slug, then get_product for prices, origin and delivery. " +
   "Orders are placed by the customer on the website (link in each result); these tools cannot place orders.";
 

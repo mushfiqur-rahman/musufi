@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Faq, faqJsonLd, type QA } from "@/components/faq";
-import { CalendarIcon, CashIcon, PinIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
+import { CalendarIcon, CashIcon, HalalIcon, PinIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductPhoto } from "@/components/product-photo";
 import { ProductShelf } from "@/components/product-shelf";
@@ -24,7 +24,11 @@ function faqsFor(s: StoreSettings, categories: CategoryInfo[]): QA[] {
   return [
   {
     q: "মুসুফি কী?",
-    a: "মুসুফি একটি বেকারি ও মিষ্টির দোকান। কেক, কাপকেক, রসগোল্লা, রসমালাই, সন্দেশ, পাউরুটি, পেস্ট্রি আর কুকিজ প্রতিদিন আমাদের নিজেদের রান্নাঘরে তৈরি হয়। দোকানে এসে কিনতে পারেন, আবার অনলাইনেও অর্ডার করতে পারেন।",
+    a: "মুসুফি একটি বেকারি ও মিষ্টির দোকান। আমাদের প্রধান পণ্য প্রতিদিন ভোরে সেঁকা পাউরুটি আর মাটির হাঁড়িতে জমানো দই; সাথে রসগোল্লা, রসমালাই, কেক আর কুকিজ। সব আমাদের নিজেদের রান্নাঘরে তৈরি। দোকানে এসে কিনতে পারেন, আবার অনলাইনেও অর্ডার করতে পারেন।",
+  },
+  {
+    q: "সব খাবার কি হালাল?",
+    a: "হ্যাঁ, মুসুফির সব খাবার ১০০% হালাল। প্রতিটি উপকরণ আমরা নিজেরা যাচাই করে কিনি, আর মাংসের পুরে শুধু হালাল মুরগি ব্যবহার করি।",
   },
   {
     q: "দোকান থেকে নিজে নেওয়া যায়?",
@@ -58,7 +62,7 @@ function homeJsonLd(products: Product[]) {
     "@type": "WebPage",
     "@id": `${site.url}/#webpage`,
     url: site.url,
-    name: `${site.name} | কেক, মিষ্টি ও বেকারি`,
+    name: `${site.name} | তাজা পাউরুটি, দই ও মিষ্টি · ১০০% হালাল`,
     description: site.description,
     inLanguage: "bn",
     isPartOf: { "@id": WEBSITE_ID },
@@ -113,10 +117,13 @@ export default async function Home() {
       <section className="hero" aria-labelledby="h-home">
         <div className="wrap hero-grid">
           <div>
-            <p className="slogan">{site.slogan}</p>
-            <h1 id="h-home">মুখে দিলেই গলে যায়: <em>কেক, মিষ্টি আর সদ্য সেঁকা বেকারি</em></h1>
+            <div className="hero-badges">
+              <p className="slogan">{site.slogan}</p>
+              <p className="halal-badge"><HalalIcon />১০০% হালাল</p>
+            </div>
+            <h1 id="h-home">ভোরে সেঁকা <em>তাজা পাউরুটি</em> আর মাটির হাঁড়ির <em>মিষ্টি দই</em></h1>
             <p className="lead">
-              প্রতিদিন সকালে আমাদের রান্নাঘরে আসল মাখন, খাঁটি দুধের ছানা আর তাজা ক্রিম দিয়ে তৈরি। অনলাইনে অর্ডার করুন, ঘরে পৌঁছে দেব{settings.pickup.enabled ? " অথবা দোকান থেকে নিয়ে যান" : ""}।
+              প্রতিদিন ভোরে আমাদের রান্নাঘরে আসল মাখন আর খাঁটি গরুর দুধ দিয়ে তৈরি, সাথে রসগোল্লা, রসমালাই, কেক আর কুকিজ। সব খাবার ১০০% হালাল। অনলাইনে অর্ডার করুন, ঘরে পৌঁছে দেব{settings.pickup.enabled ? " অথবা দোকান থেকে নিয়ে যান" : ""}।
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary btn-lg" href="#taste">স্বাদ বেছে অর্ডার করুন</a>
@@ -160,10 +167,14 @@ export default async function Home() {
 
         <div className="wrap">
           <ul className="promise" aria-label="কেন মুসুফি থেকে কিনবেন">
+            <li><HalalIcon /><span><b>১০০% হালাল</b>প্রতিটি উপকরণ যাচাই করা</span></li>
             <li><CalendarIcon /><span><b>প্রতিদিন তাজা</b>আগের দিনের কিছু বিক্রি করি না</span></li>
             <li><TruckIcon /><span><b>ঘরে ডেলিভারি</b>ঢাকায় {dhaka.days}</span></li>
-            {settings.pickup.enabled && <li><PinIcon /><span><b>দোকান থেকে পিকআপ</b>ডেলিভারি চার্জ নেই</span></li>}
-            <li><CashIcon /><span><b>হাতে পেয়ে টাকা</b>ক্যাশ, বিকাশ বা নগদ</span></li>
+            {settings.pickup.enabled ? (
+              <li><PinIcon /><span><b>দোকান থেকে পিকআপ</b>ডেলিভারি চার্জ নেই</span></li>
+            ) : (
+              <li><CashIcon /><span><b>হাতে পেয়ে টাকা</b>ক্যাশ, বিকাশ বা নগদ</span></li>
+            )}
           </ul>
         </div>
       </section>
@@ -226,9 +237,9 @@ export default async function Home() {
             </div>
           </div>
           <ol className="steps">
-            <li><b>ভালো উপকরণ</b><p>আসল মাখন, খাঁটি গরুর দুধের ছানা আর তাজা ক্রিম। মার্জারিন বা কৃত্রিম রং নয়।</p></li>
-            <li><b>প্রতিদিন সকালে তৈরি</b><p>কেক, মিষ্টি আর রুটি সেদিনই বানানো হয়, আগের দিনের কিছু বিক্রি করি না।</p></li>
-            <li><b>যত্নে প্যাকিং</b><p>কেক শক্ত বাক্সে, মিষ্টি রসসহ লিক-প্রুফ বাক্সে।</p></li>
+            <li><b>হালাল, ভালো উপকরণ</b><p>১০০% হালাল উপকরণ: আসল মাখন, খাঁটি গরুর দুধ আর তাজা ক্রিম। মার্জারিন বা কৃত্রিম রং নয়।</p></li>
+            <li><b>প্রতিদিন সকালে তৈরি</b><p>পাউরুটি ভোরে সেঁকা, দই আগের রাতে হাঁড়িতে জমানো। আগের দিনের কিছু বিক্রি করি না।</p></li>
+            <li><b>যত্নে প্যাকিং</b><p>দই মাটির হাঁড়িতে, কেক শক্ত বাক্সে, মিষ্টি লিক-প্রুফ বাক্সে।</p></li>
             <li><b>ডেলিভারি বা পিকআপ</b><p>ফোনে নিশ্চিত করে পাঠাই, অথবা তৈরি হলে জানাই, দোকান থেকে নিয়ে যান।</p></li>
           </ol>
         </div>
