@@ -12,9 +12,9 @@
     "db:seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-catalog.mts"
   },
   "dependencies": {
-    "mysql2": "3.26.0",
+    "mysql2": "3.26.5",
     "next": "16.4.6",
-    "nodemailer": "10.6.3",
+    "nodemailer": "10.6.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
