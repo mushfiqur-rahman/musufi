@@ -1,0 +1,1 @@
+@include('store.partials.testimonials')

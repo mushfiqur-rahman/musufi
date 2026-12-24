@@ -1,0 +1,755 @@
+{
+    "categories": [
+        {
+            "slug": "sweets",
+            "name": "Sweets",
+            "name_bn": "মিষ্টি",
+            "search_words": "sweet, misti, mishti, মিষ্টি, মিস্টি, মিষ্টান্ন",
+            "blurb": "রসগোল্লা, দই, সন্দেশ",
+            "art": "rosogolla",
+            "intro": "রসগোল্লা, চমচম, মিষ্টি দই আর নলেন গুড়ের সন্দেশ। মিষ্টি টাটকা থাকতেই খেতে ভালো, তাই এগুলো শুধু কাছের এলাকায় পাঠানো হয়। কোন মিষ্টি কোথায় যায়, তা পণ্যের পাতায় লেখা আছে।",
+            "policy": "নষ্ট বা ভাঙা পেলে ২৪ ঘণ্টার মধ্যে জানান, বদলে দেব বা টাকা ফেরত দেব।",
+            "faq": [
+                {
+                    "q": "মিষ্টি কি ঢাকায় পাঠানো যায়?",
+                    "a": "রসালো মিষ্টি দূরে পাঠালে মান থাকে না, তাই রসগোল্লা ও দই শুধু যশোরে দেওয়া হয়। শুকনো সন্দেশ ও চমচম খুলনা বিভাগের সব জেলায় যায়।"
+                },
+                {
+                    "q": "অনুষ্ঠানের জন্য বেশি মিষ্টি লাগলে কী করব?",
+                    "a": "অন্তত দুই দিন আগে জানান। পরিমাণ আর তারিখ বললে আমরা দাম ও সময় নিশ্চিত করব।"
+                }
+            ],
+            "sort": 0
+        },
+        {
+            "slug": "bakery",
+            "name": "Bakery",
+            "name_bn": "বেকারি",
+            "search_words": "bakery, bekari, বেকারি, বেকারী",
+            "blurb": "কেক, পাউরুটি, বিস্কুট",
+            "art": "cake",
+            "intro": "সকালের পাউরুটি, বিকেলের কেক আর চায়ের সঙ্গে বিস্কুট। পাউরুটি ও কেক কাছের এলাকায়, আর বিস্কুট সারা বাংলাদেশে পাঠানো হয়।",
+            "policy": "ভাঙা বা নষ্ট পেলে ছবি পাঠান, বদলে দেব বা টাকা ফেরত দেব।",
+            "faq": [
+                {
+                    "q": "কেকের ওপর নাম লেখা যায়?",
+                    "a": "অর্ডারের সময় \"আমাদের জন্য নোট\" ঘরে নামটি লিখে দিন। করা সম্ভব কি না, ফোনে নিশ্চিত করব।"
+                }
+            ],
+            "sort": 1
+        },
+        {
+            "slug": "homemade",
+            "name": "Homemade food",
+            "name_bn": "ঘরে তৈরি খাবার",
+            "search_words": "homemade, ghore toiri, ঘরোয়া, ঘরে বানানো",
+            "blurb": "পিঠা, নাড়ু, মোয়া, আচার",
+            "art": "pitha",
+            "intro": "নকশি পিঠা, নারকেলের নাড়ু, মুড়ির মোয়া আর আমের আচার। এগুলো কারখানায় নয়, ঘরের রান্নাঘরে অল্প অল্প করে বানানো হয়।",
+            "policy": "প্যাকেট ছেঁড়া বা পণ্য নষ্ট হলে বদলে দিই।",
+            "faq": [
+                {
+                    "q": "ঘরে তৈরি খাবার কত দিন ভালো থাকে?",
+                    "a": "পিঠা, নাড়ু ও মোয়া শুকনো কৌটায় মুখ বন্ধ করে রাখলে সাধারণত এক থেকে দুই সপ্তাহ ভালো থাকে। আচার আরও অনেক দিন থাকে। প্রতিটি পণ্যের পাতায় সময় লেখা আছে।"
+                }
+            ],
+            "sort": 2
+        },
+        {
+            "slug": "natural",
+            "name": "Natural food",
+            "name_bn": "প্রাকৃতিক খাবার",
+            "search_words": "natural, organic, prakritik, প্রাকৃতিক, অর্গানিক",
+            "blurb": "গুড়, মধু, তেল, ঘি",
+            "art": "gur",
+            "intro": "যশোরের খেজুরের গুড়, সুন্দরবনের মধু, ঘানিভাঙা সরিষার তেল আর গাওয়া ঘি। রান্নাঘরে রোজ লাগে এমন খাবার, সারা বাংলাদেশে পাঠানো হয়।",
+            "policy": "বয়াম বা বোতল লিক করলে বদলে দিই।",
+            "faq": [
+                {
+                    "q": "খেজুরের গুড় খাঁটি কি না বুঝব কীভাবে?",
+                    "a": "খাঁটি পাটালির রং গাঢ় বাদামি হয়, ভেতরটা নরম থাকে আর খেজুরের রসের ঘ্রাণ পাওয়া যায়। খুব শক্ত, খুব সাদাটে বা চকচকে গুড়ে চিনি মেশানো থাকতে পারে।"
+                },
+                {
+                    "q": "মধু জমে গেলে কি নষ্ট?",
+                    "a": "না। কাঁচা মধু ঠান্ডায় জমে যেতে পারে। বয়ামটি কুসুম গরম পানিতে রাখলে আবার তরল হয়।"
+                }
+            ],
+            "sort": 3
+        }
+    ],
+    "products": [
+        {
+            "category": "sweets",
+            "slug": "rosogolla",
+            "name": "Rosogolla",
+            "name_bn": "রসগোল্লা",
+            "art": "rosogolla",
+            "short": "নরম ছানা, হালকা রস",
+            "summary": "টাটকা ছানার গোল মিষ্টি, পাতলা চিনির রসে ডোবানো। মুখে দিলে নরম, মিষ্টি বেশি কড়া নয়।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "গরুর দুধের ছানা, চিনি, পানি"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "ফ্রিজে ২–৩ দিন"
+                },
+                {
+                    "label": "কীভাবে খাবেন",
+                    "value": "সাধারণ তাপমাত্রায় বা হালকা গরম করে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 180,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 350,
+                    "sort": 1
+                }
+            ],
+            "search_words": "roshogolla, rasgulla, rosgolla, রসোগোল্লা",
+            "reach": "local",
+            "is_featured": true,
+            "faq": [
+                {
+                    "q": "১ কেজিতে কয়টা রসগোল্লা থাকে?",
+                    "a": "মাঝারি আকারের রসগোল্লা ১ কেজিতে সাধারণত ১৮ থেকে ২২টি হয়।"
+                }
+            ],
+            "sort": 0
+        },
+        {
+            "category": "sweets",
+            "slug": "misti-doi",
+            "name": "Sweet yogurt",
+            "name_bn": "মিষ্টি দই",
+            "art": "doi",
+            "short": "মাটির হাঁড়িতে জমানো",
+            "summary": "ঘন দুধ জ্বাল দিয়ে মাটির হাঁড়িতে জমানো লালচে দই। ওপরে পাতলা সর, ভেতরে মাখনের মতো মসৃণ।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "গরুর দুধ, চিনি, দইয়ের বীজ"
+                },
+                {
+                    "label": "পাত্র",
+                    "value": "মাটির হাঁড়ি"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "ফ্রিজে ৩–৪ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 160,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 300,
+                    "sort": 1
+                }
+            ],
+            "search_words": "doi, dohi, mishti doi, yogurt, দধি",
+            "reach": "local",
+            "is_featured": true,
+            "badge": "মাটির হাঁড়িতে",
+            "sort": 1
+        },
+        {
+            "category": "sweets",
+            "slug": "nolen-gur-sandesh",
+            "name": "Date molasses sandesh",
+            "name_bn": "নলেন গুড়ের সন্দেশ",
+            "art": "sandesh",
+            "short": "শীতের নতুন গুড়ে",
+            "summary": "ছানা আর নলেন গুড় একসঙ্গে পাক দিয়ে বানানো সন্দেশ। চিনির বদলে গুড়ের মিষ্টি, সঙ্গে খেজুরের রসের ঘ্রাণ।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ছানা, খেজুরের নলেন গুড়"
+                },
+                {
+                    "label": "মৌসুম",
+                    "value": "সাধারণত ডিসেম্বর থেকে ফেব্রুয়ারি"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "ফ্রিজে ৪–৫ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 320,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 620,
+                    "sort": 1
+                }
+            ],
+            "search_words": "sondesh, shondesh, gur, নলেন, সন্দেস",
+            "reach": "division",
+            "is_featured": true,
+            "badge": "শীতের মৌসুমে",
+            "sort": 2
+        },
+        {
+            "category": "sweets",
+            "slug": "chomchom",
+            "name": "Chomchom",
+            "name_bn": "চমচম",
+            "art": "chomchom",
+            "short": "মাওয়ার গুঁড়া মাখানো",
+            "summary": "লম্বাটে, একটু শক্ত পাকের মিষ্টি, ওপরে মাওয়ার গুঁড়া ছড়ানো। রস কম, তাই বহন করা সহজ।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ছানা, চিনি, মাওয়া"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "ফ্রিজে ৩–৪ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 190,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 370,
+                    "sort": 1
+                }
+            ],
+            "search_words": "chamcham, chomcham, চমচমি",
+            "reach": "division",
+            "sort": 3,
+            "is_featured": false
+        },
+        {
+            "category": "bakery",
+            "slug": "milk-bread",
+            "name": "Milk bread",
+            "name_bn": "দুধ-পাউরুটি",
+            "art": "bread",
+            "short": "সকালের নাশতার নরম রুটি",
+            "summary": "দুধ দিয়ে মাখা ময়দার নরম পাউরুটি। টোস্ট করলেও ভালো, এমনিতেও।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ময়দা, দুধ, মাখন, চিনি, ইস্ট, লবণ"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "২–৩ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "1 loaf",
+                    "label_bn": "১টি",
+                    "price": 90,
+                    "is_default": true,
+                    "sort": 0
+                }
+            ],
+            "search_words": "pauruti, bread, ruti, রুটি",
+            "reach": "local",
+            "sort": 4,
+            "is_featured": false
+        },
+        {
+            "category": "bakery",
+            "slug": "vanilla-pound-cake",
+            "name": "Vanilla pound cake",
+            "name_bn": "ভ্যানিলা পাউন্ড কেক",
+            "art": "cake",
+            "short": "চায়ের সঙ্গে এক টুকরো",
+            "summary": "ডিম, মাখন আর ভ্যানিলার সাদামাটা কেক। ক্রিম নেই, তাই কেটে রেখে কয়েক দিন খাওয়া যায়।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ময়দা, ডিম, মাখন, চিনি, ভ্যানিলা"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "৪–৫ দিন"
+                },
+                {
+                    "label": "অ্যালার্জি",
+                    "value": "ডিম, দুধ ও গম আছে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "1 pound",
+                    "label_bn": "১ পাউন্ড",
+                    "price": 320,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "2 pounds",
+                    "label_bn": "২ পাউন্ড",
+                    "price": 600,
+                    "sort": 1
+                }
+            ],
+            "search_words": "cake, kek, plain cake",
+            "reach": "division",
+            "is_featured": true,
+            "sort": 5
+        },
+        {
+            "category": "bakery",
+            "slug": "butter-biscuits",
+            "name": "Butter biscuits",
+            "name_bn": "মাখন বিস্কুট",
+            "art": "biscuit",
+            "short": "মুচমুচে, চায়ে ডোবানোর জন্য",
+            "summary": "মাখন বেশি দিয়ে ধীরে সেঁকা বিস্কুট। বাইরে মুচমুচে, মুখে দিলে গলে যায়।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ময়দা, মাখন, চিনি, দুধ"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "বায়ুরোধী কৌটায় ৩০ দিন"
+                },
+                {
+                    "label": "অ্যালার্জি",
+                    "value": "দুধ ও গম আছে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "250 g",
+                    "label_bn": "২৫০ গ্রাম",
+                    "price": 150,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 280,
+                    "sort": 1
+                }
+            ],
+            "search_words": "biscuit, biskut, cookies, কুকিজ",
+            "is_featured": true,
+            "sort": 6
+        },
+        {
+            "category": "bakery",
+            "slug": "toast-biscuit",
+            "name": "Toast biscuit",
+            "name_bn": "টোস্ট বিস্কুট",
+            "art": "toast",
+            "short": "দুবার সেঁকা, কড়কড়ে",
+            "summary": "পাউরুটি কেটে আবার ধীরে সেঁকে বানানো কড়কড়ে টোস্ট। দুধ-চায়ে ডুবিয়ে খেতে ভালো।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "ময়দা, চিনি, ইস্ট, তেল, লবণ"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "বায়ুরোধী কৌটায় ৩০ দিন"
+                },
+                {
+                    "label": "অ্যালার্জি",
+                    "value": "গম আছে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "300 g",
+                    "label_bn": "৩০০ গ্রাম",
+                    "price": 110,
+                    "is_default": true,
+                    "sort": 0
+                }
+            ],
+            "search_words": "toast, tost, rusk, টোস্ট",
+            "sort": 7,
+            "is_featured": false
+        },
+        {
+            "category": "homemade",
+            "slug": "nakshi-pitha",
+            "name": "Nakshi pitha",
+            "name_bn": "নকশি পিঠা",
+            "art": "pitha",
+            "short": "হাতে কাটা নকশা",
+            "summary": "চালের গুঁড়ার কাই বেলে, খেজুর কাঁটা দিয়ে হাতে নকশা কেটে, ভেজে গুড়ের সিরায় ডোবানো পিঠা। প্রতিটির নকশা একটু আলাদা।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "চালের গুঁড়া, খেজুরের গুড়, তেল"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "শুকনো কৌটায় ১০–১২ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "10 pieces",
+                    "label_bn": "১০টি",
+                    "price": 250,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "20 pieces",
+                    "label_bn": "২০টি",
+                    "price": 480,
+                    "sort": 1
+                }
+            ],
+            "search_words": "pitha, pita, nokshi, নকশী",
+            "is_featured": true,
+            "badge": "হাতে বানানো",
+            "sort": 8
+        },
+        {
+            "category": "homemade",
+            "slug": "coconut-naru",
+            "name": "Coconut naru",
+            "name_bn": "নারকেলের নাড়ু",
+            "art": "naru",
+            "short": "গুড় আর কোরানো নারকেল",
+            "summary": "কোরানো নারকেল গুড়ে পাক দিয়ে হাতে গোল করা নাড়ু। পাক ঠিক রাখলে নরম থাকে, ভেঙে যায় না।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "নারকেল, খেজুরের গুড়, এলাচ"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "১০–১৫ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "250 g",
+                    "label_bn": "২৫০ গ্রাম",
+                    "price": 190,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 360,
+                    "sort": 1
+                }
+            ],
+            "search_words": "naru, laddu, narkel, নাড়ু, লাড্ডু, নারিকেল",
+            "is_featured": true,
+            "sort": 9
+        },
+        {
+            "category": "homemade",
+            "slug": "muri-moa",
+            "name": "Puffed rice moa",
+            "name_bn": "মুড়ির মোয়া",
+            "art": "muri",
+            "short": "মচমচে মুড়ি, গুড়ের পাক",
+            "summary": "গরম গুড়ে মুড়ি মেখে হাতে গোল করা মোয়া। বিকেলের নাশতা বা বাচ্চাদের টিফিনে।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "মুড়ি, খেজুরের গুড়"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "বায়ুরোধী কৌটায় ১৫ দিন"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "10 pieces",
+                    "label_bn": "১০টি",
+                    "price": 120,
+                    "is_default": true,
+                    "sort": 0
+                }
+            ],
+            "search_words": "moa, mowa, muri, মোয়া",
+            "sort": 10,
+            "is_featured": false
+        },
+        {
+            "category": "homemade",
+            "slug": "mango-pickle",
+            "name": "Mango pickle",
+            "name_bn": "আমের আচার",
+            "art": "pickle",
+            "short": "টক-ঝাল-মিষ্টি",
+            "summary": "কাঁচা আম রোদে শুকিয়ে সরিষার তেল আর পাঁচফোড়নে মজানো আচার। খিচুড়ি বা ডাল-ভাতের সঙ্গে।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "কাঁচা আম, সরিষার তেল, গুড়, মরিচ, পাঁচফোড়ন"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "শুকনো চামচ ব্যবহার করলে ৬ মাস"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "250 g",
+                    "label_bn": "২৫০ গ্রাম",
+                    "price": 180,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 340,
+                    "sort": 1
+                }
+            ],
+            "search_words": "achar, aachar, pickle, aam, আচাড়",
+            "sort": 11,
+            "is_featured": false
+        },
+        {
+            "category": "natural",
+            "slug": "khejur-gur-patali",
+            "name": "Date molasses block",
+            "name_bn": "খেজুরের পাটালি গুড়",
+            "art": "gur",
+            "short": "যশোরের শীতের গুড়",
+            "summary": "শীতের খেজুরের রস জ্বাল দিয়ে জমানো পাটালি। পিঠা, পায়েস বা শুধু মুড়ির সঙ্গে।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "খেজুরের রস"
+                },
+                {
+                    "label": "মৌসুম",
+                    "value": "সাধারণত ডিসেম্বর থেকে ফেব্রুয়ারি"
+                },
+                {
+                    "label": "কীভাবে রাখবেন",
+                    "value": "শুকনো জায়গায়, বেশি দিন রাখলে ফ্রিজে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 280,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 550,
+                    "sort": 1
+                }
+            ],
+            "search_words": "gur, patali, khejur, jaggery, গুড়, পাটালী",
+            "is_resale": true,
+            "is_featured": true,
+            "badge": "যশোরের",
+            "sections": [
+                {
+                    "q": "যশোরের খেজুরের গুড় কেন আলাদা?",
+                    "a": "যশোরে খেজুরগাছ আর গাছি দুটোই অনেক দিনের। ভোরের ঠান্ডায় নামানো রস সেদিনই জ্বাল দিলে গুড়ে রসের ঘ্রাণ থেকে যায়।"
+                }
+            ],
+            "faq": [
+                {
+                    "q": "গুড় দিয়ে পায়েস করলে দুধ ফেটে যায় কেন?",
+                    "a": "ফুটন্ত দুধে গুড় দিলে ফেটে যেতে পারে। চুলা বন্ধ করে দুধ একটু ঠান্ডা হলে গুড় মেশান।"
+                }
+            ],
+            "sort": 12
+        },
+        {
+            "category": "natural",
+            "slug": "sundarban-honey",
+            "name": "Sundarban honey",
+            "name_bn": "সুন্দরবনের মধু",
+            "art": "jar",
+            "short": "চাকের কাঁচা মধু",
+            "summary": "সুন্দরবনের চাক থেকে কাটা মধু, শুধু ছেঁকে বয়ামে ভরা। জ্বাল দেওয়া হয় না।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "মধু"
+                },
+                {
+                    "label": "কীভাবে রাখবেন",
+                    "value": "সাধারণ তাপমাত্রায়, ফ্রিজে নয়"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 650,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "1 kg",
+                    "label_bn": "১ কেজি",
+                    "price": 1250,
+                    "sort": 1
+                }
+            ],
+            "search_words": "honey, modhu, madhu, khati modhu, sundorbon, মধু, খাঁটি মধু",
+            "is_resale": true,
+            "faq": [
+                {
+                    "q": "মধু জমে গেলে কি নষ্ট হয়ে যায়?",
+                    "a": "না। কাঁচা মধু ঠান্ডায় জমতে পারে। বয়ামটি কুসুম গরম পানিতে কিছুক্ষণ রাখলে আবার তরল হয়।"
+                },
+                {
+                    "q": "ছোট বাচ্চাকে মধু দেওয়া যায়?",
+                    "a": "এক বছরের কম বয়সী শিশুকে মধু দেবেন না।"
+                }
+            ],
+            "sort": 13,
+            "is_featured": false
+        },
+        {
+            "category": "natural",
+            "slug": "mustard-oil",
+            "name": "Wood-pressed mustard oil",
+            "name_bn": "ঘানিভাঙা সরিষার তেল",
+            "art": "bottle",
+            "short": "ঝাঁজ আর ঘ্রাণ",
+            "summary": "কাঠের ঘানিতে ধীরে ভাঙা সরিষার তেল। ভর্তা, ভাজি আর আচারে ঝাঁজটা টের পাবেন।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "সরিষা"
+                },
+                {
+                    "label": "কীভাবে রাখবেন",
+                    "value": "রোদ থেকে দূরে, মুখ বন্ধ করে"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "1 litre",
+                    "label_bn": "১ লিটার",
+                    "price": 320,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "5 litres",
+                    "label_bn": "৫ লিটার",
+                    "price": 1550,
+                    "sort": 1
+                }
+            ],
+            "search_words": "oil, tel, shorisha, sorisha, ghani, তেল, সরষে",
+            "is_resale": true,
+            "sort": 14,
+            "is_featured": false
+        },
+        {
+            "category": "natural",
+            "slug": "cow-ghee",
+            "name": "Cow ghee",
+            "name_bn": "গাওয়া ঘি",
+            "art": "ghee",
+            "short": "দানাদার, ঘ্রাণে ভরা",
+            "summary": "গরুর দুধের সর থেকে তোলা মাখন জ্বাল দিয়ে বানানো দানাদার ঘি। পোলাও, ভর্তা বা গরম ভাতে এক চামচ।",
+            "facts": [
+                {
+                    "label": "উপকরণ",
+                    "value": "গরুর দুধের মাখন"
+                },
+                {
+                    "label": "কত দিন ভালো থাকে",
+                    "value": "সাধারণ তাপমাত্রায় ৬ মাস"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "250 g",
+                    "label_bn": "২৫০ গ্রাম",
+                    "price": 420,
+                    "is_default": true,
+                    "sort": 0
+                },
+                {
+                    "label": "500 g",
+                    "label_bn": "৫০০ গ্রাম",
+                    "price": 820,
+                    "sort": 1
+                }
+            ],
+            "search_words": "ghee, ghi, gawa, ঘী",
+            "is_resale": true,
+            "sort": 15,
+            "is_featured": false
+        },
+        {
+            "category": "natural",
+            "slug": "winter-pitha-box",
+            "name": "Winter pitha box",
+            "name_bn": "শীতের পিঠা বানানোর বাক্স",
+            "art": "gur",
+            "short": "গুড়, নারকেলের নাড়ু আর ঘি একসঙ্গে",
+            "summary": "৫০০ গ্রাম পাটালি গুড়, ২৫০ গ্রাম নাড়ু আর ২৫০ গ্রাম ঘি এক বাক্সে। আলাদা কিনলে ৮৯০ টাকা।",
+            "facts": [
+                {
+                    "label": "বাক্সে আছে",
+                    "value": "পাটালি গুড় ৫০০ গ্রাম, নারকেলের নাড়ু ২৫০ গ্রাম, গাওয়া ঘি ২৫০ গ্রাম"
+                }
+            ],
+            "variants": [
+                {
+                    "label": "1 box",
+                    "label_bn": "১ বাক্স",
+                    "price": 840,
+                    "is_default": true,
+                    "sort": 0,
+                    "compare_at": 890
+                }
+            ],
+            "search_words": "combo, gift, box, কম্বো, উপহার",
+            "is_combo": true,
+            "sort": 16,
+            "is_featured": false
+        }
+    ]
+}

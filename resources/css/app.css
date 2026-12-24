@@ -1,0 +1,210 @@
+/* Poppins draws English letters. It has no taka sign or Bangla letters, so Noto Serif Bengali draws those. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/noto-serif-bengali/bengali-400.css';
+@import '@fontsource/noto-serif-bengali/bengali-500.css';
+@import '@fontsource/noto-serif-bengali/bengali-600.css';
+@import '@fontsource/noto-serif-bengali/bengali-700.css';
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import '@fortawesome/fontawesome-free/css/regular.css';
+@import '@fortawesome/fontawesome-free/css/brands.css';
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Poppins', 'Noto Serif Bengali', system-ui, sans-serif;
+
+    /* The brand green, from a pistachio tint to deep leaf. 700 is the logo's green. */
+    --color-green-50: #f2f8ec;
+    --color-green-100: #e3f1d6;
+    --color-green-200: #cbe4b5;
+    --color-green-300: #a5cf87;
+    --color-green-600: #1f9a14;
+    --color-green-700: #097f00;
+    --color-green-800: #086300;
+    --color-green-900: #084c05;
+    --color-green-950: #07370a;
+
+    /* Saffron, for offers and warnings. */
+    --color-honey-100: #fdf1cf;
+    --color-honey-200: #fae09b;
+    --color-honey-400: #f5b82e;
+    --color-honey-800: #6b4705;
+
+    /* Date molasses, for price cards. */
+    --color-gur-100: #f5e6d8;
+    --color-gur-700: #8a4b12;
+
+    --color-ink: #1b2a17;
+    --color-muted: #54634f;
+    --color-line: #dbe6d2;
+    --color-paper: #f7faf3;
+    --color-danger: #b3261e;
+}
+
+@layer base {
+    body {
+        @apply bg-paper text-ink antialiased;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply font-semibold text-balance;
+    }
+    button:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-gur-700);
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            scroll-behavior: auto !important;
+            transition: none !important;
+        }
+    }
+}
+
+@layer components {
+    /* The shop fills the whole screen, with a small space at the sides. */
+    .wrap {
+        @apply mx-auto w-full px-4 lg:px-8 xl:px-12 2xl:px-18;
+    }
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 text-center font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-green-700 text-white hover:bg-green-800;
+    }
+    .btn-outline {
+        @apply border border-green-700 bg-white text-green-800 hover:bg-green-50;
+    }
+    /* The running stitch of Jashore needlework: two rows of thread, the second one between the gaps of the first. */
+    .stitch {
+        @apply h-2 w-full text-green-700;
+        background:
+            repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 22px) 0 0 / 100% 2px no-repeat,
+            repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 22px) 11px 100% / 100% 2px no-repeat;
+    }
+    /* The glass counter at the top of the home page. */
+    .counter-glass {
+        @apply relative rounded-t-2xl border-x-8 border-t-8 border-green-800;
+        background:
+            linear-gradient(115deg, transparent 18%, rgb(255 255 255 / 0.55) 18% 24%, transparent 24% 27%, rgb(255 255 255 / 0.4) 27% 29%, transparent 29%),
+            var(--color-green-100);
+    }
+    .counter-shelf {
+        @apply rounded-b-lg bg-green-800;
+    }
+    .price-card {
+        @apply rounded-sm border border-gur-700/25 bg-white px-2.5 py-1 text-center text-sm font-semibold text-gur-700 shadow-sm;
+    }
+    .btn-honey {
+        @apply bg-honey-400 text-ink hover:bg-honey-200;
+    }
+    .btn-danger {
+        @apply border border-danger bg-white text-danger hover:bg-red-50;
+    }
+    .btn-small {
+        @apply min-h-9 px-3 py-1 text-sm;
+    }
+    .panel {
+        @apply rounded-xl border border-line bg-white p-5;
+    }
+    .control {
+        @apply block min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-muted/70 focus:border-green-700 aria-invalid:border-danger;
+    }
+    .link {
+        @apply font-medium text-green-800 underline-offset-4 hover:underline;
+    }
+    .tag {
+        @apply inline-block rounded px-2 py-0.5 text-xs font-semibold;
+    }
+    .data {
+        @apply w-full text-left text-sm;
+    }
+    .data th {
+        @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-muted;
+    }
+    .data td {
+        @apply border-b border-line px-3 py-3 align-top;
+    }
+    .prose-shop {
+        @apply max-w-5xl space-y-4 leading-relaxed;
+    }
+    .prose-shop h2 {
+        @apply pt-4 text-xl;
+    }
+    .prose-shop ul {
+        @apply list-disc space-y-1 pl-6;
+    }
+    .prose-shop ol {
+        @apply list-decimal space-y-1 pl-6;
+    }
+    .prose-shop a {
+        @apply text-green-800 underline;
+    }
+    /* Two sliders on one line. Only the handles can be pressed, so both stay within reach. */
+    .price-range {
+        @apply relative h-7;
+        --thumb: 1.375rem;
+        &::before {
+            content: '';
+            @apply absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full;
+            background: linear-gradient(to right, var(--color-line) var(--from, 0%), var(--color-green-700) var(--from, 0%) var(--to, 100%), var(--color-line) var(--to, 100%));
+        }
+        input {
+            @apply pointer-events-none absolute inset-0 w-full appearance-none bg-transparent;
+        }
+        input::-webkit-slider-thumb {
+            @apply pointer-events-auto cursor-grab appearance-none rounded-full border-2 border-white bg-green-700 shadow-md;
+            width: var(--thumb);
+            height: var(--thumb);
+        }
+        input::-moz-range-thumb {
+            @apply pointer-events-auto cursor-grab rounded-full border-2 border-white bg-green-700 shadow-md;
+            width: var(--thumb);
+            height: var(--thumb);
+        }
+        input::-moz-range-track {
+            @apply bg-transparent;
+        }
+    }
+    .slider {
+        @apply flex snap-x snap-mandatory overflow-x-auto scroll-smooth;
+        scrollbar-width: none;
+    }
+    .slider > * {
+        @apply shrink-0 snap-start;
+    }
+    /* The button is larger than the dot, so a finger can hit it. */
+    .slider-dot {
+        @apply grid size-7 place-items-center;
+        &::before {
+            content: '';
+            @apply size-2.5 rounded-full border border-green-700 bg-white transition-all;
+        }
+        &[aria-current='true']::before {
+            @apply w-5 bg-green-700;
+        }
+    }
+}
+
+@media print {
+    @page {
+        margin: 12mm;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .invoice-sheet {
+        break-after: page;
+    }
+    .invoice-sheet:last-child {
+        break-after: auto;
+    }
+}

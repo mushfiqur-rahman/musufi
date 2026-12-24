@@ -1,0 +1,130 @@
+{
+  "_dialogs-DLJZ4nqN.js": {
+    "file": "assets/dialogs-DLJZ4nqN.js",
+    "name": "dialogs"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-400-normal.woff": {
+    "file": "assets/noto-serif-bengali-bengali-400-normal-DE3BPyd7.woff",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-400-normal.woff"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-400-normal.woff2": {
+    "file": "assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-400-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-500-normal.woff": {
+    "file": "assets/noto-serif-bengali-bengali-500-normal-7on5gAFq.woff",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-500-normal.woff"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-500-normal.woff2": {
+    "file": "assets/noto-serif-bengali-bengali-500-normal-izpjMjkk.woff2",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-500-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-600-normal.woff": {
+    "file": "assets/noto-serif-bengali-bengali-600-normal-Cucr9sKi.woff",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-600-normal.woff"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-600-normal.woff2": {
+    "file": "assets/noto-serif-bengali-bengali-600-normal-jwrC8Xkm.woff2",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-600-normal.woff2"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff": {
+    "file": "assets/noto-serif-bengali-bengali-700-normal-DaRhl6HF.woff",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff"
+  },
+  "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2": {
+    "file": "assets/noto-serif-bengali-bengali-700-normal-D6heRmtL.woff2",
+    "src": "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff": {
+    "file": "assets/poppins-latin-400-normal-BOb3E3N0.woff",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2": {
+    "file": "assets/poppins-latin-400-normal-cpxAROuN.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff": {
+    "file": "assets/poppins-latin-500-normal-DGXqpDMm.woff",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2": {
+    "file": "assets/poppins-latin-500-normal-C8OXljZJ.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff": {
+    "file": "assets/poppins-latin-600-normal-BJdTmd5m.woff",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2": {
+    "file": "assets/poppins-latin-600-normal-zEkxB9Mr.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff": {
+    "file": "assets/poppins-latin-700-normal-BVuQR_eA.woff",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2": {
+    "file": "assets/poppins-latin-700-normal-Qrb0O0WB.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
+    "file": "assets/fa-brands-400-Bs6tcqqs.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2": {
+    "file": "assets/fa-regular-400-DRN8N0d1.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "file": "assets/fa-solid-900-IAB4Droh.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CAxPQ7rw.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/poppins-latin-400-normal-cpxAROuN.woff2",
+      "assets/poppins-latin-400-normal-BOb3E3N0.woff",
+      "assets/poppins-latin-500-normal-C8OXljZJ.woff2",
+      "assets/poppins-latin-500-normal-DGXqpDMm.woff",
+      "assets/poppins-latin-600-normal-zEkxB9Mr.woff2",
+      "assets/poppins-latin-600-normal-BJdTmd5m.woff",
+      "assets/poppins-latin-700-normal-Qrb0O0WB.woff2",
+      "assets/poppins-latin-700-normal-BVuQR_eA.woff",
+      "assets/noto-serif-bengali-bengali-400-normal-C22Z11e4.woff2",
+      "assets/noto-serif-bengali-bengali-400-normal-DE3BPyd7.woff",
+      "assets/noto-serif-bengali-bengali-500-normal-izpjMjkk.woff2",
+      "assets/noto-serif-bengali-bengali-500-normal-7on5gAFq.woff",
+      "assets/noto-serif-bengali-bengali-600-normal-jwrC8Xkm.woff2",
+      "assets/noto-serif-bengali-bengali-600-normal-Cucr9sKi.woff",
+      "assets/noto-serif-bengali-bengali-700-normal-D6heRmtL.woff2",
+      "assets/noto-serif-bengali-bengali-700-normal-DaRhl6HF.woff",
+      "assets/fa-solid-900-IAB4Droh.woff2",
+      "assets/fa-regular-400-DRN8N0d1.woff2",
+      "assets/fa-brands-400-Bs6tcqqs.woff2"
+    ]
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-BYEoX1WL.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_dialogs-DLJZ4nqN.js"
+    ]
+  },
+  "resources/js/store.js": {
+    "file": "assets/store-CUIHmUWH.js",
+    "name": "store",
+    "src": "resources/js/store.js",
+    "isEntry": true,
+    "imports": [
+      "_dialogs-DLJZ4nqN.js"
+    ]
+  }
+}
