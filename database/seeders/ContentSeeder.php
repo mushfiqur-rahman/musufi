@@ -33,6 +33,7 @@ class ContentSeeder extends Seeder
             foreach ([
                 ['title' => 'যশোরের মিষ্টি, বেকারি আর ঘরে তৈরি খাবার', 'subtitle' => 'কী দিয়ে তৈরি, কত দিন ভালো থাকে, কোথায় পাঠানো যায়: সব আগে জেনে অর্ডার করুন। টাকা দিন খাবার হাতে পেয়ে।', 'button_text' => 'সব খাবার দেখুন', 'url' => '/products', 'art' => 'rosogolla', 'placement' => 'hero'],
                 ['title' => 'শীত মানেই নলেন গুড়', 'subtitle' => 'খেজুরের পাটালি, গুড়ের সন্দেশ আর নারকেলের নাড়ু। মৌসুম থাকতে থাকতে নিন।', 'button_text' => 'পাটালি গুড় দেখুন', 'url' => '/products/khejur-gur-patali', 'art' => 'gur', 'placement' => 'wide'],
+                ...File::json(database_path('data/slides.json')),
             ] as $sort => $banner) {
                 Banner::query()->create($banner + ['sort' => $sort]);
             }

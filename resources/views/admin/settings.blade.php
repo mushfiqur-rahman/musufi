@@ -35,6 +35,15 @@
             <x-input name="signin[codes_per_day]" type="number" min="1" label="Codes from the whole shop in 24 hours" hint="Every SMS costs money, so this caps the bill" :value="$settings->get('signin.codes_per_day')" required />
             @unless (app(App\Services\Sms::class)->isReady() && config('services.sms.driver') !== 'log')<p class="text-sm text-danger sm:col-span-2">SMS is not connected yet, so no codes are going out. Connect it in <a class="underline" href="{{ route('admin.connections.index') }}#sms">Connections</a>.</p>@endunless
         </section>
+        <section class="panel grid gap-4 sm:grid-cols-2"><h2 class="font-semibold sm:col-span-2">Uploaded pictures</h2>
+            <div class="sm:col-span-2">
+                <x-toggle name="pictures[webp]" label="Compress pictures and save them as WebP" :checked="$settings->get('pictures.webp')" />
+                <p class="text-sm text-muted">For new photos of products, banners, posts and the logo. Switched off, the file is kept as it is. A phone photo can then show where it was taken, and pages load slower.</p>
+                @unless (App\Services\ImageStore::canCompress())<p class="mt-1 text-sm text-danger">This server cannot make WebP pictures. Switch on PHP's GD extension first.</p>@endunless
+            </div>
+            <x-select name="pictures[quality]" label="Quality" :options="App\Services\ImageStore::QUALITIES" :value="$settings->get('pictures.quality')" required />
+            <x-select name="pictures[longest_side]" label="Longest side" hint="Bigger pictures are made smaller" :options="App\Services\ImageStore::SIDES" :value="$settings->get('pictures.longest_side')" required />
+        </section>
         <section class="panel grid gap-4 sm:grid-cols-2"><h2 class="font-semibold sm:col-span-2">Google and Bing</h2>
             <x-input name="seo[google]" label="Google Search Console code" hint="Choose the HTML tag method there and paste the tag here" :value="$settings->get('seo.google')" />
             <x-input name="seo[bing]" label="Bing Webmaster Tools code" hint="Paste the meta tag here" :value="$settings->get('seo.bing')" />

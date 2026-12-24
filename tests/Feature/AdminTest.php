@@ -16,6 +16,7 @@ use App\Models\ProductVariant;
 use App\Models\ReturnRequest;
 use App\Models\Review;
 use App\Models\User;
+use App\Services\ImageStore;
 use App\Services\ShopSettings;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -207,6 +208,35 @@ class AdminTest extends TestCase
             $save(UploadedFile::fake()->createWithContent($name, $content))->assertSessionHasErrors('images.0');
         }
         $this->assertSame(1, $product->images()->count());
+    }
+
+    public function test_pictures_are_compressed_to_webp_unless_the_owner_switches_it_off(): void
+    {
+        if (! ImageStore::canCompress()) {
+            $this->markTestSkipped("Needs PHP's gd extension: php -d extension=gd vendor/bin/phpunit");
+        }
+        Storage::fake('public');
+        $settings = config('shop.defaults');
+        $settings['contact']['phone'] = '01712345678';
+        $settings['pictures']['longest_side'] = 1200;
+        $this->put('/admin/settings', $settings)->assertSessionHasNoErrors();
+        $upload = function (): string {
+            $form = ['title' => 'Eid', 'placement' => 'hero', 'sort' => 0, 'is_active' => 1, 'image' => UploadedFile::fake()->image('eid.jpg', 3000, 1500)];
+            $this->post('/admin/banners', $form)->assertSessionHasNoErrors();
+
+            return Banner::query()->latest('id')->value('image_path');
+        };
+
+        $path = $upload();
+        $this->assertStringEndsWith('.webp', $path);
+        [$width, $height, $type] = getimagesize(Storage::disk('public')->path($path));
+        $this->assertSame([1200, 600, IMAGETYPE_WEBP], [$width, $height, $type]);
+
+        $settings['pictures']['webp'] = false;
+        $this->put('/admin/settings', $settings)->assertSessionHasNoErrors();
+        $path = $upload();
+        $this->assertStringEndsWith('.jpg', $path);
+        $this->assertSame(3000, getimagesize(Storage::disk('public')->path($path))[0]);
     }
 
     public function test_banner_links_stay_inside_the_shop(): void

@@ -21,7 +21,36 @@ export function setUpSliders() {
             buttons.forEach((el) => el.classList.toggle('invisible', fits()));
             drawDots();
         }).observe(row);
+        if (box.dataset.auto) setUpAutoplay(box, row, () => move(1));
     });
+}
+
+/** Slides go on by themselves until somebody stops them, points at them, or asked their device for less motion. */
+function setUpAutoplay(box, row, next) {
+    const button = box.querySelector('[data-pause]');
+    if (!button) return;
+
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = () => {
+        button.setAttribute('aria-pressed', String(!playing));
+        button.firstElementChild.className = `fa-solid ${playing ? 'fa-pause' : 'fa-play'}`;
+    };
+    const stop = () => {
+        playing = false;
+        show();
+    };
+    button.addEventListener('click', () => {
+        playing = !playing;
+        show();
+    });
+    // Whoever chooses a slide wants to read it.
+    box.querySelectorAll('[data-move], [data-slider-dots]').forEach((el) => el.addEventListener('click', stop));
+    row.addEventListener('touchstart', stop, { passive: true });
+    show();
+
+    setInterval(() => {
+        if (playing && !document.hidden && !box.matches(':hover, :focus-within')) next();
+    }, Number(box.dataset.auto));
 }
 
 /** One dot for each screenful. Returns a function that draws them again after a change of size. */

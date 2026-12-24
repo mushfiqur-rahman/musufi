@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\PaymentAccount;
 use App\Rules\BangladeshiMobile;
+use App\Services\ImageStore;
 use App\Services\ShopSettings;
 use App\Support\Geo;
 use Illuminate\Http\RedirectResponse;
@@ -56,6 +57,9 @@ class SettingController extends Controller
             'payment.cod' => ['required', 'boolean'],
             'payment.bkash_number' => ['nullable', new BangladeshiMobile],
             'payment.nagad_number' => ['nullable', new BangladeshiMobile],
+            'pictures.webp' => ['required', 'boolean'],
+            'pictures.quality' => ['required', 'integer', Rule::in(array_keys(ImageStore::QUALITIES))],
+            'pictures.longest_side' => ['required', 'integer', Rule::in(array_keys(ImageStore::SIDES))],
             'seo.google' => ['nullable', 'string', 'max:100', 'regex:/^[\w-]+$/'],
             'seo.bing' => ['nullable', 'string', 'max:100', 'regex:/^[\w-]+$/'],
             'announcement.active' => ['required', 'boolean'],
@@ -68,6 +72,7 @@ class SettingController extends Controller
         $data['fraud'] = array_map(fn ($limit) => $limit === null ? null : (int) $limit, $data['fraud']);
         $data['signin'] = array_map(intval(...), $data['signin']);
         $data['payment']['cod'] = (bool) $data['payment']['cod'];
+        $data['pictures'] = ['webp' => (bool) $data['pictures']['webp']] + array_map(intval(...), $data['pictures']);
         $data['announcement']['active'] = (bool) $data['announcement']['active'];
         if (! $data['payment']['cod'] && blank($data['payment']['bkash_number']) && blank($data['payment']['nagad_number']) && ! PaymentAccount::query()->active()->exists()) {
             return back()->withInput()->withErrors(['payment.cod' => 'Keep at least one way to pay switched on.']);

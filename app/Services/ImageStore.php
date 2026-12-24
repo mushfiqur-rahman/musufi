@@ -13,8 +13,9 @@ use Illuminate\Validation\ValidationException;
  * from its name, and the stored name is random, so an upload can never become a
  * script on the server. SVG is refused because it can carry scripts.
  *
- * Where PHP has GD, the picture is drawn again as a small WebP. That keeps pages
- * fast and drops hidden data, such as the place where a phone took the photo.
+ * The picture is drawn again as a small WebP. That keeps pages fast and drops hidden
+ * data, such as the place where a phone took the photo. It needs PHP's GD, and the
+ * owner can switch it off in Admin > Settings. Without it the file is kept as it is.
  */
 class ImageStore
 {
@@ -22,7 +23,17 @@ class ImageStore
 
     private const TYPES = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
 
-    private const LONGEST_SIDE = 2000;
+    /** What the owner can choose in Admin > Settings. */
+    public const QUALITIES = [65 => 'Smallest files', 82 => 'Balanced', 92 => 'Best looking'];
+
+    public const SIDES = [1200 => '1200 pixels', 1600 => '1600 pixels', 2000 => '2000 pixels'];
+
+    public function __construct(private readonly ShopSettings $settings) {}
+
+    public static function canCompress(): bool
+    {
+        return function_exists('imagewebp');
+    }
 
     public function put(UploadedFile $file, string $folder): string
     {
@@ -31,7 +42,7 @@ class ImageStore
             $this->refuse();
         }
         $name = $folder.'/'.Str::random(40);
-        if (! function_exists('imagewebp')) {
+        if (! self::canCompress() || ! $this->settings->get('pictures.webp')) {
             return $file->storeAs('', $name.'.'.self::TYPES[$type], 'public');
         }
         Storage::disk('public')->put($name.'.webp', $this->small($file->getRealPath(), $type));
@@ -50,7 +61,7 @@ class ImageStore
     {
         $picture = @imagecreatefromstring((string) file_get_contents($path)) ?: $this->refuse();
         [$width, $height] = [imagesx($picture), imagesy($picture)];
-        $scale = min(1, self::LONGEST_SIDE / max($width, $height));
+        $scale = min(1, $this->settings->get('pictures.longest_side') / max($width, $height));
         [$newWidth, $newHeight] = [max(1, (int) round($width * $scale)), max(1, (int) round($height * $scale))];
 
         $small = imagecreatetruecolor($newWidth, $newHeight);
@@ -59,7 +70,7 @@ class ImageStore
         imagecopyresampled($small, $picture, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
 
         ob_start();
-        imagewebp($type === IMAGETYPE_JPEG ? $this->upright($small, $path) : $small, null, 82);
+        imagewebp($type === IMAGETYPE_JPEG ? $this->upright($small, $path) : $small, null, $this->settings->get('pictures.quality'));
 
         return (string) ob_get_clean();
     }

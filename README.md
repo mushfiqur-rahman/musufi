@@ -79,6 +79,8 @@ An Owner can do everything, including removing other owners. For everybody else,
 4. Press **Make main** under the photo that customers should see first.
 5. To replace a photo, add the new one and then press **Delete** under the old one.
 
+New pictures are made smaller and saved as WebP. Change the quality and size, or switch it off, in **Admin > Shop > Settings** under **Uploaded pictures**.
+
 ## Before the shop opens
 
 1. **Admin > Shop > Settings**: phone number, WhatsApp, address, delivery charges, bKash and Nagad numbers. Until there is a phone number, the shop shows none.
@@ -96,7 +98,7 @@ Write every purchase in **Admin > Money > Purchases**. The shop adds the pieces 
 ## Fill the home page
 
 - **Admin > Website > Look and home page** has the name, logo, menu, and the order and headings of each part.
-- **The headline** is the first main banner without a picture. Banners with a picture slide above it.
+- **The slides** are the main banners, in their order. The first one is the headline of the page. **The side banner** stands beside them.
 - **The counter** shows up to 8 products with **Show first on the home page** switched on.
 - **Top selling** appears after the first orders.
 - **A row for a category** appears by itself when the category has 3 products or more.

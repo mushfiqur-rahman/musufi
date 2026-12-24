@@ -120,10 +120,40 @@ class BusinessTest extends TestCase
         $this->assertCount(1, app(ShopSettings::class)->get('menu.links'));
     }
 
-    public function test_the_first_banner_without_a_picture_is_the_headline(): void
+    public function test_the_first_banner_is_the_heading_of_the_page(): void
     {
         Banner::query()->create(['title' => 'Fresh today', 'placement' => 'hero', 'sort' => 1, 'is_active' => true]);
         $this->get('/')->assertOk()->assertSee('Fresh today</h1>', false);
+    }
+
+    public function test_every_main_banner_is_a_slide_and_the_page_keeps_one_heading(): void
+    {
+        $this->get('/')->assertOk()->assertDontSee('data-pause', false);
+        foreach (['Fresh today', 'Winter molasses', 'Tea time'] as $sort => $title) {
+            Banner::query()->create(['title' => $title, 'placement' => 'hero', 'sort' => $sort, 'is_active' => true]);
+        }
+        $html = $this->get('/')->assertOk()->assertSee('data-pause', false)->assertSeeInOrder(['Fresh today</h1>', 'Winter molasses</h2>', 'Tea time</h2>'], false)->getContent();
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertSame(3, substr_count($html, 'aria-roledescription="slide"'));
+    }
+
+    public function test_the_update_adds_slides_only_when_there_is_a_single_one(): void
+    {
+        $migration = require database_path('migrations/2026_12_24_000400_add_slides_to_the_home_page.php');
+        $migration->up();
+        $this->assertDatabaseCount('banners', 0);
+        Banner::query()->create(['title' => 'Mine', 'placement' => 'hero', 'sort' => 0, 'is_active' => true]);
+        $migration->up();
+        $migration->up();
+        $this->assertDatabaseCount('banners', 1 + count(json_decode(file_get_contents(database_path('data/slides.json')))));
+        $this->get('/')->assertSee('Mine</h1>', false);
+    }
+
+    public function test_long_lists_have_page_numbers(): void
+    {
+        ProductVariant::factory()->count(13)->create();
+        $this->get('/products')->assertOk()->assertSee('1 to 12 of 13')->assertSee('aria-label="Page 2"', false)->assertDontSee('rel="prev"', false);
+        $this->get('/products?page=2')->assertOk()->assertSee('rel="prev"', false)->assertDontSee('rel="next"', false);
     }
 
     public function test_messages_from_the_contact_page_reach_the_admin(): void

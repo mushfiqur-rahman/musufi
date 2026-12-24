@@ -181,6 +181,13 @@
     .slider > * {
         @apply shrink-0 snap-start;
     }
+    .page-link {
+        @apply grid min-h-11 min-w-11 place-items-center rounded-lg border border-line bg-white px-3 font-medium text-green-800 hover:border-green-700 hover:bg-green-50 aria-[current=page]:border-green-700 aria-[current=page]:bg-green-700 aria-[current=page]:text-white;
+    }
+    /* A link in the green menu bar. */
+    .menu-link {
+        @apply block py-3 underline-offset-8 decoration-2 hover:underline focus-visible:outline-white aria-[current=page]:underline;
+    }
     /* The button is larger than the dot, so a finger can hit it. */
     .slider-dot {
         @apply grid size-7 place-items-center;

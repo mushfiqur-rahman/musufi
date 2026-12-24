@@ -80,7 +80,7 @@
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CAxPQ7rw.css",
+    "file": "assets/app-ClcAhW6K.css",
     "name": "app",
     "names": [
       "app.css"
@@ -119,7 +119,7 @@
     ]
   },
   "resources/js/store.js": {
-    "file": "assets/store-CUIHmUWH.js",
+    "file": "assets/store-DXzkNpNy.js",
     "name": "store",
     "src": "resources/js/store.js",
     "isEntry": true,

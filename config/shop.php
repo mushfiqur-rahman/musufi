@@ -110,6 +110,12 @@ return [
             'bkash_number' => '',
             'nagad_number' => '',
         ],
+        // Uploaded pictures. See App\Services\ImageStore.
+        'pictures' => [
+            'webp' => true,
+            'quality' => 82,
+            'longest_side' => 2000,
+        ],
         // Codes that prove to Google and Bing that the shop is yours.
         'seo' => ['google' => '', 'bing' => ''],
         'announcement' => [

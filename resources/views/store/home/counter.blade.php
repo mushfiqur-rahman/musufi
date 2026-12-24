@@ -1,35 +1,29 @@
-{{-- The top of the page: banners with a picture slide, the first one without gives the headline, and the products marked "Show first" stand on the counter. --}}
+{{-- The top of the page: the main banners slide, the side banner stands beside them, and the products marked "Show first" are on the counter below. --}}
 @php
-    [$pictures, $drawn] = $heroBanners->partition(fn ($b) => $b->imageUrl() !== null);
-    $lead = $drawn->first();
+    $slides = $heroBanners->isNotEmpty() ? $heroBanners : collect([new App\Models\Banner(['title' => $settings->title(), 'subtitle' => $settings->description(), 'art' => 'rosogolla'])]);
 @endphp
-@if ($pictures->isNotEmpty() || $sideBanner)
-    <section @class(['wrap grid gap-4 pt-4 lg:gap-6 lg:pt-6', 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' => $pictures->isNotEmpty() && $sideBanner]) aria-label="{{ __('Offers') }}">
-        @if ($pictures->isNotEmpty())
-            <div class="relative" data-slider>
-                <div class="slider h-60 rounded-2xl sm:h-80 xl:h-[28rem]">
-                    @foreach ($pictures as $banner)<div class="h-full w-full">@include('store.partials.banner', ['eager' => $loop->first])</div>@endforeach
-                </div>
-                <x-slider-dots class="absolute bottom-3 left-4 rounded-full bg-white/80 px-1" />
+<div @class(['wrap grid grid-cols-1 gap-4 pt-4 lg:gap-6 lg:pt-6', 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' => $sideBanner])>
+    {{-- The height follows the width of the screen, so a picture keeps its shape. --}}
+    <section class="relative h-64 sm:h-80 lg:h-[clamp(19rem,24vw,30rem)]" data-slider data-auto="7000" aria-roledescription="carousel" aria-label="{{ __('Offers') }}">
+        <div class="slider h-full rounded-xl">
+            @foreach ($slides as $banner)
+                <div class="h-full w-full" role="group" aria-roledescription="slide" aria-label="{{ num($loop->iteration) }} / {{ num($loop->count) }}">@include('store.partials.slide', ['tag' => $loop->first ? 'h1' : 'h2', 'ground' => ['bg-honey-200', 'bg-green-200', 'bg-gur-100'][$loop->index % 3]])</div>
+            @endforeach
+        </div>
+        @if ($slides->count() > 1)
+            <div class="absolute right-3 bottom-3 flex items-center rounded-full bg-white/90 pl-1 lg:right-auto lg:left-4">
+                <x-slider-dots />
+                <button type="button" class="grid size-8 place-items-center rounded-full text-xs text-green-800 hover:bg-green-50" data-pause aria-pressed="false" aria-label="{{ __('Stop the slides') }}"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
             </div>
         @endif
-        @if ($sideBanner)<div class="h-60 sm:h-80 lg:h-auto">@include('store.partials.banner', ['banner' => $sideBanner])</div>@endif
     </section>
-@endif
-<section class="wrap pt-8 lg:pt-12">
-    <div class="grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <h1 class="max-w-[18ch] text-4xl leading-[1.25] font-bold text-green-800 sm:text-5xl sm:leading-[1.25] 2xl:text-6xl 2xl:leading-[1.25]">{{ $lead?->title ?? $settings->title() }}</h1>
-        <div>
-            <p class="max-w-[52ch] text-lg leading-relaxed">{{ $lead?->subtitle ?? $settings->description() }}</p>
-            <div class="mt-5 flex flex-wrap gap-3">
-                <a class="btn btn-primary px-7 text-lg" href="{{ $lead?->url ? url($lead->url) : route('products.index') }}">{{ $lead?->button_text ?: __('See all products') }}</a>
-                @if ($settings->get('contact.whatsapp'))<a class="btn btn-outline px-6 text-lg" href="{{ $settings->whatsappUrl() }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>{{ __('Order on WhatsApp') }}</a>@elseif ($settings->phone())<a class="btn btn-outline px-6 text-lg" href="tel:{{ $settings->phone() }}"><i class="fa-solid fa-phone" aria-hidden="true"></i>{{ num($settings->phone()) }}</a>@endif
-            </div>
-        </div>
-    </div>
-    @if ($counter->isNotEmpty())
-        <div class="counter-glass mt-8 lg:mt-10">
-            <ul class="slider" tabindex="0" aria-label="{{ __('On our counter today') }}">
+    @if ($sideBanner)<div class="h-72 sm:h-80 lg:h-auto">@include('store.partials.slide', ['banner' => $sideBanner, 'side' => true, 'ground' => 'bg-green-900 text-white'])</div>@endif
+</div>
+@if ($counter->isNotEmpty())
+    <section class="wrap pt-10 lg:pt-12" aria-labelledby="counter">
+        <h2 id="counter" class="mb-5 text-2xl sm:text-3xl">{{ __('On our counter today') }}</h2>
+        <div class="counter-glass">
+            <ul class="slider" tabindex="0" aria-labelledby="counter">
                 @foreach ($counter as $product)
                     @php $variant = $product->mainVariant(); @endphp
                     <li class="flex min-w-40 flex-1 lg:min-w-36">
@@ -45,5 +39,5 @@
             </ul>
         </div>
         <div class="counter-shelf h-3" aria-hidden="true"></div>
-    @endif
-</section>
+    </section>
+@endif

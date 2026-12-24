@@ -15,7 +15,7 @@ export function setUpFilters() {
     if (!range) return;
     const [from, to] = range.querySelectorAll('input');
     const line = from.parentElement;
-    const taka = (n) => `৳${Number(n).toLocaleString('en-IN')}`;
+    const taka = (n) => `৳${Number(n).toLocaleString(document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-IN')}`;
 
     const show = () => {
         range.querySelector('[data-from]').textContent = taka(from.value);

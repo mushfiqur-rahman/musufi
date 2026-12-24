@@ -50,19 +50,20 @@
                     <button type="button" data-open="menu" class="hidden min-w-11 flex-col items-center gap-1 rounded-lg p-2 hover:bg-green-50 lg:flex"><i class="fa-solid fa-bars-staggered text-2xl" aria-hidden="true"></i>{{ __('More') }}</button>
                 </nav>
             </div>
-            <nav class="hidden lg:block" aria-label="{{ __('Main menu') }}">
+            <nav class="hidden bg-green-700 text-white lg:block" aria-label="{{ __('Main menu') }}">
                 <ul class="wrap flex flex-wrap items-center gap-x-7 2xl:gap-x-10 2xl:text-lg">
-                    <li><a class="block py-3 font-medium hover:text-green-700 hover:underline aria-[current=page]:text-green-700" href="{{ route('products.index') }}" @if (request()->fullUrlIs(route('products.index'))) aria-current="page" @endif>{{ __('All products') }}</a></li>
+                    <li><a class="menu-link font-medium" href="{{ route('products.index') }}" @if (request()->fullUrlIs(route('products.index'))) aria-current="page" @endif>{{ __('All products') }}</a></li>
                     @foreach ($menuCategories as $c)
-                        <li><a class="block py-3 font-medium hover:text-green-700 hover:underline aria-[current=page]:text-green-700" href="{{ route('category', $c) }}" @if (request()->url() === route('category', $c)) aria-current="page" @endif>{{ $c->localName() }}</a></li>
+                        <li><a class="menu-link font-medium" href="{{ route('category', $c) }}" @if (request()->url() === route('category', $c)) aria-current="page" @endif>{{ $c->localName() }}</a></li>
                     @endforeach
                     @foreach ($menuLinks as $link)
-                        <li @class(['ml-auto' => $loop->first])><a class="block py-3 text-muted hover:text-green-700 hover:underline aria-[current=page]:text-green-700" href="{{ url($link['url']) }}" @if (request()->url() === url($link['url'])) aria-current="page" @endif>{{ $link['text'] }}</a></li>
+                        <li @class(['ml-auto' => $loop->first])><a class="menu-link" href="{{ url($link['url']) }}" @if (request()->url() === url($link['url'])) aria-current="page" @endif>{{ $link['text'] }}</a></li>
                     @endforeach
                     @if (count(config('shop.locales')) > 1)<li><x-language-switch /></li>@endif
                 </ul>
             </nav>
-            <div class="stitch" aria-hidden="true"></div>
+            {{-- On a large screen the thread runs along the lower edge of the green menu. --}}
+            <div class="stitch lg:h-3.5 lg:border-b-6 lg:border-green-700 lg:bg-green-700 lg:text-green-200" aria-hidden="true"></div>
         </header>
 
         <main id="main" class="grow">

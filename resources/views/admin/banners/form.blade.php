@@ -7,7 +7,7 @@
         <x-input name="url" label="Link inside the shop" placeholder="/category/sweets" :value="$banner->url" maxlength="200" />
         <x-select name="placement" label="Place" :options="App\Models\Banner::PLACEMENTS" :value="$banner->placement" required />
         <x-input name="sort" type="number" label="Order" :value="$banner->sort" required />
-        <x-input name="image" type="file" wide="sm:col-span-2" label="Picture" hint="JPG, PNG or WebP, up to 10 MB. About 1600 x 720 for the main slider, 800 x 720 for the side, 1800 x 460 for the wide one." accept="image/jpeg,image/png,image/webp" />
+        <x-input name="image" type="file" wide="sm:col-span-2" label="Picture" hint="JPG, PNG or WebP, up to 10 MB. About 1600 x 640 for the main slider, 800 x 640 for the side, 1800 x 460 for the wide one." accept="image/jpeg,image/png,image/webp" />
         <x-select name="art" label="Drawing, when there is no picture" :options="config('shop.art')" :value="$banner->art" empty="None" />
         <x-toggle name="is_active" label="Show in the shop" :checked="$banner->is_active" />
         <div class="sm:col-span-2"><button class="btn btn-primary">Save banner</button></div>

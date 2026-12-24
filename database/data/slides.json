@@ -1,0 +1,6 @@
+[
+    { "title": "হাতে বানানো নকশি পিঠা আর নাড়ু", "subtitle": "নকশি পিঠা, নারকেলের নাড়ু, মুড়ির মোয়া আর আমের আচার। সারা বাংলাদেশে পাঠানো হয়।", "button_text": "ঘরে তৈরি খাবার দেখুন", "url": "/category/homemade", "art": "pitha", "placement": "hero", "sort": 1 },
+    { "title": "চায়ের সঙ্গে কেক, বিস্কুট আর টোস্ট", "subtitle": "নরম পাউন্ড কেক, মুচমুচে মাখন বিস্কুট আর কড়কড়ে টোস্ট। কী দিয়ে তৈরি আর কত দিন ভালো থাকে, আগেই জেনে নিন।", "button_text": "বেকারি দেখুন", "url": "/category/bakery", "art": "cake", "placement": "hero", "sort": 2 },
+    { "title": "খেজুরের গুড়, মধু আর ঘানিভাঙা তেল", "subtitle": "প্রতিদিনের রান্নার প্রাকৃতিক খাবার। সারা বাংলাদেশে পাঠানো হয়।", "button_text": "প্রাকৃতিক খাবার দেখুন", "url": "/category/natural", "art": "bottle", "placement": "hero", "sort": 3 },
+    { "title": "শীতের পিঠা বানানোর বাক্স", "subtitle": "গুড়, নারকেলের নাড়ু আর ঘি একসঙ্গে", "button_text": "বাক্সটি দেখুন", "url": "/products/winter-pitha-box", "art": "naru", "placement": "side", "sort": 0 }
+]
