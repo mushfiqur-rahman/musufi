@@ -62,7 +62,7 @@ class StorefrontTest extends TestCase
 
     public function test_the_home_page_shows_only_approved_reviews_of_visible_products(): void
     {
-        $this->get('/')->assertOk()->assertDontSee('What our customers say');
+        $this->get('/')->assertOk()->assertSee('Yours can be the first')->assertDontSee('<blockquote', false);
 
         $hidden = Product::factory()->create(['status' => ProductStatus::Draft]);
         $shown = ProductVariant::factory()->create()->product;
@@ -71,7 +71,7 @@ class StorefrontTest extends TestCase
                 ->forceFill(['user_id' => User::factory()->create()->id, 'status' => $status])->save();
         }
         $this->get('/')->assertSee('What our customers say')->assertSee('Lovely <b>honey</b>')
-            ->assertDontSee('Not checked yet')->assertDontSee('About a draft');
+            ->assertDontSee('Not checked yet')->assertDontSee('About a draft')->assertDontSee('Yours can be the first');
     }
 
     public function test_the_list_shows_combos_offers_and_another_order(): void

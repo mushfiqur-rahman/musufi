@@ -63,7 +63,7 @@ return [
         // The parts of the home page and their order. See App\Services\HomePage.
         'home' => array_map(fn (int $sort) => ['show' => true, 'sort' => $sort, 'title' => null], [
             'categories' => 1, 'top' => 2, 'shelves' => 3, 'combos' => 4, 'story' => 5, 'wide' => 6,
-            'for_you' => 7, 'order' => 8, 'reviews' => 9, 'blog' => 10, 'questions' => 11,
+            'for_you' => 7, 'order' => 8, 'blog' => 9, 'questions' => 10, 'reviews' => 11,
         ]),
         'story' => [
             'title' => 'যশোরের স্বাদ মানে কী?',
