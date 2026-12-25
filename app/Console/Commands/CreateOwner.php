@@ -28,7 +28,7 @@ class CreateOwner extends Command
             $settings->save(['contact' => ['email' => $email] + $settings->get('contact')]);
             $this->info("New order alerts go to {$email}. Change this in Admin > Settings.");
         }
-        $this->info('Open this link within 60 minutes to choose a password:');
+        $this->info('Open this link within '.config('auth.passwords.users.expire').' minutes to choose a password:');
         $this->line($link);
 
         return self::SUCCESS;

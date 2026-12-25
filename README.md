@@ -64,7 +64,7 @@ If the update fails, the shop goes back to the version that worked. Orders, phot
 
 1. Open **Admin > Shop > Staff**.
 2. Under **Add someone**, write the owner's name and email, choose the role **Owner**, and press **Add to staff**.
-3. Copy the link and send it to the owner yourself. It works once, for 60 minutes, and is shown only once.
+3. Copy the link and send it to the owner yourself. It works once, for 5 minutes, and is shown only once.
 4. The owner opens the link, chooses a password, signs in and turns on two-step login.
 
 If the link is too old, the owner can press **Forgot your password?** on the sign-in page.

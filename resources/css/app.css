@@ -118,6 +118,10 @@
     .control {
         @apply block min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-muted/70 focus:border-green-700 aria-invalid:border-danger;
     }
+    /* Edge draws its own eye in a password box, beside ours. */
+    .control::-ms-reveal {
+        display: none;
+    }
     .link {
         @apply font-medium text-green-800 underline-offset-4 hover:underline;
     }

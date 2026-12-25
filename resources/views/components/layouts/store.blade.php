@@ -72,7 +72,7 @@
         </main>
 
         <footer class="mt-16 bg-green-950 text-green-100">
-            <div class="wrap grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="wrap grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:py-16 lg:grid-cols-4">
                 <div class="space-y-4">
                     <x-logo light />
                     @if ($settings->get('brand.footer'))<p class="max-w-xs text-sm leading-relaxed">{{ $settings->get('brand.footer') }}</p>@endif
@@ -80,15 +80,15 @@
                     @if ($settings->get('contact.trade_licence'))<p class="text-sm">{{ __('Trade licence') }}: {{ $settings->get('contact.trade_licence') }}</p>@endif
                 </div>
                 <div>
-                    <h2 class="mb-3 text-white">{{ __('Shop') }}</h2>
-                    <ul class="space-y-2 text-sm">
+                    <h2 class="mb-4 text-white">{{ __('Shop') }}</h2>
+                    <ul class="space-y-3 text-sm">
                         @foreach ($menuCategories as $c)<li><a class="hover:underline" href="{{ route('category', $c) }}">{{ $c->localName() }}</a></li>@endforeach
                         <li><a class="hover:underline" href="{{ route('products.index', ['offer' => 1]) }}">{{ __('Offers') }}</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2 class="mb-3 text-white">{{ __('Help') }}</h2>
-                    <ul class="space-y-2 text-sm">
+                    <h2 class="mb-4 text-white">{{ __('Help') }}</h2>
+                    <ul class="space-y-3 text-sm">
                         <li><a class="hover:underline" href="{{ route('track') }}">{{ __('Track order') }}</a></li>
                         <li><a class="hover:underline" href="{{ route('faq') }}">{{ __('FAQ') }}</a></li>
                         <li><a class="hover:underline" href="{{ route('contact') }}">{{ __('Contact us') }}</a></li>
@@ -98,13 +98,23 @@
                     </ul>
                 </div>
                 <div>
-                    <h2 class="mb-3 text-white">{{ __('Contact') }}</h2>
-                    <ul class="space-y-2 text-sm">
-                        @if ($phone)<li><a class="hover:underline" href="tel:{{ $phone }}"><i class="fa-solid fa-phone w-5" aria-hidden="true"></i> {{ num($phone) }}</a></li>@endif
-                        @if ($settings->get('contact.whatsapp'))<li><a class="hover:underline" href="{{ $settings->whatsappUrl() }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp w-5" aria-hidden="true"></i> {{ __('Message us on WhatsApp') }}</a></li>@endif
-                        @if ($settings->get('contact.facebook'))<li><a class="hover:underline" href="{{ $settings->get('contact.facebook') }}" target="_blank" rel="noopener"><i class="fa-brands fa-facebook w-5" aria-hidden="true"></i> {{ __('Facebook page') }}</a></li>@endif
-                        <li><i class="fa-solid fa-location-dot w-5" aria-hidden="true"></i> {{ $settings->get('contact.address') }}</li>
-                        @if ($settings->get('contact.hours'))<li><i class="fa-regular fa-clock w-5" aria-hidden="true"></i> {{ $settings->get('contact.hours') }}</li>@endif
+                    <h2 class="mb-4 text-white">{{ __('Contact') }}</h2>
+                    {{-- The space beside an icon is a gap: a browser that translates the page drops a typed space. --}}
+                    <ul class="space-y-3 text-sm">
+                        @foreach ([
+                            ['fa-solid fa-phone', $phone ? num($phone) : null, 'tel:'.$phone],
+                            ['fa-brands fa-whatsapp', $settings->get('contact.whatsapp') ? __('Message us on WhatsApp') : null, $settings->whatsappUrl()],
+                            ['fa-brands fa-facebook', $settings->get('contact.facebook') ? __('Facebook page') : null, $settings->get('contact.facebook')],
+                            ['fa-solid fa-location-dot', $settings->get('contact.address'), null],
+                            ['fa-regular fa-clock', $settings->get('contact.hours'), null],
+                        ] as [$icon, $text, $link])
+                            @if ($text)
+                                <li class="flex items-start gap-3">
+                                    <i class="{{ $icon }} mt-0.5 w-5 shrink-0 text-center text-base" aria-hidden="true"></i>
+                                    @if ($link)<a class="hover:underline" href="{{ $link }}" @if (str_starts_with($link, 'http')) target="_blank" rel="noopener" @endif>{{ $text }}</a>@else<span>{{ $text }}</span>@endif
+                                </li>
+                            @endif
+                        @endforeach
                     </ul>
                 </div>
             </div>

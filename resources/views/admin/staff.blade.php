@@ -1,6 +1,6 @@
 <x-layouts.admin title="Staff">
     @if (session('invite_link'))
-        <div class="mb-6 rounded-lg bg-honey-100 p-4 text-honey-800"><p class="mb-2 text-sm">Send this link to the new staff member yourself. They choose a password with it. It works once, for 60 minutes, and is not shown again.</p><div class="flex gap-2"><input id="invite" readonly value="{{ session('invite_link') }}" class="control" aria-label="Link"><button type="button" class="btn btn-honey" data-copy="invite">Copy</button></div></div>
+        <div class="mb-6 rounded-lg bg-honey-100 p-4 text-honey-800"><p class="mb-2 text-sm">Send this link to the new staff member yourself. They choose a password with it. It works once, for {{ config('auth.passwords.users.expire') }} minutes, and is not shown again. If they are too late, they press "Forgot your password?" on the sign-in page.</p><div class="flex gap-2"><input id="invite" readonly value="{{ session('invite_link') }}" class="control" aria-label="Link"><button type="button" class="btn btn-honey" data-copy="invite">Copy</button></div></div>
     @endif
     <div class="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <x-admin.table :heads="['Person', 'Role', 'Two-step login', '']" :rows="$staff">

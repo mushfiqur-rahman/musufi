@@ -1,7 +1,7 @@
 {
-  "_dialogs-DLJZ4nqN.js": {
-    "file": "assets/dialogs-DLJZ4nqN.js",
-    "name": "dialogs"
+  "_passwords-CC75Q0T8.js": {
+    "file": "assets/passwords-CC75Q0T8.js",
+    "name": "passwords"
   },
   "node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-400-normal.woff": {
     "file": "assets/noto-serif-bengali-bengali-400-normal-DE3BPyd7.woff",
@@ -80,7 +80,7 @@
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-B9GDebKR.css",
+    "file": "assets/app-DRRUozXf.css",
     "name": "app",
     "names": [
       "app.css"
@@ -110,21 +110,21 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-BYEoX1WL.js",
+    "file": "assets/admin-f7uMIZts.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "imports": [
-      "_dialogs-DLJZ4nqN.js"
+      "_passwords-CC75Q0T8.js"
     ]
   },
   "resources/js/store.js": {
-    "file": "assets/store-DXzkNpNy.js",
+    "file": "assets/store-C6XtodEI.js",
     "name": "store",
     "src": "resources/js/store.js",
     "isEntry": true,
     "imports": [
-      "_dialogs-DLJZ4nqN.js"
+      "_passwords-CC75Q0T8.js"
     ]
   }
 }

@@ -157,8 +157,8 @@ class AgentTest extends TestCase
         }
         $this->assertNotEmpty($data['ItemList']['itemListElement']);
         foreach ($data['ItemList']['itemListElement'] as $line) {
-            $this->assertSame('BDT', $line['item']['offers']['priceCurrency']);
-            $page->assertSee(taka($line['item']['offers']['price']));
+            $product = Product::query()->where('slug', basename($line['url']))->sole();
+            $page->assertSee($line['name'])->assertSee(taka($product->mainVariant()->price));
         }
         $this->assertStringContainsString("\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n", $this->get('/robots.txt')->getContent());
     }

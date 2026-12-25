@@ -389,7 +389,7 @@
     "We sent you a code.": "আপনাকে একটি কোড পাঠানো হয়েছে।",
     "We will call :phone soon to confirm it.": "নিশ্চিত করতে শিগগিরই :phone নম্বরে ফোন করব।",
     "We will call you to confirm before sending.": "পাঠানোর আগে ফোন করে নিশ্চিত করব।",
-    "We will email you a link to choose a new password.": "নতুন পাসওয়ার্ড দেওয়ার লিংক ইমেইলে পাঠাব।",
+    "We will email you a link to choose a new password. It works for :minutes minutes.": "নতুন পাসওয়ার্ড দেওয়ার লিংক ইমেইলে পাঠাব। লিংকটি :minutes মিনিট কাজ করবে।",
     "What happened?": "কী হয়েছে?",
     "What is your name?": "আপনার নাম কী?",
     "What our customers say": "ক্রেতারা যা বলেন",

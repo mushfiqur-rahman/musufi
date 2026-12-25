@@ -67,9 +67,27 @@ class SearchEngineTest extends TestCase
             $page->assertSee(taka($variant->price));
         }
         $this->assertArrayNotHasKey('aggregateRating', $group, 'No reviews, so no rating is claimed.');
-        $this->assertArrayNotHasKey('image', $group, 'A drawing is not a product photo.');
+        foreach ([$group, ...$group['hasVariant']] as $item) {
+            $this->assertStringContainsString('/art/', $item['image'][0], 'Google needs a picture. Without a photo it is the drawing on the page.');
+            $this->assertSame(config('app.name'), $item['brand']['name']);
+        }
+        $this->assertSame(route('page', 'returns'), $group['hasVariant'][0]['offers']['hasMerchantReturnPolicy']['merchantReturnLink']);
         $this->assertCount(3, $schema['BreadcrumbList']['itemListElement']);
         $page->assertSee($schema['FAQPage']['mainEntity'][0]['acceptedAnswer']['text']);
+    }
+
+    public function test_every_drawing_has_a_picture_file_and_lists_only_link_to_products(): void
+    {
+        foreach (array_keys(config('shop.art')) as $art) {
+            $this->assertFileExists(public_path("art/{$art}.png"));
+        }
+        foreach (['/', '/products'] as $page) {
+            $items = $this->schema($page)['ItemList']['itemListElement'];
+            $this->assertNotEmpty($items);
+            foreach ($items as $item) {
+                $this->assertSame(['@type', 'position', 'name', 'url'], array_keys($item));
+            }
+        }
     }
 
     public function test_a_link_to_one_size_opens_with_that_size(): void

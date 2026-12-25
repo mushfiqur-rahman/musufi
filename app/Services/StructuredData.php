@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\DeliveryZone;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\ProductVariant;
@@ -17,6 +18,8 @@ use Illuminate\Support\Collection;
  */
 class StructuredData
 {
+    private ?bool $hasReturnsPage = null;
+
     public function __construct(private readonly ShopSettings $settings) {}
 
     /** @return array<string, mixed> */
@@ -58,7 +61,8 @@ class StructuredData
     public function product(Product $product, Collection $reviews, float $rating, int $reviewCount): array
     {
         $url = route('products.show', $product);
-        $images = $product->images->map(fn ($i) => url($i->url()))->all();
+        $images = $this->pictures($product);
+        $brand = ['@type' => 'Brand', 'name' => config('app.name')];
         $description = $product->summary ?: $product->short;
 
         return array_filter([
@@ -72,7 +76,7 @@ class StructuredData
             'url' => $url,
             'image' => $images,
             'category' => $product->category->localName(),
-            'brand' => ['@type' => 'Brand', 'name' => config('app.name')],
+            'brand' => $brand,
             'variesBy' => ['https://schema.org/size'],
             'additionalProperty' => array_map(fn ($f) => ['@type' => 'PropertyValue', 'name' => $f['label'], 'value' => $f['value']], $product->facts ?? []),
             'aggregateRating' => $reviewCount ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviewCount] : null,
@@ -90,13 +94,15 @@ class StructuredData
                 'description' => $description,
                 'size' => $v->localLabel(),
                 'image' => $images,
+                'brand' => $brand,
                 'offers' => $this->offer($product, $v),
             ]))->all(),
         ]);
     }
 
     /**
-     * Cards with the size and price that each card shows.
+     * Only the addresses. Google reads prices and pictures on the page of the
+     * product, and asks shops not to repeat them on pages with many products.
      *
      * @param  Collection<int, Product>  $products
      * @return array<string, mixed>
@@ -106,15 +112,7 @@ class StructuredData
         return [
             '@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $name,
             'itemListElement' => $products->values()->map(fn (Product $p, int $i) => [
-                '@type' => 'ListItem', 'position' => $i + 1, 'item' => array_filter([
-                    '@type' => 'Product',
-                    'name' => $p->localName(),
-                    'url' => route('products.show', $p),
-                    'description' => $p->summary ?: $p->short,
-                    'image' => $p->images->map(fn ($image) => url($image->url()))->all(),
-                    'size' => $p->mainVariant()->localLabel(),
-                    'offers' => $this->offer($p, $p->mainVariant()),
-                ]),
+                '@type' => 'ListItem', 'position' => $i + 1, 'name' => $p->localName(), 'url' => route('products.show', $p),
             ])->all(),
         ];
     }
@@ -153,7 +151,7 @@ class StructuredData
     /** @return array<string, mixed> */
     private function offer(Product $product, ProductVariant $size): array
     {
-        return [
+        return array_filter([
             '@type' => 'Offer',
             'url' => route('products.show', [$product, 'size' => $size->id]),
             'price' => $size->price,
@@ -162,7 +160,33 @@ class StructuredData
             'availability' => 'https://schema.org/'.($size->inStock() ? 'InStock' : 'OutOfStock'),
             'seller' => ['@type' => 'Organization', '@id' => $this->shopId(), 'name' => config('app.name')],
             'shippingDetails' => $this->shipping($size->price),
-        ];
+            'hasMerchantReturnPolicy' => $this->returns(),
+        ]);
+    }
+
+    /**
+     * The photos, or the drawing that the page shows until there is one. Google
+     * leaves out a product without a picture. The drawings are in public/art.
+     *
+     * @return list<string>
+     */
+    private function pictures(Product $product): array
+    {
+        $art = array_key_exists((string) $product->art, config('shop.art')) ? $product->art : 'jar';
+
+        return $product->images->map(fn ($image) => url($image->url()))->values()->all() ?: [asset("art/{$art}.png")];
+    }
+
+    /**
+     * A link to the shop's own rules, so the two can never differ.
+     *
+     * @return array<string, string>|null
+     */
+    private function returns(): ?array
+    {
+        $this->hasReturnsPage ??= Page::query()->where('slug', 'returns')->where('is_published', true)->exists();
+
+        return $this->hasReturnsPage ? ['@type' => 'MerchantReturnPolicy', 'applicableCountry' => 'BD', 'merchantReturnLink' => route('page', 'returns')] : null;
     }
 
     /** Google knows no regions inside Bangladesh, so this is the most anyone pays. */

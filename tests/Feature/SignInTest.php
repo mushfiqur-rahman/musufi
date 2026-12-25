@@ -7,7 +7,9 @@ use App\Models\User;
 use App\Services\ShopSettings;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request as SentRequest;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Password;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as GoogleUser;
 use Tests\TestCase;
@@ -21,6 +23,24 @@ class SignInTest extends TestCase
         config(['services.sms' => ['driver' => 'sms.net.bd', 'key' => 'test-key'], 'services.google.client_id' => 'id', 'services.google.client_secret' => 'secret']);
         Http::preventStrayRequests();
         Http::fake(['api.sms.net.bd/*' => Http::response(['error' => 0, 'msg' => 'ok'])]);
+    }
+
+    public function test_a_password_link_works_for_five_minutes_only(): void
+    {
+        $user = User::factory()->create();
+        $choose = fn (string $token) => $this->from('/forgot-password')->post('/reset-password', ['token' => $token, 'email' => $user->email, 'password' => 'NewSweets2026', 'password_confirmation' => 'NewSweets2026']);
+
+        $token = Password::createToken($user);
+        $this->get(route('password.reset', ['token' => $token, 'email' => $user->email]))->assertOk()
+            ->assertSee('data-show-password="password"', false)->assertSee('data-show-password="password_confirmation"', false);
+        $this->travel(301)->seconds();
+        $choose($token)->assertSessionHasErrors('email');
+        $this->assertFalse(Hash::check('NewSweets2026', $user->refresh()->password));
+
+        $token = Password::createToken($user);
+        $this->travel(290)->seconds();
+        $choose($token)->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('NewSweets2026', $user->refresh()->password));
     }
 
     /** Asks for a code and reads it from the message that would have been sent. */

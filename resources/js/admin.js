@@ -1,9 +1,11 @@
 import { setUpAreas } from './lib/areas';
 import { setUpConfirms, setUpDialogs } from './lib/dialogs';
+import { setUpPasswordButtons } from './lib/passwords';
 
 setUpDialogs();
 setUpConfirms();
 setUpAreas();
+setUpPasswordButtons();
 
 // Lists that grow: sizes, facts, questions, order lines. The blank row is in a <template>.
 document.querySelectorAll('[data-rows]').forEach((box) => {
